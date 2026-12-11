@@ -11,6 +11,10 @@ import { fetchRecommend } from "@/lib/api";
 import { fallbackCards, getProduct } from "@/lib/products";
 import { useSession } from "@/state/session";
 
+const LETTERS = ["A", "B", "C", "D", "E"];
+/** 하단 패널에 보여줄 최대 줄 수 (나머지는 비교 보드에서) */
+const SUMMARY_ROWS = 3;
+
 const FAIL_MESSAGE =
   "지금 취향을 정리하는 데 잠시 문제가 생겼어요. 상황과 예산 칩으로 먼저 골라보시겠어요?";
 
@@ -74,15 +78,16 @@ export default function Concierge() {
     .map((id) => recs.find((r) => r.product_id === id))
     .filter((r): r is NonNullable<typeof r> => !!r);
   const canCompare = picked.length >= 2;
-  const summary = canCompare
-    ? picked
-        .slice(0, 2)
-        .map((r) => r.comparison_point)
-        .join(" · ")
-    : "마음에 드는 선물을 2개 이상 담으면 차이를 한 줄로 알려 드려요.";
+  // 담은 순서대로 A, B, C… — 비교 보드의 라벨과 같다
+  const summaryRows = picked.slice(0, SUMMARY_ROWS).map((r, i) => ({
+    key: r.product_id,
+    letter: LETTERS[i],
+    name: getProduct(r.product_id)?.name ?? "",
+    point: r.comparison_point,
+  }));
 
   return (
-    <main className="pb-72">
+    <main className="pb-96">
       <FilterBar />
 
       <div className="space-y-4 px-5 pt-2">
@@ -172,7 +177,28 @@ export default function Concierge() {
             </p>
             <span className="text-body-sm font-medium text-ink-300">AI 한 줄 비교</span>
           </div>
-          <p className="mt-2 line-clamp-2 min-h-[42px] text-body-md leading-snug">{summary}</p>
+          {canCompare ? (
+            <ul className="mt-2 space-y-1.5">
+              {summaryRows.map((row) => (
+                <li key={row.key} className="flex gap-2 text-body-sm leading-snug">
+                  <span className="shrink-0 font-extrabold">{row.letter}</span>
+                  <p className="line-clamp-2">
+                    <span className="font-semibold">{row.name}</span>{" "}
+                    <span className="text-ink-300">{row.point}</span>
+                  </p>
+                </li>
+              ))}
+              {picked.length > SUMMARY_ROWS && (
+                <li className="text-body-sm text-ink-300">
+                  외 {picked.length - SUMMARY_ROWS}개는 비교보드에서 볼 수 있어요
+                </li>
+              )}
+            </ul>
+          ) : (
+            <p className="mt-2 min-h-[42px] text-body-md leading-snug">
+              마음에 드는 선물을 2개 이상 담으면 차이를 한 줄로 알려 드려요.
+            </p>
+          )}
           <button
             className="btn-primary mt-3 !py-2.5"
             disabled={!canCompare}
