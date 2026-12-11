@@ -1,0 +1,38 @@
+"use client";
+
+import { useState } from "react";
+import { Product } from "@/lib/types";
+
+/** 실제 판매 상품 이미지. 없거나 불러오지 못하면 이모지 타일로 대체한다. */
+export default function ProductImage({
+  product,
+  src,
+  className = "h-[84px] w-[84px]",
+}: {
+  product: Product;
+  src?: string;
+  className?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (src && !failed) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        alt={product.name}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+        className={`shrink-0 rounded-2xl border border-line bg-white object-cover ${className}`}
+      />
+    );
+  }
+  return (
+    <div
+      className={`flex shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-[34px] ${product.tint} ${className}`}
+    >
+      {product.emoji}
+    </div>
+  );
+}

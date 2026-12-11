@@ -1,0 +1,71 @@
+export const OCCASIONS = ["생일", "집들이", "감사", "응원"] as const;
+export const RELATIONS = ["친구", "가족", "연인", "직장동료"] as const;
+export const BUDGETS = [
+  { label: "2만원 이하", min: 0, max: 20000 },
+  { label: "2~3만원", min: 20000, max: 30000 },
+  { label: "3~5만원", min: 30000, max: 50000 },
+  { label: "5만원 이상", min: 50000, max: Infinity },
+] as const;
+
+export type Occasion = (typeof OCCASIONS)[number];
+export type Relation = (typeof RELATIONS)[number];
+export type BudgetLabel = (typeof BUDGETS)[number]["label"];
+export type Delivery = "일반 택배" | "빠른 배송";
+
+export interface Mall {
+  mall: string;
+  price: number;
+  /** 네이버 쇼핑 검색 결과는 배송 방식을 주지 않으므로 null일 수 있다 */
+  delivery: Delivery | null;
+  url: string;
+  source?: "naver" | "seed";
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  brand: string;
+  emoji: string;
+  tint: string; // 카드 배경 그라데이션 클래스
+  occasions: Occasion[];
+  relations: Relation[];
+  traits: string[]; // 취향 키워드 (미니멀, 실용 …)
+  avoid: string[]; // 비선호 조건 키워드 (향, 알레르기, 부피 …)
+  summary: string;
+  productUrl?: string; // 상품 상세 주소(선택). 없으면 상품명으로 만든 네이버 쇼핑 검색 링크를 쓴다
+  image_url?: string; // 샘플 이미지 URL (현재는 자리표시자. 화면 이미지는 네이버 검색 결과를 우선 사용)
+  malls: Mall[];
+}
+
+export interface Filters {
+  occasion: Occasion | null;
+  relation: Relation | null;
+  budget: BudgetLabel | null;
+}
+
+/** PRD 6. AI 출력 JSON 스키마 */
+export interface Recommendation {
+  product_id: string;
+  reason_tag: string;
+  one_line_pitch: string;
+  delivery_note: string;
+  comparison_point: string;
+}
+
+export interface RecommendResponse {
+  summary_filters: Filters;
+  recommendations: Recommendation[];
+  messages: { warm: string; witty: string };
+  /** 네이버 쇼핑 검색에서 가져온 실제 판매 상품 이미지 (상품 ID별) */
+  images?: Record<string, string>;
+  /** M2: 네이버 쇼핑 검색으로 가져온 제휴몰별 대표 가격·링크 (상품 ID별) */
+  offers?: Record<string, Mall[]>;
+  /** 클라이언트가 응답 헤더(x-sensepick-mode)에서 채우는 값: llm | mock | mock-fallback */
+  mode?: string;
+}
+
+export interface RecommendInput {
+  filters: Filters;
+  text: string; // 최대 300자
+  candidate_ids?: string[];
+}

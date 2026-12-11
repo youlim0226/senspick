@@ -1,0 +1,144 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { track } from "@/lib/analytics";
+import Ghost from "@/components/Ghost";
+import Logo from "@/components/Logo";
+import { CopyIcon, GiftIcon, HeartIcon, SparkleIcon } from "@/components/Icons";
+
+const STEPS = [
+  {
+    title: "선물 고민,\n피키가 같이 할게요",
+    body: "상황만 알려주면 받는 사람 취향에 맞는 선물을 1분 안에 골라 드려요.",
+    cta: "다음",
+  },
+  {
+    title: "칩 세 번이면\n충분해요",
+    body: "상황·관계·예산만 고르고, 취향은 피키에게 편하게 말해 주세요. 잘 몰라도 괜찮아요.",
+    cta: "다음",
+  },
+  {
+    title: "고민되면 비교하고,\n메시지까지 한 번에",
+    body: "결정적인 차이를 한 줄로 알려주고, 함께 보낼 메시지도 골라 드려요.",
+    cta: "피키와 선물 고르기",
+  },
+];
+
+function MiniChips({ label, items }: { label: string; items: { text: string; on?: boolean }[] }) {
+  return (
+    <div className="first:mt-0 mt-5">
+      <p className="mb-2 text-body-sm font-bold text-ink-700">{label}</p>
+      <div className="flex flex-wrap gap-1.5">
+        {items.map((c) => (
+          <span key={c.text} className="chip chip-sm !px-3" data-active={!!c.on}>
+            {c.text}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** 1페이지: 피키 + 선물·반짝임·하트 */
+function Illustration1() {
+  return (
+    <div className="relative mx-auto aspect-square w-3/4">
+      <div className="absolute inset-0 rounded-full bg-brand-50" />
+      <div className="absolute left-0 top-[13%]"><GiftIcon size={36} /></div>
+      <div className="absolute left-[86%] top-[17%] text-ink-900"><SparkleIcon size={24} /></div>
+      <div className="absolute left-[88%] top-[76%]"><HeartIcon size={24} /></div>
+      <div className="absolute left-[20%] top-[27%] w-[60%]">
+        <Ghost size={300} className="h-auto w-full animate-floaty" />
+      </div>
+    </div>
+  );
+}
+
+/** 2페이지: 칩 카드 + 말풍선 + 피키 */
+function Illustration2() {
+  return (
+    <div className="relative mb-12 ml-[6%] w-[76%]">
+      <div className="rounded-[var(--ds-radius-xl)] border border-line bg-white p-5">
+        <MiniChips label="상황" items={[{ text: "생일", on: true }, { text: "집들이" }, { text: "감사" }]} />
+        <MiniChips label="관계" items={[{ text: "친구", on: true }, { text: "연인" }, { text: "가족" }]} />
+        <MiniChips label="예산" items={[{ text: "~3만원" }, { text: "~5만원", on: true }]} />
+      </div>
+      <div className="absolute -bottom-[18px] left-[36%] rounded-2xl border border-line bg-white px-3.5 py-2 text-label-sm font-semibold">
+        미니멀리스트야!
+      </div>
+      <Ghost size={76} className="absolute -bottom-[68px] -right-[13%]" />
+    </div>
+  );
+}
+
+/** 3페이지: 비교 보드 + 한 줄 메시지 + 웃는 피키 */
+function Illustration3() {
+  return (
+    <div className="relative ml-[6%] w-[79%]">
+      <div className="rounded-[var(--ds-radius-xl)] bg-ink-900 p-4 text-white">
+        <p className="text-label-sm font-bold">
+          비교 보드 <span className="text-[#3D8BFF]">2개</span>
+        </p>
+        <p className="mt-1.5 text-body-md font-medium">
+          드립백은 패키징이 고급스럽고, 그래놀라는 매일 먹기 실용적이에요.
+        </p>
+      </div>
+      <div className="ml-[19%] mt-3 w-[93%] rounded-[var(--ds-radius-xl)] border border-line bg-white p-4">
+        <p className="text-body-sm font-bold text-ink-500">함께 보낼 한 줄 메시지</p>
+        <p className="mt-1.5 text-body-md font-medium">생일 축하해! 네 취향 떠올리면서 골랐어.</p>
+        <p className="mt-3 flex items-center gap-1.5 text-label-sm font-bold">
+          <CopyIcon size={16} /> 메시지 복사
+        </p>
+      </div>
+      <Ghost size={72} mood="happy" className="mt-2 ml-3" />
+    </div>
+  );
+}
+
+/** 온보딩 3페이지 */
+export default function Onboarding() {
+  const router = useRouter();
+  const [step, setStep] = useState(0);
+  const s = STEPS[step];
+  const last = step === STEPS.length - 1;
+  const go = (how: "skip" | "finish" = "finish") => {
+    track("Onboarding Complete", { how, step: step + 1 });
+    router.push("/home");
+  };
+
+  return (
+    <main className="flex min-h-screen flex-col px-6 pb-7 pt-6">
+      <header className="flex items-center justify-between">
+        <Logo />
+        <button className="text-body-md font-medium text-ink-500" onClick={() => go("skip")}>
+          건너뛰기
+        </button>
+      </header>
+
+      <div key={step} className="mt-6 flex h-[400px] animate-fadeIn flex-col justify-center">
+        {step === 0 && <Illustration1 />}
+        {step === 1 && <Illustration2 />}
+        {step === 2 && <Illustration3 />}
+      </div>
+
+      <section className="mt-4">
+        <h1 className="title whitespace-pre-line">{s.title}</h1>
+        <p className="mt-3 text-body-md leading-normal text-ink-500">{s.body}</p>
+      </section>
+
+      <div className="mt-auto flex justify-center gap-1.5 pt-6" aria-label={`${step + 1} / ${STEPS.length}`}>
+        {STEPS.map((_, i) => (
+          <span
+            key={i}
+            className={`h-1.5 rounded-full transition-all ${i === step ? "w-5 bg-brand-500" : "w-1.5 bg-ink-300"}`}
+          />
+        ))}
+      </div>
+
+      <button className="btn-primary mt-6" onClick={() => (last ? go("finish") : setStep(step + 1))}>
+        {s.cta}
+      </button>
+    </main>
+  );
+}

@@ -1,0 +1,585 @@
+[
+  {
+    "id": "p01",
+    "name": "소이 캔들 1000ml",
+    "brand": "모노로그",
+    "emoji": "🕯️",
+    "tint": "from-amber-100 to-orange-200",
+    "occasions": [
+      "집들이",
+      "감사"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "미니멀",
+      "감성",
+      "인테리어"
+    ],
+    "avoid": [
+      "향",
+      "화재"
+    ],
+    "summary": "은은한 무드로 공간 분위기를 바꿔주는 대용량 소이 캔들",
+    "productUrl": "https://smartstore.naver.com/horong1/products/4508672223",
+    "malls": [
+      {
+        "mall": "네이버 스마트스토어",
+        "price": 25300,
+        "delivery": null,
+        "url": "https://smartstore.naver.com/horong1/products/4508672223"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p01"
+  },
+  {
+    "id": "p02",
+    "name": "드립백 선물세트 8종",
+    "brand": "브루어리 낯",
+    "emoji": "☕",
+    "tint": "from-stone-200 to-amber-300",
+    "occasions": [
+      "감사",
+      "응원",
+      "집들이"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "커피",
+      "실용",
+      "사무실"
+    ],
+    "avoid": [
+      "카페인"
+    ],
+    "summary": "출근길에 바로 쓰는 간편 드립백, 8가지 맛을 골라 마시는 선물세트",
+    "malls": [
+      {
+        "mall": "네이버 스마트스토어",
+        "price": 25900,
+        "delivery": null,
+        "url": "https://smartstore.naver.com/caffemuseo/products/4858185631"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p02",
+    "productUrl": "https://smartstore.naver.com/caffemuseo/products/4858185631"
+  },
+  {
+    "id": "p03",
+    "name": "머그잔 선물세트",
+    "brand": "담담",
+    "emoji": "🍵",
+    "tint": "from-slate-100 to-slate-300",
+    "occasions": [
+      "집들이",
+      "생일"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "미니멀",
+      "인테리어",
+      "실용"
+    ],
+    "avoid": [
+      "깨짐"
+    ],
+    "summary": "어떤 식탁에도 어울리는 머그잔 선물세트",
+    "malls": [
+      {
+        "mall": "네이버 스마트스토어",
+        "price": 27600,
+        "delivery": null,
+        "url": "https://smartstore.naver.com/seeeeeri_a/products/7489836769"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p03",
+    "productUrl": "https://smartstore.naver.com/seeeeeri_a/products/7489836769"
+  },
+  {
+    "id": "p04",
+    "name": "엑스트라버진 올리브오일",
+    "brand": "오르조",
+    "emoji": "🫒",
+    "tint": "from-lime-100 to-green-300",
+    "occasions": [
+      "집들이",
+      "감사"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "요리",
+      "미식",
+      "실용"
+    ],
+    "avoid": [
+      "알레르기"
+    ],
+    "summary": "요리 좀 한다는 집들이 단골 선물, 엑스트라버진 올리브오일",
+    "malls": [
+      {
+        "mall": "네이버 스마트스토어",
+        "price": 29000,
+        "delivery": null,
+        "url": "https://smartstore.naver.com/oliavestore/products/13002709634"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p04",
+    "productUrl": "https://smartstore.naver.com/oliavestore/products/13002709634"
+  },
+  {
+    "id": "p05",
+    "name": "견과류 선물세트",
+    "brand": "넛츠랩",
+    "emoji": "🥜",
+    "tint": "from-yellow-100 to-yellow-300",
+    "occasions": [
+      "감사",
+      "응원"
+    ],
+    "relations": [
+      "가족",
+      "직장동료"
+    ],
+    "traits": [
+      "건강",
+      "실용",
+      "간식"
+    ],
+    "avoid": [
+      "알레르기",
+      "견과"
+    ],
+    "summary": "바쁜 사람도 부담 없이 챙기는 견과류 선물세트",
+    "malls": [
+      {
+        "mall": "네이버 브랜드스토어",
+        "price": 15900,
+        "delivery": null,
+        "url": "https://brand.naver.com/hbafstore/products/8157059351"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p05",
+    "productUrl": "https://brand.naver.com/hbafstore/products/8157059351"
+  },
+  {
+    "id": "p06",
+    "name": "휴대용 가습기",
+    "brand": "소담",
+    "emoji": "💧",
+    "tint": "from-sky-100 to-cyan-300",
+    "occasions": [
+      "응원",
+      "생일"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "실용",
+      "사무실",
+      "건강"
+    ],
+    "avoid": [
+      "전자기기"
+    ],
+    "summary": "어디든 들고 다니며 쓰는 휴대용 가습기",
+    "malls": [
+      {
+        "mall": "네이버 스마트스토어",
+        "price": 19900,
+        "delivery": null,
+        "url": "https://smartstore.naver.com/mellpium/products/9438092180"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p06",
+    "productUrl": "https://smartstore.naver.com/mellpium/products/9438092180"
+  },
+  {
+    "id": "p07",
+    "name": "공기청정 화분",
+    "brand": "그린룸",
+    "emoji": "🪴",
+    "tint": "from-emerald-100 to-emerald-300",
+    "occasions": [
+      "집들이",
+      "응원"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "식물",
+      "인테리어",
+      "힐링"
+    ],
+    "avoid": [
+      "부피",
+      "알레르기"
+    ],
+    "summary": "책상이나 창가에 두기 좋은 공기청정 화분",
+    "malls": [
+      {
+        "mall": "네이버 스마트스토어",
+        "price": 11900,
+        "delivery": null,
+        "url": "https://smartstore.naver.com/laatu/products/2295253019"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p07",
+    "productUrl": "https://smartstore.naver.com/laatu/products/2295253019"
+  },
+  {
+    "id": "p08",
+    "name": "논픽션 상탈크림 핸드크림 50ml",
+    "brand": "라포",
+    "emoji": "🧴",
+    "tint": "from-rose-100 to-pink-300",
+    "occasions": [
+      "감사",
+      "응원",
+      "생일"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "힐링",
+      "실용",
+      "향기"
+    ],
+    "avoid": [
+      "향"
+    ],
+    "summary": "가방에 쏙 들어가는 50ml 핸드크림, 무난하게 사랑받는 선물",
+    "malls": [
+      {
+        "mall": "네이버 브랜드스토어",
+        "price": 26000,
+        "delivery": null,
+        "url": "https://brand.naver.com/nonfiction/products/6942208612"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p08",
+    "productUrl": "https://brand.naver.com/nonfiction/products/6942208612"
+  },
+  {
+    "id": "p09",
+    "name": "렉슨 무드등",
+    "brand": "루미",
+    "emoji": "💡",
+    "tint": "from-yellow-100 to-orange-300",
+    "occasions": [
+      "집들이",
+      "생일"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인"
+    ],
+    "traits": [
+      "인테리어",
+      "감성",
+      "미니멀"
+    ],
+    "avoid": [
+      "부피",
+      "전자기기"
+    ],
+    "summary": "은은한 불빛으로 분위기를 더해주는 렉슨 무드등",
+    "malls": [
+      {
+        "mall": "네이버 쇼핑",
+        "price": 36000,
+        "delivery": null,
+        "url": "https://search.shopping.naver.com/catalog/49180297622"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p09",
+    "productUrl": "https://search.shopping.naver.com/catalog/49180297622"
+  },
+  {
+    "id": "p10",
+    "name": "제니쿠키세트",
+    "brand": "오븐앤",
+    "emoji": "🍪",
+    "tint": "from-orange-100 to-amber-200",
+    "occasions": [
+      "감사",
+      "생일",
+      "응원"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "달콤",
+      "간식",
+      "감성"
+    ],
+    "avoid": [
+      "알레르기",
+      "밀가루",
+      "견과"
+    ],
+    "summary": "나눠 먹기 좋은 달콤한 쿠키 세트",
+    "malls": [
+      {
+        "mall": "네이버 쇼핑",
+        "price": 26900,
+        "delivery": null,
+        "url": "https://product.shopping.naver.com/kurlynmart/12274618033"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p10",
+    "productUrl": "https://product.shopping.naver.com/kurlynmart/12274618033"
+  },
+  {
+    "id": "p11",
+    "name": "스타벅스 텀블러",
+    "brand": "보틀랩",
+    "emoji": "🥤",
+    "tint": "from-blue-100 to-blue-300",
+    "occasions": [
+      "응원",
+      "생일"
+    ],
+    "relations": [
+      "친구",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "실용",
+      "미니멀",
+      "사무실"
+    ],
+    "avoid": [],
+    "summary": "매일 쓰는 실용템, 스타벅스 텀블러",
+    "malls": [
+      {
+        "mall": "네이버 브랜드스토어",
+        "price": 29700,
+        "delivery": null,
+        "url": "https://brand.naver.com/starbucks/products/6576890067"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p11",
+    "productUrl": "https://brand.naver.com/starbucks/products/6576890067"
+  },
+  {
+    "id": "p12",
+    "name": "코토나 타월세트",
+    "brand": "목공소 결",
+    "emoji": "🧺",
+    "tint": "from-amber-200 to-stone-300",
+    "occasions": [
+      "집들이",
+      "감사"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "실용",
+      "감성",
+      "미니멀"
+    ],
+    "avoid": [
+      "부피"
+    ],
+    "summary": "매일 쓰는 실용적인 타월 세트",
+    "malls": [
+      {
+        "mall": "네이버 브랜드스토어",
+        "price": 35300,
+        "delivery": null,
+        "url": "https://brand.naver.com/kotona/products/11660223804"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p12",
+    "productUrl": "https://brand.naver.com/kotona/products/11660223804"
+  },
+  {
+    "id": "p13",
+    "name": "비누꽃다발",
+    "brand": "온기",
+    "emoji": "💐",
+    "tint": "from-violet-100 to-purple-300",
+    "occasions": [
+      "생일",
+      "감사",
+      "응원"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인"
+    ],
+    "traits": [
+      "감성",
+      "플라워",
+      "향기"
+    ],
+    "avoid": [
+      "향",
+      "알레르기"
+    ],
+    "summary": "비누로 만든 꽃다발, 꽃과 향기를 함께 전하는 선물",
+    "malls": [
+      {
+        "mall": "네이버 스마트스토어",
+        "price": 19700,
+        "delivery": null,
+        "url": "https://smartstore.naver.com/labomflower/products/9665918935"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p13",
+    "productUrl": "https://smartstore.naver.com/labomflower/products/9665918935"
+  },
+  {
+    "id": "p14",
+    "name": "아임비타 액상비타민",
+    "brand": "플레이타임",
+    "emoji": "💊",
+    "tint": "from-red-100 to-orange-300",
+    "occasions": [
+      "감사",
+      "응원",
+      "생일"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "건강",
+      "실용"
+    ],
+    "avoid": [
+      "알레르기"
+    ],
+    "summary": "마시는 액상 비타민, 건강을 챙기는 마음을 전하는 선물",
+    "malls": [
+      {
+        "mall": "네이버 스마트스토어",
+        "price": 21500,
+        "delivery": null,
+        "url": "https://smartstore.naver.com/acne110/products/8566190007"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p14",
+    "productUrl": "https://smartstore.naver.com/acne110/products/8566190007"
+  },
+  {
+    "id": "p15",
+    "name": "코코도르 디퓨저",
+    "brand": "버블리",
+    "emoji": "🌿",
+    "tint": "from-fuchsia-100 to-rose-300",
+    "occasions": [
+      "집들이",
+      "생일",
+      "감사"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "향기",
+      "감성",
+      "인테리어"
+    ],
+    "avoid": [
+      "향",
+      "알레르기"
+    ],
+    "summary": "은은한 향으로 공간을 채워주는 디퓨저",
+    "malls": [
+      {
+        "mall": "네이버 브랜드스토어",
+        "price": 25800,
+        "delivery": null,
+        "url": "https://brand.naver.com/cocodor/products/9317312561"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p15",
+    "productUrl": "https://brand.naver.com/cocodor/products/9317312561"
+  },
+  {
+    "id": "p16",
+    "name": "탬버린즈 핸드크림",
+    "brand": "플로어",
+    "emoji": "🤲",
+    "tint": "from-pink-100 to-rose-200",
+    "occasions": [
+      "생일",
+      "감사"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "감성",
+      "향기",
+      "미니멀"
+    ],
+    "avoid": [
+      "향",
+      "알레르기"
+    ],
+    "summary": "향과 브랜드 감성으로 고르는 핸드크림 선물",
+    "malls": [
+      {
+        "mall": "네이버 쇼핑",
+        "price": 21000,
+        "delivery": null,
+        "url": "https://search.shopping.naver.com/catalog/52870140686"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p16",
+    "productUrl": "https://search.shopping.naver.com/catalog/52870140686"
+  }
+]

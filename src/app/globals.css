@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/* SensePick 기존 테마(brand·ink·line·surface, 폰트, 애니메이션)를 그대로 쓴다 */
+@config "../../tailwind.config.ts";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * ① DESIGN.md 토큰 (원본: DESIGN.md → `npx @google/design.md export --format css-tailwind DESIGN.md`)
+ * 값은 DESIGN.md에서만 고친다. 고친 뒤 다시 내보내서 이 블록을 갱신한다.
+ * - `static`: 클래스에서 안 쓰여도 항상 CSS 변수로 내보낸다 (아래 shadcn 변수가 var()로 참조하므로 필수).
+ * - 제외: 역할별 글꼴 변수 10개(`--font-title` 등)는 "Pretendard" 하나뿐이고 대체 글꼴이 없어서 뺐다.
+ *   글꼴은 tailwind.config.ts의 font-sans 스택을 쓴다.
+ * - 제외: `--spacing-*`도 같은 이유로 `--ds-spacing-*` 일반 변수로 둔다. Tailwind v4가 `--spacing-sm`을 `max-w-sm`·`w-md` 같은
+ *   클래스 값(8px)으로 읽어서 다이얼로그(`sm:max-w-sm`) 폭이 8px로 무너졌다.
+ * - 제외: `--radius-*`는 Tailwind 기본 모서리(rounded-lg 등)를 덮어써서 기존 화면이 바뀌므로
+ *   `--ds-radius-*` 이름의 일반 변수로 따로 둔다 (아래 :root).
+ */
+@theme static {
+  --color-primary: #0066ff;
+  --color-on-primary: #ffffff;
+  --color-brand: #0066ff;
+  --color-on-brand: #ffffff;
+  --color-brand-strong: #0052cc;
+  --color-brand-subtle: #eaf1ff;
+  --color-danger: #e7000b;
+  --color-danger-text: #c10007;
+  --color-danger-subtle: #fde6e7;
+  --color-muted: #f5f5f5;
+  --color-on-muted: #737373;
+  --color-background: #ffffff;
+  --color-surface: #f7f6f2;
+  --color-border: #e5e5e5;
+  --color-line: #e6e3dc;
+  --color-text: #16161a;
+  --color-text-secondary: #3f3f46;
+  --color-text-muted: #76746e;
+  --color-text-subtle: #c9c6be;
+  --color-fill-neutral: #edebe5;
+  --color-inverse: #16161a;
+  --color-on-inverse: #ffffff;
+  --text-title: 32px;
+  --text-heading: 20px;
+  --text-subheading: 18px;
+  --text-body-lg: 18px;
+  --text-body-md: 15px;
+  --text-body-sm: 13px;
+  --text-label-lg: 17px;
+  --text-label-md: 15px;
+  --text-label-sm: 14px;
+  --text-ui-label: 14px;
+  --tracking-title: -0.025em;
+  --font-weight-title: 800;
+  --font-weight-heading: 800;
+  --font-weight-subheading: 800;
+  --font-weight-body-lg: 400;
+  --font-weight-body-md: 400;
+  --font-weight-body-sm: 400;
+  --font-weight-label-lg: 700;
+  --font-weight-label-md: 600;
+  --font-weight-label-sm: 700;
+  --font-weight-ui-label: 500;
+}
+
+/*
+ * ② shadcn 변수 → DESIGN.md 토큰 연결용 Tailwind 색 이름.
+ * DESIGN.md 토큰과 이름이 같은 background / primary / muted / border 는 ①에서 이미 정의되므로 여기서 뺐다
+ * (같은 이름을 두 번 정의하면 var()가 순환한다).
+ */
+@theme inline {
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-text: var(--destructive-text);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-white text-ink-900 font-sans antialiased;
+  }
+  button {
+    @apply select-none;
+  }
+  /*
+   * shadcn 변수 ↔ DESIGN.md 토큰 대응표
+   *   --background / --card / --popover            → background
+   *   --foreground / --card-foreground
+   *     / --popover-foreground / --*-foreground(secondary·accent) → text
+   *   --primary                                     → primary
+   *   --primary-foreground                          → on-primary
+   *   --secondary / --muted / --accent              → muted
+   *   --muted-foreground                            → on-muted
+   *   --destructive                                 → danger
+   *   --destructive-text                            → danger-text
+   *   --border / --input                            → border
+   *   --ring                                        → (대응 토큰 없음, shadcn 기본값 유지)
+   */
+  :root {
+    --background: var(--color-background);
+    --foreground: var(--color-text);
+    --card: var(--color-background);
+    --card-foreground: var(--color-text);
+    --popover: var(--color-background);
+    --popover-foreground: var(--color-text);
+    --primary: var(--color-primary);
+    --primary-foreground: var(--color-on-primary);
+    --secondary: var(--color-muted);
+    --secondary-foreground: var(--color-text);
+    --muted: var(--color-muted);
+    --muted-foreground: var(--color-on-muted);
+    --accent: var(--color-muted);
+    --accent-foreground: var(--color-text);
+    --destructive: var(--color-danger);
+    --destructive-text: var(--color-danger-text);
+    --border: var(--color-border);
+    --input: var(--color-border);
+    --ring: oklch(0.708 0 0);
+    --radius: 0.625rem;
+    --ds-spacing-xs: 4px;
+    --ds-spacing-sm: 8px;
+    --ds-spacing-md: 12px;
+    --ds-spacing-lg: 16px;
+    --ds-spacing-xl: 24px;
+    --ds-spacing-page-margin: 20px;
+    --ds-spacing-section: 36px;
+    --ds-spacing-app-width: 430px;
+    --ds-radius-sm: 8px;
+    --ds-radius-md: 12px;
+    --ds-radius-lg: 16px;
+    --ds-radius-xl: 28px;
+    --ds-radius-full: 9999px;
+  }
+  .dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: #0066ff;
+    --primary-foreground: #ffffff;
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --destructive-text: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply relative mx-auto min-h-screen w-full max-w-[430px] bg-white shadow-xl;
+  }
+  .chip {
+    @apply inline-flex shrink-0 items-center rounded-full border border-line bg-white px-5 py-3 text-[15px] font-semibold text-ink-900 transition active:scale-95;
+  }
+  .chip[data-active="true"] {
+    @apply border-brand-500 bg-brand-500 text-white;
+  }
+  .chip-sm {
+    @apply !px-3.5 !py-1.5 !text-label-sm;
+  }
+  .chip-dashed {
+    @apply inline-flex shrink-0 items-center rounded-full border border-dashed border-ink-300 bg-transparent px-4 py-2.5 text-sm font-medium text-ink-500 transition active:scale-95;
+  }
+  .btn-primary {
+    @apply inline-flex w-full items-center justify-center rounded-full bg-brand-500 px-6 py-4 text-label-lg font-bold text-white transition active:scale-[0.98] disabled:bg-ink-100 disabled:text-ink-700;
+  }
+  .btn-outline {
+    @apply inline-flex w-full items-center justify-center gap-2 rounded-full border border-brand-500 bg-white px-6 py-3 text-label-md font-bold text-brand-500 transition active:scale-[0.98];
+  }
+  .card {
+    @apply rounded-[28px] border border-line bg-white;
+  }
+  /* 모든 페이지의 큰 제목: 32 */
+  .title {
+    @apply text-[32px] font-extrabold leading-[1.3] tracking-tight;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

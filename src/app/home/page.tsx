@@ -1,0 +1,113 @@
+"use client";
+
+import { track } from "@/lib/analytics";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Ghost from "@/components/Ghost";
+import Logo from "@/components/Logo";
+import { SparkleIcon } from "@/components/Icons";
+import { BUDGETS, Filters, OCCASIONS, RELATIONS } from "@/lib/types";
+import { useSession } from "@/state/session";
+
+const HINTS = ["먹을 걸로", "미니멀하게", "취향을 잘 몰라요"];
+
+function Group({
+  title,
+  field,
+  options,
+}: {
+  title: string;
+  field: keyof Filters;
+  options: readonly string[];
+}) {
+  const { filters, setFilter } = useSession();
+  return (
+    <section className="mt-8">
+      <h2 className="mb-3 text-label-sm font-extrabold">{title}</h2>
+      <div className="flex flex-wrap gap-2">
+        {options.map((o) => (
+          <button
+            key={o}
+            className="chip !px-4 !py-2"
+            data-active={filters[field] === o}
+            onClick={() => setFilter(field, o as never)}
+          >
+            {o}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** 화면 2 · 메인 / 조건 선택 */
+export default function Home() {
+  const router = useRouter();
+  const { filters, setChat, setResult, clearSelected } = useSession();
+  const [text, setText] = useState("");
+  const ready = !!(filters.occasion && filters.relation && filters.budget);
+
+  const addHint = (h: string) =>
+    setText((t) => (t.includes(h) ? t : t ? `${t}, ${h}` : h).slice(0, 300));
+
+  const go = () => {
+    track("Find Gifts Click", {
+      occasion: filters.occasion ?? null,
+      relation: filters.relation ?? null,
+      budget: filters.budget ?? null,
+      has_text: text.trim().length > 0, // 입력 내용은 보내지 않는다
+    });
+    setChat(text.trim());
+    setResult(null);
+    clearSelected();
+    router.push("/concierge");
+  };
+
+  return (
+    <main className="px-6 pb-44 pt-6">
+      <header className="flex items-center justify-between">
+        <Logo />
+      </header>
+
+      <div className="mt-8 flex items-center gap-2.5">
+        <Ghost size={32} />
+        <span className="text-label-sm font-bold text-ink-500">피키 · AI 선물 가이드</span>
+      </div>
+      <h1 className="title mt-3 whitespace-nowrap !tracking-[-0.04em]">어떤 선물을 찾고 있나요?</h1>
+      <p className="mt-3 text-body-md text-ink-500">세 가지만 고르면 바로 골라 드릴게요.</p>
+
+      <Group title="상황" field="occasion" options={OCCASIONS} />
+      <Group title="관계" field="relation" options={RELATIONS} />
+      <Group title="예산" field="budget" options={BUDGETS.map((b) => b.label)} />
+
+      <section className="mt-8">
+        <h2 className="mb-3 text-label-sm font-extrabold">
+          취향 한마디 <span className="font-medium text-ink-500">(선택)</span>
+        </h2>
+        <div className="flex items-center gap-3 rounded-full border border-line bg-white px-5 py-3.5">
+          <SparkleIcon size={20} />
+          <input
+            value={text}
+            maxLength={300}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="예: 향수 말고 먹을 걸로, 미니멀리스트야"
+            className="min-w-0 flex-1 bg-transparent text-body-md outline-none placeholder:text-ink-500"
+          />
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {HINTS.map((h) => (
+            <button key={h} className="chip-dashed !py-1.5 !text-body-sm" onClick={() => addHint(h)}>
+              + {h}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 bg-gradient-to-t from-white via-white to-transparent px-6 pb-8 pt-10">
+        <button className="btn-primary" disabled={!ready} onClick={go}>
+          {ready ? "선물 후보 보기" : "상황·관계·예산을 골라주세요"}
+        </button>
+      </div>
+    </main>
+  );
+}

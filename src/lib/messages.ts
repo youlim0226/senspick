@@ -1,0 +1,20 @@
+import { Occasion, Product } from "./types";
+
+const WARM: Record<Occasion, (n: string) => string> = {
+  생일: (n) => `생일 축하해요! 올 한 해도 좋은 일만 가득하길 바라며 ${n} 골랐어요.`,
+  집들이: (n) => `새 집 정말 축하해요! 오래오래 편안한 공간이 되길 바라며 ${n} 준비했어요.`,
+  "감사": (n) => `늘 감사한 마음을 작게나마 전해요. ${n}, 잘 쓰시면 좋겠어요.`,
+  응원: (n) => `요즘 정말 수고 많죠. 작은 힘이 되길 바라며 ${n} 보내요. 항상 응원해요!`,
+};
+
+const WITTY: Record<Occasion, (n: string) => string> = {
+  생일: (n) => `나이는 숫자, 선물은 현실. ${n}로 올해도 힙하게 보내요.`,
+  집들이: (n) => `집들이 빈손은 없다길래 ${n} 들고 왔어요. 이 집 분위기 담당은 이제 이 친구예요.`,
+  "감사": (n) => `말로만 고맙다고 하기엔 아쉬워서 ${n} 준비했어요. 부담은 내려놓고 마음만 받아주세요.`,
+  응원: (n) => `당신의 앞날을 응원하며 ${n} 보냅니다. 오늘 하루는 이걸로 버텨봐요.`,
+};
+
+export function makeMessages(product: Product, occasion: Occasion | null) {
+  const o: Occasion = occasion ?? "감사";
+  return { warm: WARM[o](product.name), witty: WITTY[o](product.name) };
+}
