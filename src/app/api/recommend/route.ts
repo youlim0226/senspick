@@ -50,7 +50,7 @@ export async function POST(req: Request) {
   if (!input) return NextResponse.json({ error: "invalid_input" }, { status: 400 });
 
   try {
-    // Gemini 키가 있으면 AI 추천, 키가 없거나 호출이 실패하면 mock 결과로 대체한다.
+    // Anthropic 키가 있으면 AI 추천, 키가 없거나 호출이 실패하면 mock 결과로 대체한다.
     let mode: "llm" | "mock" | "mock-fallback" = "mock";
     let result;
     if (llmEnabled()) {
@@ -58,7 +58,7 @@ export async function POST(req: Request) {
         result = await recommendWithLLM(input);
         mode = "llm";
       } catch (err) {
-        console.error("[recommend] gemini failed, falling back to mock:", err instanceof Error ? err.message : err);
+        console.error("[recommend] claude failed, falling back to mock:", err instanceof Error ? err.message : err);
         result = await mockRecommend(input);
         mode = "mock-fallback";
       }

@@ -1,6 +1,6 @@
 import { RecommendInput, RecommendResponse } from "./types";
 
-export const REQUEST_TIMEOUT_MS = 30_000; // 서버 Gemini 제한(25초)보다 길어야 mock 대체 결과까지 받는다
+export const REQUEST_TIMEOUT_MS = 30_000; // 서버 LLM 제한(25초)보다 길어야 mock 대체 결과까지 받는다
 
 /** 클라이언트 → /api/recommend. 오류·타임아웃·이상 응답은 모두 throw → 실패 UI로 연결 */
 export async function fetchRecommend(

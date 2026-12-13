@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-- `GEMINI_API_KEY`가 있으면 `/api/recommend`가 Gemini(기본 `gemini-3.6-flash`, `GEMINI_MODEL`로 변경)로 추천합니다. 키가 없거나 호출이 실패하면 더미 엔진으로 대체됩니다.
+- `ANTHROPIC_API_KEY`가 있으면 `/api/recommend`가 Claude(기본 `claude-sonnet-5-5`, `ANTHROPIC_MODEL`로 변경)로 추천합니다. 키가 없거나 호출이 실패하면 더미 엔진으로 대체됩니다.
 - `NAVER_CLIENT_ID` / `NAVER_CLIENT_SECRET`가 있으면 상품 상세의 제휴몰 가격·링크를 네이버 쇼핑 검색으로 가져옵니다.
 - 더미 모드에서 채팅에 `오류테스트`를 포함해 보내면 실패 UI를 확인할 수 있습니다(첫 시도만 실패).
 
@@ -18,7 +18,7 @@ npm run dev
 npm i -g vercel
 vercel login
 vercel                 # 첫 실행: 프로젝트 연결 (Framework: Next.js 자동 인식)
-vercel env add GEMINI_API_KEY production
+vercel env add ANTHROPIC_API_KEY production
 vercel env add NAVER_CLIENT_ID production
 vercel env add NAVER_CLIENT_SECRET production
 vercel --prod
