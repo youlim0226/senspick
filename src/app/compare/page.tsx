@@ -6,9 +6,10 @@ import { useRouter } from "next/navigation";
 import Ghost from "@/components/Ghost";
 import { BackIcon } from "@/components/Icons";
 import ProductBadges from "@/components/ProductBadges";
+import RecommendFeedback from "@/components/RecommendFeedback";
 import ProductImage from "@/components/ProductImage";
 import { badgesFor, getProduct, lowestPrice, productLink, won } from "@/lib/products";
-import { trackOutlinkClick } from "@/lib/track";
+import { sendFeedback, trackOutlinkClick } from "@/lib/track";
 import { withEulReul } from "@/lib/utils";
 import { useSession } from "@/state/session";
 
@@ -108,6 +109,21 @@ export default function Compare() {
             </a>
           </section>
         ))}
+
+        <RecommendFeedback
+          onSubmit={(choice, text) => {
+            track("Compare Feedback", {
+              helpful: choice === "helpful",
+              text_length: text.length, // 의견 내용은 분석 도구로 보내지 않는다
+              product_count: items.length,
+            });
+            sendFeedback({
+              helpful: choice === "helpful",
+              text,
+              product_ids: items.map((it) => it.product.id),
+            });
+          }}
+        />
       </div>
 
       {/* 스크롤과 상관없이 화면 하단에 붙어 있는 "피키의 한 줄" */}

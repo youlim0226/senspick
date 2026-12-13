@@ -6,7 +6,7 @@ export interface OutlinkClick {
   source: "naver" | "seed";
 }
 
-function sessionId() {
+export function sessionId() {
   try {
     let id = sessionStorage.getItem("sp_sid");
     if (!id) {
@@ -32,5 +32,25 @@ export function trackOutlinkClick(click: OutlinkClick) {
     }
   } catch {
     /* 추적 실패가 이동을 막으면 안 된다 */
+  }
+}
+
+export interface RecommendFeedback {
+  helpful: boolean;
+  text: string;
+  product_ids: string[];
+}
+
+/** 비교 보드 추천 피드백 전송. 실패해도 화면은 그대로 둔다. */
+export function sendFeedback(feedback: RecommendFeedback) {
+  try {
+    void fetch("/api/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session_id: sessionId(), ...feedback }),
+      keepalive: true,
+    });
+  } catch {
+    /* 피드백 전송 실패가 화면을 막으면 안 된다 */
   }
 }

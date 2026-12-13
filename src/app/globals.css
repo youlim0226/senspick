@@ -210,6 +210,10 @@
   .btn-outline {
     @apply inline-flex w-full items-center justify-center gap-2 rounded-full border border-brand-500 bg-white px-6 py-3 text-label-md font-bold text-brand-500 transition active:scale-[0.98];
   }
+  /* button-brand보다 한 단계 약한 보조 버튼: brand-subtle 배경 + brand-strong 글자 */
+  .btn-subtle {
+    @apply inline-flex w-full items-center justify-center rounded-full bg-brand-50 px-6 py-3 text-label-md font-bold text-brand-700 transition active:scale-[0.98] disabled:bg-ink-100 disabled:text-ink-700;
+  }
   .card {
     @apply rounded-[28px] border border-line bg-white;
   }
