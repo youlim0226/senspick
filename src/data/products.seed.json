@@ -78,6 +78,7 @@
   {
     "id": "p03",
     "name": "머그잔 선물세트",
+    "short_name": "머그잔",
     "brand": "담담",
     "emoji": "🍵",
     "tint": "from-slate-100 to-slate-300",
@@ -151,6 +152,7 @@
   {
     "id": "p05",
     "name": "견과류 선물세트",
+    "short_name": "견과류 세트",
     "brand": "넛츠랩",
     "emoji": "🥜",
     "tint": "from-yellow-100 to-yellow-300",
