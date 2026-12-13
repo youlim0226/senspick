@@ -1,5 +1,6 @@
 "use client";
 
+import { ThumbsDownIcon, ThumbsUpIcon } from "lucide-react";
 import { useState } from "react";
 import Chip from "./Chip";
 
@@ -35,7 +36,7 @@ export default function RecommendFeedback({
 
   if (sent) {
     return (
-      <section className="card px-5 py-5 text-center" aria-live="polite">
+      <section className="rounded-[var(--ds-radius-xl)] bg-surface px-5 py-5 text-center" aria-live="polite">
         <p className="text-body-md font-bold">의견 고마워요</p>
         <p className="mt-1 text-body-sm text-ink-500">더 센스 있는 추천에 반영할게요.</p>
       </section>
@@ -44,11 +45,11 @@ export default function RecommendFeedback({
 
   
   return (
-    <section className="card px-5 py-5">
+    <section className="rounded-[var(--ds-radius-xl)] bg-surface px-5 py-5">
       <p className="text-body-md font-bold">이 추천이 선물 고르는 데 도움이 됐나요?</p>
       <div className="mt-3 flex gap-2">
-        <Chip label="도움됐어요" active={choice === "helpful"} onClick={() => setChoice("helpful")} />
-        <Chip label="아쉬워요" active={choice === "unhelpful"} onClick={() => setChoice("unhelpful")} />
+        <Chip label="도움됐어요" icon={<ThumbsUpIcon className="size-4" aria-hidden="true" />} active={choice === "helpful"} onClick={() => setChoice("helpful")} />
+        <Chip label="아쉬워요" icon={<ThumbsDownIcon className="size-4" aria-hidden="true" />} active={choice === "unhelpful"} onClick={() => setChoice("unhelpful")} />
       </div>
 
       {choice && (
