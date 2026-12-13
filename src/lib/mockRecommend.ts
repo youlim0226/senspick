@@ -101,7 +101,8 @@ export async function mockRecommend(
     throw new Error("mock failure");
   }
 
-  const ranked = PRODUCTS.filter((p) => !violatesAvoid(p, input.text))
+  const ranked = PRODUCTS.filter((p) => !input.candidate_ids || input.candidate_ids.includes(p.id))
+    .filter((p) => !violatesAvoid(p, input.text))
     .map((p) => ({ p, s: score(p, input) }))
     .sort((a, b) => b.s - a.s || a.p.id.localeCompare(b.p.id));
 

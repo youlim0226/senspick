@@ -14,7 +14,7 @@ export async function fetchRecommend(
   });
   if (!res.ok) throw new Error(`recommend failed: ${res.status}`);
   const data = (await res.json()) as RecommendResponse;
-  if (!Array.isArray(data?.recommendations) || data.recommendations.length === 0) {
+  if (!Array.isArray(data?.recommendations)) {
     throw new Error("invalid recommend response");
   }
   data.mode = res.headers.get("x-sensepick-mode") ?? undefined;

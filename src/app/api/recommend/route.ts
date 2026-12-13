@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { llmEnabled, recommendWithLLM } from "@/lib/llm";
 import { mockRecommend } from "@/lib/mockRecommend";
 import { fetchShopData } from "@/lib/naver";
-import { getProduct } from "@/lib/products";
+import { PRODUCTS, budgetRange, getProduct, lowestPrice } from "@/lib/products";
 import { clientIp, rateLimited } from "@/lib/rateLimit";
 import {
   BUDGETS,
@@ -48,6 +48,25 @@ export async function POST(req: Request) {
     input = null;
   }
   if (!input) return NextResponse.json({ error: "invalid_input" }, { status: 400 });
+
+  // 예산을 고르면 실제 최저가가 그 구간에 드는 상품만 후보로 쓴다 (AI·mock 공통, 프롬프트에만 맡기지 않는다)
+  const { budget } = input.filters;
+  if (budget) {
+    const { min, max } = budgetRange(budget);
+    const inRange = (id: string) => {
+      const price = lowestPrice(getProduct(id)!);
+      return price >= min && price < max;
+    };
+    const pool = input.candidate_ids ?? PRODUCTS.map((p) => p.id);
+    input.candidate_ids = pool.filter(inRange);
+    if (input.candidate_ids.length === 0) {
+      // 해당 가격대 상품이 아직 없다 → 빈 추천 (화면에서 안내 문구를 보여준다)
+      return NextResponse.json(
+        { summary_filters: input.filters, recommendations: [], messages: { warm: "", witty: "" } },
+        { headers: { "x-sensepick-mode": "empty" } },
+      );
+    }
+  }
 
   try {
     // Anthropic 키가 있으면 AI 추천, 키가 없거나 호출이 실패하면 mock 결과로 대체한다.

@@ -20,7 +20,7 @@ const SYSTEM_PROMPT = `당신은 2030 소비층의 선물 고민을 빠르게 �
 
 규칙:
 - 반드시 <candidates>에 있는 상품만 추천하고, product_id는 그 목록의 값만 그대로 씁니다. 목록에 없는 ID를 만들지 않습니다.
-- 4~5개를 추천하고(후보가 부족하면 최소 3개), 가장 잘 맞는 상품을 맨 앞에 둡니다.
+- 4~5개를 추천하고(후보가 5개 미만이면 후보 전체, 가격대에 맞춰 이미 걸러진 목록입니다), 가장 잘 맞는 상품을 맨 앞에 둡니다.
 - 유저가 명시한 비선호 조건(향수·향, 알레르기, 부피 등)을 어기는 상품은 절대 추천하지 않습니다. 상품의 avoid 키워드와 대조하세요.
 - 상황(occasion)·관계(relation)·예산(budget)과 자연어 취향을 함께 고려합니다. 취향을 모르겠다고 하면 상황과 관계에 맞는 무난하고 센스 있는 선택을 고릅니다.
 - reason_tag: '#키워드' 형태의 짧은 추천 사유 태그 1개.
@@ -138,7 +138,7 @@ function validate(
     });
     if (recommendations.length === 5) break;
   }
-  if (recommendations.length < 3) throw new Error("too few valid recommendations");
+  if (recommendations.length < Math.min(3, allowed.size)) throw new Error("too few valid recommendations");
   if (!isStr(r.messages?.warm) || !isStr(r.messages?.witty)) throw new Error("bad messages");
 
   return {
@@ -152,7 +152,7 @@ export async function recommendWithLLM(input: RecommendInput): Promise<Recommend
   const pool = input.candidate_ids?.length
     ? PRODUCTS.filter((p) => input.candidate_ids!.includes(p.id))
     : PRODUCTS;
-  const candidates = pool.length >= 3 ? pool : PRODUCTS;
+  const candidates = pool.length > 0 ? pool : PRODUCTS;
   const allowed = new Set(candidates.map((p) => p.id));
 
   // 키는 코드에 쓰지 않고 ANTHROPIC_API_KEY 환경 변수에서만 읽는다.

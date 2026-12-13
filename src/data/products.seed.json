@@ -581,5 +581,145 @@
     ],
     "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p16",
     "productUrl": "https://search.shopping.naver.com/catalog/52870140686"
+  },
+  {
+    "id": "p17",
+    "name": "스탠리 스트로 텀블러 887ml",
+    "brand": "스탠리",
+    "emoji": "🥤",
+    "tint": "from-blue-100 to-blue-300",
+    "occasions": [
+      "생일",
+      "응원"
+    ],
+    "relations": [
+      "친구",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "실용",
+      "사무실",
+      "미니멀"
+    ],
+    "avoid": [],
+    "summary": "넉넉한 887ml 용량으로 매일 쓰기 좋은 스트로 텀블러",
+    "malls": [
+      {
+        "mall": "네이버 브랜드스토어",
+        "price": 54000,
+        "delivery": null,
+        "url": "https://brand.naver.com/stanley_korea/products/11394847936"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p17",
+    "productUrl": "https://brand.naver.com/stanley_korea/products/11394847936"
+  },
+  {
+    "id": "p18",
+    "name": "카세트 전자자동 디퓨저",
+    "brand": "카세트",
+    "emoji": "🌿",
+    "tint": "from-pink-100 to-rose-200",
+    "occasions": [
+      "집들이",
+      "생일"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인"
+    ],
+    "traits": [
+      "향기",
+      "인테리어",
+      "감성"
+    ],
+    "avoid": [
+      "향",
+      "알레르기"
+    ],
+    "summary": "버튼 없이 알아서 향을 뿜어주는 전자 자동 디퓨저",
+    "malls": [
+      {
+        "mall": "네이버 스마트스토어",
+        "price": 69800,
+        "delivery": null,
+        "url": "https://smartstore.naver.com/30scent/products/11734036740"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p18",
+    "productUrl": "https://smartstore.naver.com/30scent/products/11734036740"
+  },
+  {
+    "id": "p19",
+    "name": "탬버린즈 카 디퓨저",
+    "brand": "탬버린즈",
+    "emoji": "🚗",
+    "tint": "from-pink-100 to-rose-200",
+    "occasions": [
+      "생일",
+      "감사"
+    ],
+    "relations": [
+      "친구",
+      "연인",
+      "가족"
+    ],
+    "traits": [
+      "향기",
+      "감성",
+      "미니멀"
+    ],
+    "avoid": [
+      "향",
+      "알레르기"
+    ],
+    "summary": "차 안 분위기를 바꿔주는 감성 카 디퓨저",
+    "malls": [
+      {
+        "mall": "네이버 브랜드스토어",
+        "price": 46500,
+        "delivery": null,
+        "url": "https://brand.naver.com/tamburins/products/10928612386"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p19",
+    "productUrl": "https://brand.naver.com/tamburins/products/10928612386"
+  },
+  {
+    "id": "p20",
+    "name": "프라다 글로우 밤",
+    "brand": "프라다 뷰티",
+    "emoji": "💄",
+    "tint": "from-pink-100 to-rose-200",
+    "occasions": [
+      "생일",
+      "감사"
+    ],
+    "relations": [
+      "연인",
+      "친구",
+      "가족"
+    ],
+    "traits": [
+      "감성",
+      "미니멀",
+      "향기"
+    ],
+    "avoid": [
+      "향"
+    ],
+    "summary": "은은한 광택으로 마무리해 주는 프라다 뷰티 밤",
+    "malls": [
+      {
+        "mall": "네이버 브랜드스토어",
+        "price": 65000,
+        "delivery": null,
+        "url": "https://brand.naver.com/pradabeauty/products/13100316819"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p20",
+    "productUrl": "https://brand.naver.com/pradabeauty/products/13100316819"
   }
 ]
