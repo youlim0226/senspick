@@ -123,7 +123,9 @@ export default function Concierge() {
             <PickyBubble>
               {recs.length === 0
                 ? `${filters.budget} 가격대 선물은 아직 준비 중이에요. 다른 예산을 골라보시겠어요?`
-                : `조건에 맞는 선물 ${recs.length}개를 골랐어요. 마음에 드는 걸 담으면 비교해 드릴게요.`}
+                : chat
+                  ? `말씀하신 취향을 반영해 ${recs.length}개를 다시 골랐어요. 마음에 드는 걸 담으면 비교해 드릴게요.`
+                  : `조건에 맞는 선물 ${recs.length}개를 골랐어요. 마음에 드는 걸 담으면 비교해 드릴게요.`}
             </PickyBubble>
             <div className="space-y-2.5">
               {recs.map((rec) => {

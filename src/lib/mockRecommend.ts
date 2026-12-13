@@ -39,6 +39,11 @@ function score(p: Product, input: RecommendInput) {
     else if (price >= min * 0.8 && price < max * 1.2) s += 1;
   }
   for (const t of p.traits) if (input.text.includes(t)) s += 2;
+  // 채팅에 쓴 단어가 상품명·브랜드·소개에 들어 있으면 가중치를 크게 준다 ("텀블러", "디퓨저" 같은 종류 요청)
+  const haystack = `${p.name} ${p.brand} ${p.summary}`;
+  for (const w of input.text.split(/[\s,.!?]+/)) {
+    if (w.length >= 2 && haystack.includes(w)) s += 6;
+  }
   if (/저렴|싸|가성비/.test(input.text)) s += (60000 - lowestPrice(p)) / 20000;
   if (/빠른|급해|당일/.test(input.text) && hasFastDelivery(p)) s += 2;
   return s;

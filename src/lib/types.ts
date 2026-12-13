@@ -24,6 +24,7 @@ export interface Mall {
 export interface Product {
   id: string;
   name: string;
+  short_name?: string; // 문장 안에서 쓰는 짧은 이름(선택). 없으면 name을 쓴다
   brand: string;
   emoji: string;
   tint: string; // 카드 배경 그라데이션 클래스
