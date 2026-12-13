@@ -136,9 +136,9 @@ export default function Compare() {
 
       {/* 스크롤과 상관없이 화면 하단에 붙어 있는 "피키의 한 줄" */}
       <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 bg-gradient-to-t from-white via-white to-transparent px-4 pb-4 pt-8">
-        <section className="rounded-[var(--ds-radius-xl)] bg-ink-900 px-5 py-4 text-white">
-          <span className="text-label-sm font-extrabold text-[#6FA8FF]">피키의 한 줄</span>
-          <ul className="mt-2 space-y-1.5">
+        <section className="flex items-start gap-4 rounded-[var(--ds-radius-xl)] bg-ink-900 px-5 py-4 text-white">
+          <span className="shrink-0 text-label-sm font-extrabold text-[#6FA8FF]">피키의 한 줄</span>
+          <ul className="min-w-0 flex-1 space-y-1.5">
             {summary.map((row) => (
               <li key={row.key} className="text-body-md leading-snug">
                 {row.text}
