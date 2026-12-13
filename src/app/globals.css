@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-/* SensePick 기존 테마(brand·ink·line·surface, 폰트, 애니메이션)를 그대로 쓴다 */
+/* Senspick 기존 테마(brand·ink·line·surface, 폰트, 애니메이션)를 그대로 쓴다 */
 @config "../../tailwind.config.ts";
 
 @custom-variant dark (&:is(.dark *));

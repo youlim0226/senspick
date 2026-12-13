@@ -1,6 +1,6 @@
 ---
 version: alpha
-name: SensePick
+name: Senspick
 description: 2030을 위한 AI 선물 컨시어지 "피키"의 모바일 웹 디자인 시스템
 colors:
   primary: "#0066FF"
@@ -166,11 +166,11 @@ components:
     padding: 16px
 ---
 
-# SensePick DESIGN.md
+# Senspick DESIGN.md
 
 ## Overview
 
-SensePick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI 가이드 **피키**가 안내하는 모바일 웹입니다. 타깃은 선물 고르기에 쓸 시간이 없는 2030이고, 화면은 **가볍고, 담백하고, 빠르게 결정되는** 느낌이어야 합니다.
+Senspick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI 가이드 **피키**가 안내하는 모바일 웹입니다. 타깃은 선물 고르기에 쓸 시간이 없는 2030이고, 화면은 **가볍고, 담백하고, 빠르게 결정되는** 느낌이어야 합니다.
 
 - 흰 배경 위에 얇은 테두리와 큰 둥근 모서리로 구분하는 **플랫한** 스타일입니다. 장식 대신 칩·카드·한 줄 문장으로 말합니다.
 - 색은 하나의 강조색(`brand` 파랑)과 따뜻한 중립색으로 제한합니다. 파랑은 "지금 누를 것"과 "선택됨"만 뜻합니다.
@@ -183,7 +183,7 @@ SensePick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI
 색 이름은 값이 아니라 **역할**로 부릅니다. 값은 `src/app/globals.css`(shadcn 변수)와 `tailwind.config.ts`(앱 색상)에서 가져왔습니다.
 
 - **primary / on-primary:** 제품의 대표 강조색(`#0066FF`)과 그 위의 흰 글자색. shadcn `--primary` 변수에 연결돼 있어 `components/ui`의 Button·Badge 기본 variant가 이 색을 씁니다. 앱 화면 전용 토큰 `brand`와 같은 값입니다.
-- **brand / on-brand:** `primary`와 같은 값(`#0066FF`)의 앱 화면용 이름. SensePick의 유일한 강조색입니다. 화면의 핵심 행동 버튼, 선택된 칩, 선택된 카드 테두리, 링크성 텍스트에 씁니다. 흰 글자 대비는 AA를 넘깁니다.
+- **brand / on-brand:** `primary`와 같은 값(`#0066FF`)의 앱 화면용 이름. Senspick의 유일한 강조색입니다. 화면의 핵심 행동 버튼, 선택된 칩, 선택된 카드 테두리, 링크성 텍스트에 씁니다. 흰 글자 대비는 AA를 넘깁니다.
 - **brand-strong:** `brand`보다 어두운 파랑(`brand-700`). 연한 `brand-subtle` 배경 위의 작은 글자(태그)에 씁니다. `brand` 그대로는 대비가 4.26:1이라 AA에 못 미칩니다.
 - **brand-subtle:** `brand`의 연한 배경. "빠른 배송 가능" 같은 긍정 태그와 드롭다운 펼침 영역에 씁니다.
 - **danger / danger-subtle:** 오류·파괴적 행동 전용(shadcn `destructive`). 추천 실패 안내처럼 "문제가 생겼다"는 신호가 아니면 쓰지 않습니다.
@@ -239,7 +239,7 @@ SensePick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI
 
 ## Shapes
 
-둥근 모서리가 SensePick의 인상을 만듭니다.
+둥근 모서리가 Senspick의 인상을 만듭니다.
 
 - **full (9999px):** 버튼, 칩, 입력창, 채팅 말풍선 등 누르거나 입력하는 요소.
 - **xl (28px):** 앱 화면의 카드, 비교 보드 패널.

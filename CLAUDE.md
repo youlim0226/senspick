@@ -1,4 +1,4 @@
-# SensePick 작업 규칙
+# Senspick 작업 규칙
 
 ## UI 작업
 - UI를 만들거나 고치기 전에 **반드시 `DESIGN.md`를 먼저 읽는다.**
