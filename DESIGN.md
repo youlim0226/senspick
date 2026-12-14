@@ -117,9 +117,9 @@ components:
   chip:
     backgroundColor: "{colors.background}"
     textColor: "{colors.text}"
-    typography: "{typography.label-md}"
+    typography: "{typography.label-sm}"
     rounded: "{rounded.full}"
-    padding: 12px 20px
+    padding: 8px 16px
   chip-selected:
     backgroundColor: "{colors.brand}"
     textColor: "{colors.on-brand}"
@@ -227,7 +227,7 @@ Senspick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI 
 - **title (32px / 800):** 모든 페이지의 큰 제목은 `.title` 클래스 하나로 통일합니다. 메인의 "어떤 선물을 찾고 있나요?"는 한 줄에 들어가도록 자간을 더 좁힙니다.
 - **heading / subheading (20px, 18px / 800):** 상단 내비게이션 제목, 메인의 그룹 제목(상황·관계·예산).
 - **body-lg / body-md / body-sm:** 설명 18px, 카드 안 문장 15px, 면책 같은 작은 안내 13px.
-- **label-lg / label-md / label-sm:** 버튼 17px, 칩 15px, 태그 14px. 굵기로 위계를 만들고 크기는 최소로 늘립니다.
+- **label-lg / label-md / label-sm:** 버튼 17px, 칩·태그 14px. 굵기로 위계를 만들고 크기는 최소로 늘립니다.
 - **ui-label (14px / 500):** shadcn 컴포넌트(Button·Input)의 기본 글자 크기.
 
 ## Layout
