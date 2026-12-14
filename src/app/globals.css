@@ -213,6 +213,13 @@
   .btn-primary {
     @apply inline-flex w-full items-center justify-center rounded-full bg-brand-500 px-6 py-4 text-label-lg font-bold text-white transition active:scale-[0.98] disabled:bg-ink-100 disabled:text-ink-700;
   }
+  /* 선택 토글 버튼: 선택 전에는 회색 라인, 선택하면 brand 채움. 두 상태의 테두리·패딩·간격이 같아 눌러도 내용 위치가 변하지 않는다 */
+  .btn-toggle {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-6 py-3 text-label-md font-bold text-ink-900 transition active:scale-[0.98];
+  }
+  .btn-toggle[data-active="true"] {
+    @apply border-brand-500 bg-brand-500 text-white;
+  }
   .btn-outline {
     @apply inline-flex w-full items-center justify-center gap-2 rounded-full border border-brand-500 bg-white px-6 py-3 text-label-md font-bold text-brand-500 transition active:scale-[0.98];
   }
