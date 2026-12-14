@@ -40,7 +40,6 @@ function Detail() {
   // 네이버 쇼핑 검색 결과가 있으면 그것을, 없으면 시드의 제휴몰 정보를 쓴다
   const live = result?.offers?.[product.id];
   const malls = [...(live?.length ? live : product.malls)].sort((a, b) => a.price - b.price);
-  const cheapest = malls[0]?.price;
 
   // 1순위 상품은 AI가 만든 메시지를, 나머지는 상황별 템플릿을 쓴다
   const isTop = result?.recommendations[0]?.product_id === product.id;
@@ -107,21 +106,13 @@ function Detail() {
       <h2 className="title mt-9">
         구매처 {malls.length}곳을 찾았어요
       </h2>
-      <p className="mt-2 text-[16px] text-ink-500">
-        가격이 낮은 순으로 정렬했어요.{live?.length ? " (네이버 쇼핑 검색 기준)" : ""}
-      </p>
 
       <ul className="mt-5 space-y-3">
         {malls.map((m, i) => (
           <li key={`${m.mall}-${i}`} className="card flex items-center justify-between gap-3 px-6 py-5">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <p className="truncate text-[21px] font-extrabold">{m.mall}</p>
-                {m.price === cheapest && (
-                  <span className="shrink-0 rounded-lg bg-brand-500 px-2.5 py-1 text-[14px] font-bold text-white">
-                    최저가
-                  </span>
-                )}
+                <p className="truncate text-subheading font-extrabold">{m.mall}</p>
               </div>
               <p className="mt-1.5 text-[24px] font-extrabold">{won(m.price)}</p>
               <div className="mt-2 flex flex-wrap gap-2">
