@@ -14,7 +14,15 @@ const WITTY: Record<Occasion, (n: string) => string> = {
   응원: (n) => `당신의 앞날을 응원하며 ${n} 보냅니다. 오늘 하루는 이걸로 버텨봐요.`,
 };
 
+// 짧게: 선물과 함께 건네기 좋은 한마디(상품명 없이)
+const SHORT: Record<Occasion, string> = {
+  생일: "생일 축하해요! 오늘 하루 행복하길 바라요.",
+  집들이: "집들이 축하해요! 오래오래 편안하길 바라요.",
+  "감사": "늘 고마워요. 작은 마음이에요.",
+  응원: "요즘 수고 많아요. 늘 응원해요!",
+};
+
 export function makeMessages(product: Product, occasion: Occasion | null) {
   const o: Occasion = occasion ?? "감사";
-  return { warm: WARM[o](product.name), witty: WITTY[o](product.name) };
+  return { warm: WARM[o](product.name), witty: WITTY[o](product.name), short: SHORT[o] };
 }

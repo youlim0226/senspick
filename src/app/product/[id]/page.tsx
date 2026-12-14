@@ -9,7 +9,13 @@ import { makeMessages } from "@/lib/messages";
 import { trackOutlinkClick } from "@/lib/track";
 import { useSession } from "@/state/session";
 
-type Tone = "warm" | "witty";
+type Tone = "warm" | "witty" | "short";
+
+const TONES: { id: Tone; label: string }[] = [
+  { id: "warm", label: "다정하게" },
+  { id: "witty", label: "유쾌하게" },
+  { id: "short", label: "짧게" },
+];
 
 function Detail() {
   const { id } = useParams<{ id: string }>();
@@ -38,7 +44,7 @@ function Detail() {
 
   // 1순위 상품은 AI가 만든 메시지를, 나머지는 상황별 템플릿을 쓴다
   const isTop = result?.recommendations[0]?.product_id === product.id;
-  const messages = isTop && result ? result.messages : makeMessages(product, filters.occasion);
+  const messages = { ...makeMessages(product, filters.occasion), ...(isTop && result ? result.messages : {}) };
   const text = messages[tone];
 
   const copy = async () => {
@@ -73,6 +79,29 @@ function Detail() {
           </p>
           <p className="mt-1 text-[21px] font-extrabold leading-tight">{product.name}</p>
         </div>
+      </section>
+
+      <section className="card mt-5 p-6">
+        <h3 className="text-[19px] font-extrabold">이 선물과 함께 보낼 한 줄 메시지</h3>
+        <div className="mt-4 flex gap-2">
+          {TONES.map((t) => (
+            <button key={t.id} className="chip" data-active={tone === t.id} onClick={() => setTone(t.id)}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <p className="mt-4 rounded-2xl bg-surface px-5 py-4 text-[18px] leading-relaxed">{text}</p>
+        <button className="btn-outline mt-4" onClick={copy}>
+          {copied ? (
+            <>
+              <CheckIcon size={20} /> 복사됐어요
+            </>
+          ) : (
+            <>
+              <CopyIcon size={20} /> 메시지 복사
+            </>
+          )}
+        </button>
       </section>
 
       <h2 className="title mt-9">
@@ -122,30 +151,6 @@ function Detail() {
       <p className="mt-3 text-[13px] text-ink-500">
         표시된 가격은 대표 가격이며 실제 판매가·배송과 다를 수 있어요.
       </p>
-
-      <section className="card mt-5 p-6">
-        <h3 className="text-[19px] font-extrabold">이 선물과 함께 보낼 한 줄 메시지</h3>
-        <div className="mt-4 flex gap-2">
-          <button className="chip" data-active={tone === "warm"} onClick={() => setTone("warm")}>
-            다정하게
-          </button>
-          <button className="chip" data-active={tone === "witty"} onClick={() => setTone("witty")}>
-            유쾌하게
-          </button>
-        </div>
-        <p className="mt-4 rounded-2xl bg-surface px-5 py-4 text-[18px] leading-relaxed">{text}</p>
-        <button className="btn-outline mt-4" onClick={copy}>
-          {copied ? (
-            <>
-              <CheckIcon size={20} /> 복사됐어요
-            </>
-          ) : (
-            <>
-              <CopyIcon size={20} /> 메시지 복사
-            </>
-          )}
-        </button>
-      </section>
     </main>
   );
 }

@@ -6,6 +6,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const MAX_TEXT = 200;
+const REASONS = ["taste", "compare", "budget"];
 
 /** 추천 피드백: DB 없이 한 줄 JSON으로 서버 로그에 남긴다 (Vercel 로그에서 senspick_feedback 검색) */
 export async function POST(req: Request) {
@@ -20,6 +21,9 @@ export async function POST(req: Request) {
   }
 
   const text = typeof b.text === "string" ? b.text.trim().slice(0, MAX_TEXT) : "";
+  const reasons = Array.isArray(b.reasons)
+    ? [...new Set(b.reasons.filter((x): x is string => typeof x === "string" && REASONS.includes(x)))]
+    : [];
   const ids = Array.isArray(b.product_ids)
     ? b.product_ids.filter((x): x is string => typeof x === "string" && !!getProduct(x)).slice(0, 5)
     : [];
@@ -36,6 +40,7 @@ export async function POST(req: Request) {
       at: new Date().toISOString(),
       session_id: b.session_id,
       helpful: b.helpful,
+      reasons,
       product_ids: ids,
       text,
     }),

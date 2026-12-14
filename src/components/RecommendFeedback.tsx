@@ -8,6 +8,14 @@ export const MAX_FEEDBACK = 200;
 
 export type FeedbackChoice = "helpful" | "unhelpful";
 
+/** "아쉬워요"를 골랐을 때 중복 선택할 수 있는 이유 칩 */
+export const FEEDBACK_REASONS = [
+  { id: "taste", label: "취향과 달라요" },
+  { id: "compare", label: "비교 포인트가 애매해요" },
+  { id: "budget", label: "예산이 안 맞아요" },
+] as const;
+export type FeedbackReason = (typeof FEEDBACK_REASONS)[number]["id"];
+
 const PLACEHOLDER: Record<FeedbackChoice, string> = {
   helpful: "예) 비교가 한눈에 보여서 좋았어요",
   unhelpful: "예) 취향이 뻔해요",
@@ -22,17 +30,23 @@ export default function RecommendFeedback({
   onSubmit,
   defaultChoice = null,
   defaultText = "",
+  defaultReasons = [],
   defaultSent = false,
 }: {
-  onSubmit?: (choice: FeedbackChoice, text: string) => void;
+  onSubmit?: (choice: FeedbackChoice, text: string, reasons: FeedbackReason[]) => void;
   /** 스토리·테스트에서 상태를 미리 정할 때만 쓴다 */
   defaultChoice?: FeedbackChoice | null;
   defaultText?: string;
+  defaultReasons?: FeedbackReason[];
   defaultSent?: boolean;
 }) {
   const [choice, setChoice] = useState<FeedbackChoice | null>(defaultChoice);
   const [text, setText] = useState(defaultText);
+  const [reasons, setReasons] = useState<FeedbackReason[]>(defaultReasons);
   const [sent, setSent] = useState(defaultSent);
+
+  const toggleReason = (id: FeedbackReason) =>
+    setReasons((prev) => (prev.includes(id) ? prev.filter((r) => r !== id) : [...prev, id]));
 
   if (sent) {
     return (
@@ -48,7 +62,7 @@ export default function RecommendFeedback({
     <section className="rounded-[var(--ds-radius-xl)] bg-surface px-5 py-5">
       <p className="text-body-md font-bold">이 추천이 선물 고르는 데 도움이 됐나요?</p>
       <div className="mt-3 flex gap-2">
-        <Chip label="도움됐어요" icon={<ThumbsUpIcon className="size-4" aria-hidden="true" />} active={choice === "helpful"} onClick={() => setChoice("helpful")} />
+        <Chip label="도움됐어요" icon={<ThumbsUpIcon className="size-4" aria-hidden="true" />} active={choice === "helpful"} onClick={() => { setChoice("helpful"); setReasons([]); }} />
         <Chip label="아쉬워요" icon={<ThumbsDownIcon className="size-4" aria-hidden="true" />} active={choice === "unhelpful"} onClick={() => setChoice("unhelpful")} />
       </div>
 
@@ -58,10 +72,17 @@ export default function RecommendFeedback({
           onSubmit={(e) => {
             e.preventDefault();
             if (!choice) return;
-            onSubmit?.(choice, text.trim());
+            onSubmit?.(choice, text.trim(), choice === "unhelpful" ? reasons : []);
             setSent(true);
           }}
         >
+          {choice === "unhelpful" && (
+            <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="아쉬운 이유 (여러 개 선택 가능)">
+              {FEEDBACK_REASONS.map((r) => (
+                <Chip key={r.id} label={r.label} active={reasons.includes(r.id)} onClick={() => toggleReason(r.id)} />
+              ))}
+            </div>
+          )}
           <textarea
             value={text}
             maxLength={MAX_FEEDBACK}

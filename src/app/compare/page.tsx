@@ -8,8 +8,8 @@ import { BackIcon } from "@/components/Icons";
 import ProductBadges from "@/components/ProductBadges";
 import RecommendFeedback from "@/components/RecommendFeedback";
 import ProductImage from "@/components/ProductImage";
-import { badgesFor, getProduct, lowestPrice, productLink, won } from "@/lib/products";
-import { sendFeedback, trackOutlinkClick } from "@/lib/track";
+import { badgesFor, getProduct, lowestPrice, won } from "@/lib/products";
+import { sendFeedback } from "@/lib/track";
 import { withEulReul } from "@/lib/utils";
 import { useSession } from "@/state/session";
 
@@ -91,34 +91,30 @@ export default function Compare() {
             <p className="mt-4 rounded-[var(--ds-radius-lg)] bg-surface px-4 py-3 text-body-md leading-snug">
               {rec.comparison_point}
             </p>
-            <a
-              href={productLink(product)}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
               className="btn-primary mt-4 !py-3.5"
               onClick={() => {
-                track("Outlink Click", { product_id: product.id, has_product_url: !!product.productUrl });
-                trackOutlinkClick({
-                  product_id: product.id,
-                  mall: product.productUrl ? "상품 링크" : "네이버 쇼핑 검색",
-                  source: "seed",
-                });
+                track("Product Select", { product_id: product.id });
+                router.push(`/product/${product.id}`);
               }}
             >
-              상품 보러 가기
-            </a>
+              상품 선택하기
+            </button>
           </section>
         ))}
 
         <RecommendFeedback
-          onSubmit={(choice, text) => {
+          onSubmit={(choice, text, reasons) => {
             track("Compare Feedback", {
               helpful: choice === "helpful",
+              reasons: reasons.join(","), // 고정된 선택지 id만 보낸다
               text_length: text.length, // 의견 내용은 분석 도구로 보내지 않는다
               product_count: items.length,
             });
             sendFeedback({
               helpful: choice === "helpful",
+              reasons,
               text,
               product_ids: items.map((it) => it.product.id),
             });

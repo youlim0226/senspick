@@ -37,6 +37,7 @@ export function trackOutlinkClick(click: OutlinkClick) {
 
 export interface RecommendFeedback {
   helpful: boolean;
+  reasons?: string[];
   text: string;
   product_ids: string[];
 }
