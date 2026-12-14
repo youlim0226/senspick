@@ -128,6 +128,12 @@ components:
     textColor: "{colors.text}"
     rounded: "{rounded.xl}"
     padding: 16px
+  chip-selected-secondary:
+    backgroundColor: "{colors.brand-subtle}"
+    textColor: "{colors.brand-strong}"
+  chip-selected-neutral:
+    backgroundColor: "{colors.fill-neutral}"
+    textColor: "{colors.text-secondary}"
   tag:
     backgroundColor: "{colors.fill-neutral}"
     textColor: "{colors.text-secondary}"
@@ -262,7 +268,7 @@ shadcn 컴포넌트의 기본 모서리(8~12px)는 앱 화면의 `full`·`xl`과
 - **button-brand (`.btn-primary`):** 화면의 핵심 행동. `brand` 채움, 흰 글자, `full` 모서리. 비활성(`button-brand-disabled`)은 중립 채움 배경에 진한 글자로, 안내 문구를 읽을 수 있게 합니다. 비활성일 때는 버튼 문구로 이유를 알려줍니다("상황·관계·예산을 골라주세요").
 - **button-outline (`.btn-outline`):** 보조 행동(다시 시도, 메시지 복사). 흰 배경에 `brand` 테두리와 글자.
 - **button-brand-subtle (`.btn-subtle`):** `button-brand`보다 한 단계 약한 행동. `brand-subtle` 배경에 `brand-strong` 글자, `full` 모서리. 의견 보내기처럼 주 행동 아래에서 따라오는 제출 버튼에 씁니다. 비활성은 `button-brand`와 같습니다.
-- **chip / chip-selected:** 단일 선택 입력. 선택되면 `brand` 채움으로 바뀝니다. 작은 변형(`chip-sm`)은 화면 상단 요약 바와 드롭다운에 씁니다. 점선 칩(`chip-dashed`)은 "+ 먹을 걸로" 같은 입력 힌트용입니다.
+- **chip / chip-selected:** 단일 선택 입력. 선택되면 `brand` 채움으로 바뀝니다. 작은 변형(`chip-sm`)은 화면 상단 요약 바와 드롭다운에 씁니다. 선택 색은 위계로 나눕니다: 핵심 선택은 `chip-selected`(brand), 한 단계 약한 선택(예: 피드백의 "도움됐어요/아쉬워요")은 `chip-selected-secondary`(brand-subtle), 가장 약한 하위 선택(예: 아쉬운 이유)은 `chip-selected-neutral`(fill-neutral, 회색). 점선 칩(`chip-dashed`)은 "+ 먹을 걸로" 같은 입력 힌트용입니다.
 - **card:** 흰 배경, `line` 테두리, `xl` 모서리. 선택되면 2px `brand` 테두리와 우측 상단의 작은 체크 배지(28px 원, 15px 체크)가 붙습니다.
 - **tag / tag-brand:** 카드 안의 짧은 속성 표시. 중립은 `fill-neutral`, 긍정·강조는 `brand-subtle`.
 - **panel-inverse:** 화면 하단의 어두운 비교 보드 요약, "피키의 한 줄". 그 안의 행동 버튼은 `button-brand`를 씁니다.

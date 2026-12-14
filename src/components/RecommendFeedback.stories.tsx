@@ -25,6 +25,10 @@ export const Unhelpful: Story = { args: { defaultChoice: "unhelpful" } };
 export const UnhelpfulWithReasons: Story = {
   args: { defaultChoice: "unhelpful", defaultReasons: ["taste", "budget"] },
 };
+/** 이유 칩 3개를 모두 고른 상태: 한 줄로 가로 스크롤된다 */
+export const AllReasons: Story = {
+  args: { defaultChoice: "unhelpful", defaultReasons: ["taste", "compare", "budget"] },
+};
 /** 의견을 쓴 상태 */
 export const WithText: Story = {
   args: { defaultChoice: "unhelpful", defaultText: "추천이 다 비슷비슷해서 고르기 어려웠어요." },

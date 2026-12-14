@@ -193,10 +193,16 @@
     @apply relative mx-auto min-h-screen w-full max-w-[430px] bg-white shadow-xl;
   }
   .chip {
-    @apply inline-flex shrink-0 items-center rounded-full border border-line bg-white px-4 py-2 text-label-sm font-bold text-ink-900 transition active:scale-95;
+    @apply inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-line bg-white px-4 py-2 text-label-sm font-bold text-ink-900 transition active:scale-95;
   }
   .chip[data-active="true"] {
     @apply border-brand-500 bg-brand-500 text-white;
+  }
+  .chip[data-active="true"][data-tone="secondary"] {
+    @apply border-brand-50 bg-brand-50 text-brand-700;
+  }
+  .chip[data-active="true"][data-tone="neutral"] {
+    @apply border-ink-100 bg-ink-100 text-ink-700;
   }
   .chip-sm {
     @apply !px-3.5 !py-1.5 !text-label-sm;

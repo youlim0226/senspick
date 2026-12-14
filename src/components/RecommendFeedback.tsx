@@ -10,7 +10,7 @@ export type FeedbackChoice = "helpful" | "unhelpful";
 
 /** "아쉬워요"를 골랐을 때 중복 선택할 수 있는 이유 칩 */
 export const FEEDBACK_REASONS = [
-  { id: "taste", label: "취향과 달라요" },
+  { id: "taste", label: "취향이 뻔해요" },
   { id: "compare", label: "비교 포인트가 애매해요" },
   { id: "budget", label: "예산이 안 맞아요" },
 ] as const;
@@ -18,7 +18,7 @@ export type FeedbackReason = (typeof FEEDBACK_REASONS)[number]["id"];
 
 const PLACEHOLDER: Record<FeedbackChoice, string> = {
   helpful: "예) 비교가 한눈에 보여서 좋았어요",
-  unhelpful: "예) 취향이 뻔해요",
+  unhelpful: "예) 추천이 다 비슷비슷해요",
 };
 
 /**
@@ -62,8 +62,8 @@ export default function RecommendFeedback({
     <section className="rounded-[var(--ds-radius-xl)] bg-surface px-5 py-5">
       <p className="text-body-md font-bold">이 추천이 선물 고르는 데 도움이 됐나요?</p>
       <div className="mt-3 flex gap-2">
-        <Chip label="도움됐어요" icon={<ThumbsUpIcon className="size-4" aria-hidden="true" />} active={choice === "helpful"} onClick={() => { setChoice("helpful"); setReasons([]); }} />
-        <Chip label="아쉬워요" icon={<ThumbsDownIcon className="size-4" aria-hidden="true" />} active={choice === "unhelpful"} onClick={() => setChoice("unhelpful")} />
+        <Chip label="도움됐어요" icon={<ThumbsUpIcon className="size-4" aria-hidden="true" />} active={choice === "helpful"} tone="secondary" onClick={() => { setChoice("helpful"); setReasons([]); }} />
+        <Chip label="아쉬워요" icon={<ThumbsDownIcon className="size-4" aria-hidden="true" />} active={choice === "unhelpful"} tone="secondary" onClick={() => setChoice("unhelpful")} />
       </div>
 
       {choice && (
@@ -77,9 +77,9 @@ export default function RecommendFeedback({
           }}
         >
           {choice === "unhelpful" && (
-            <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="아쉬운 이유 (여러 개 선택 가능)">
+            <div className="mb-3 flex gap-2 overflow-x-auto no-scrollbar" role="group" aria-label="아쉬운 이유 (여러 개 선택 가능)">
               {FEEDBACK_REASONS.map((r) => (
-                <Chip key={r.id} label={r.label} active={reasons.includes(r.id)} onClick={() => toggleReason(r.id)} />
+                <Chip key={r.id} label={r.label} active={reasons.includes(r.id)} tone="neutral" onClick={() => toggleReason(r.id)} />
               ))}
             </div>
           )}

@@ -1,0 +1,19 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import Chip from "./Chip";
+
+const meta = {
+  title: "App/Chip",
+  component: Chip,
+  tags: ["autodocs"],
+  args: { label: "생일" },
+} satisfies Meta<typeof Chip>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+/** 핵심 선택: brand */
+export const Selected: Story = { args: { active: true } };
+/** 한 단계 약한 선택: brand-subtle */
+export const SelectedSecondary: Story = { args: { active: true, tone: "secondary" } };
+/** 가장 약한 하위 선택: 회색 */
+export const SelectedNeutral: Story = { args: { active: true, tone: "neutral" } };
