@@ -1,0 +1,26 @@
+name: design-lint
+
+# DESIGN.md를 고친 푸시·PR에서만 lint를 돌린다. 에러가 있으면 실패한다(경고는 통과).
+on:
+  push:
+    paths:
+      - "DESIGN.md"
+      - ".github/workflows/design-lint.yml"
+  pull_request:
+    paths:
+      - "DESIGN.md"
+      - ".github/workflows/design-lint.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lint DESIGN.md
+        run: npx --yes @google/design.md lint DESIGN.md
