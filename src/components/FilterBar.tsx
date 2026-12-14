@@ -45,7 +45,7 @@ export default function FilterBar() {
         <span className="w-8" />
       </div>
       {current && (
-        <div className="flex animate-fadeIn gap-2 overflow-x-auto bg-brand-50 px-5 py-3 no-scrollbar">
+        <div className="flex animate-fadeIn gap-2 overflow-x-auto bg-surface px-5 py-3 no-scrollbar">
           {current.options.map((opt) => (
             <button
               key={opt}

@@ -58,6 +58,7 @@ export default function RecommendFeedback({
   return (
     <section className="rounded-[var(--ds-radius-xl)] bg-surface px-5 py-5">
       <p className="text-body-md font-bold">이 추천이 선물 고르는 데 도움이 됐나요?</p>
+      {/* 고르기 전에는 둘 다 메인 버튼, 고른 뒤에는 고르지 않은 쪽만 아웃라인으로 낮춘다 */}
       <div className="mt-3 flex gap-2">
         {([
           { id: "helpful", label: "도움됐어요", Icon: ThumbsUpIcon },
@@ -67,7 +68,7 @@ export default function RecommendFeedback({
             key={id}
             type="button"
             aria-pressed={choice === id}
-            className={`btn-outline flex-1 ${choice === id ? "bg-brand-50" : ""}`}
+            className={`flex-1 ${choice && choice !== id ? "btn-outline" : "btn-primary"}`}
             onClick={() => {
               setChoice(id);
               if (id === "helpful") setReasons([]);
@@ -108,7 +109,7 @@ export default function RecommendFeedback({
           <p className="mt-1.5 text-right text-body-sm text-ink-500">
             {text.length}/{MAX_FEEDBACK}
           </p>
-          <button type="submit" className="btn-subtle mt-2">
+          <button type="submit" className="btn-outline mt-2">
             의견 보내기
           </button>
         </form>

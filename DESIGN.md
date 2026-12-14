@@ -197,11 +197,11 @@ Senspick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI 
 - **primary / on-primary:** 제품의 대표 강조색(`#0066FF`)과 그 위의 흰 글자색. shadcn `--primary` 변수에 연결돼 있어 `components/ui`의 Button·Badge 기본 variant가 이 색을 씁니다. 앱 화면 전용 토큰 `brand`와 같은 값입니다.
 - **brand / on-brand:** `primary`와 같은 값(`#0066FF`)의 앱 화면용 이름. Senspick의 유일한 강조색입니다. 화면의 핵심 행동 버튼, 선택된 칩, 선택된 카드 테두리, 링크성 텍스트에 씁니다. 흰 글자 대비는 AA를 넘깁니다.
 - **brand-strong:** `brand`보다 어두운 파랑(`brand-700`). 연한 `brand-subtle` 배경 위의 작은 글자(태그)에 씁니다. `brand` 그대로는 대비가 4.26:1이라 AA에 못 미칩니다.
-- **brand-subtle:** `brand`의 연한 배경. "빠른 배송 가능" 같은 긍정 태그와 드롭다운 펼침 영역에 씁니다.
+- **brand-subtle:** `brand`의 연한 배경. "빠른 배송 가능" 같은 긍정 태그에 씁니다.
 - **danger / danger-subtle:** 오류·파괴적 행동 전용(shadcn `destructive`). 추천 실패 안내처럼 "문제가 생겼다"는 신호가 아니면 쓰지 않습니다.
 - **danger-text:** `danger-subtle`(연한 빨강 배경) 위에 올리는 글자색. `danger` 그대로 쓰면 대비가 AA에 못 미쳐서 더 어둡게 잡았습니다. shadcn `destructive` variant가 씁니다.
 - **muted / on-muted:** shadcn의 보조 배경과 보조 글자색. secondary·ghost 버튼, 비활성 입력 배경에 쓰입니다.
-- **background / surface:** 전체 배경은 항상 `background`(흰색). `surface`(따뜻한 오프화이트)는 카드 안의 말풍선·메시지 박스처럼 "흰 위에 살짝 가라앉은 영역"에만 씁니다.
+- **background / surface:** 전체 배경은 항상 `background`(흰색). `surface`(따뜻한 오프화이트)는 카드 안의 말풍선·메시지 박스, 추천 결과 상단의 드롭다운 펼침 영역처럼 "흰 위에 살짝 가라앉은 영역"에만 씁니다.
 - **border / line:** 구분선 색. 앱 화면의 카드·칩은 따뜻한 `line`, shadcn 컴포넌트는 중립 `border`를 씁니다.
 - **text / text-secondary / text-muted / text-subtle:** 글자 위계 4단계. 본문 제목은 `text`, 태그 글자는 `text-secondary`, 보조 설명은 `text-muted`, 비활성·placeholder는 `text-subtle`입니다. `text-subtle`은 대비가 낮아 **의미 있는 정보 글자(안내 문구 포함)에는 쓰지 않습니다.**
 - **fill-neutral:** 태그·스켈레톤 같은 회색 채움.
@@ -268,7 +268,7 @@ shadcn 컴포넌트의 기본 모서리(8~12px)는 앱 화면의 `full`·`xl`과
 - **button-brand (`.btn-primary`):** 화면의 핵심 행동. `brand` 채움, 흰 글자, `full` 모서리. 비활성(`button-brand-disabled`)은 중립 채움 배경에 진한 글자로, 안내 문구를 읽을 수 있게 합니다. 비활성일 때는 버튼 문구로 이유를 알려줍니다("상황·관계·예산을 골라주세요").
 - **button-outline (`.btn-outline`):** 보조 행동(다시 시도, 메시지 복사). 흰 배경에 `brand` 테두리와 글자.
 - **button-brand-subtle (`.btn-subtle`):** `button-brand`보다 한 단계 약한 행동. `brand-subtle` 배경에 `brand-strong` 글자, `full` 모서리. 의견 보내기처럼 주 행동 아래에서 따라오는 제출 버튼에 씁니다. 비활성은 `button-brand`와 같습니다.
-- **chip / chip-selected:** 단일 선택 입력. 선택되면 `brand` 채움으로 바뀝니다. 작은 변형(`chip-sm`)은 화면 상단 요약 바와 드롭다운에 씁니다. 선택 색은 위계로 나눕니다: 핵심 선택은 `chip-selected`(brand), 한 단계 약한 선택(예: 피드백의 "도움됐어요/아쉬워요")은 `chip-selected-secondary`(brand-subtle), 가장 약한 하위 선택(예: 아쉬운 이유)은 `chip-selected-neutral`(fill-neutral, 회색). 점선 칩(`chip-dashed`)은 "+ 먹을 걸로" 같은 입력 힌트용입니다.
+- **chip / chip-selected:** 단일 선택 입력. 선택되면 `brand` 채움으로 바뀝니다. 작은 변형(`chip-sm`)은 화면 상단 요약 바와 드롭다운에 씁니다. 선택 색은 위계로 나눕니다: 핵심 선택은 `chip-selected`(brand), 한 단계 약한 선택(예: 피드백의 "도움됐어요/아쉬워요")은 `chip-selected-secondary`(brand-subtle), 가장 약한 하위 선택은 `chip-selected-neutral`(fill-neutral, 회색), 버튼 아래의 하위 칩(예: 아쉬운 이유)은 `chip-selected-secondary`에 `chip-sm` 크기를 씁니다. 점선 칩(`chip-dashed`)은 "+ 먹을 걸로" 같은 입력 힌트용입니다.
 - **card:** 흰 배경, `line` 테두리, `xl` 모서리. 선택되면 2px `brand` 테두리와 우측 상단의 작은 체크 배지(28px 원, 15px 체크)가 붙습니다.
 - **tag / tag-brand:** 카드 안의 짧은 속성 표시. 중립은 `fill-neutral`, 긍정·강조는 `brand-subtle`.
 - **panel-inverse:** 화면 하단의 어두운 비교 보드 요약, "피키의 한 줄". 그 안의 행동 버튼은 `button-brand`를 씁니다.
