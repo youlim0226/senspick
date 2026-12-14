@@ -24,6 +24,7 @@ function Detail() {
   const { filters, result } = useSession();
   const [tone, setTone] = useState<Tone>("warm");
   const [copied, setCopied] = useState(false);
+  const [edits, setEdits] = useState<Partial<Record<Tone, string>>>({});
 
   const product = getProduct(id);
   if (!product) {
@@ -44,7 +45,7 @@ function Detail() {
   // 1순위 상품은 AI가 만든 메시지를, 나머지는 상황별 템플릿을 쓴다
   const isTop = result?.recommendations[0]?.product_id === product.id;
   const messages = { ...makeMessages(product, filters.occasion), ...(isTop && result ? result.messages : {}) };
-  const text = messages[tone];
+  const text = edits[tone] ?? messages[tone]; // 직접 고친 문구가 있으면 그것을 쓴다
 
   const copy = async () => {
     try {
@@ -78,29 +79,6 @@ function Detail() {
           </p>
           <p className="mt-1 text-[21px] font-extrabold leading-tight">{product.name}</p>
         </div>
-      </section>
-
-      <section className="card mt-5 p-6">
-        <h3 className="text-[19px] font-extrabold">이 선물과 함께 보낼 한 줄 메시지</h3>
-        <div className="mt-4 flex gap-2">
-          {TONES.map((t) => (
-            <button key={t.id} className="chip" data-active={tone === t.id} onClick={() => setTone(t.id)}>
-              {t.label}
-            </button>
-          ))}
-        </div>
-        <p className="mt-4 rounded-2xl bg-surface px-5 py-4 text-[18px] leading-relaxed">{text}</p>
-        <button className="btn-outline mt-4" onClick={copy}>
-          {copied ? (
-            <>
-              <CheckIcon size={20} /> 복사됐어요
-            </>
-          ) : (
-            <>
-              <CopyIcon size={20} /> 메시지 복사
-            </>
-          )}
-        </button>
       </section>
 
       <h2 className="title mt-9">
@@ -142,6 +120,36 @@ function Detail() {
       <p className="mt-3 text-[13px] text-ink-500">
         표시된 가격은 대표 가격이며 실제 판매가·배송과 다를 수 있어요.
       </p>
+
+      <section className="card mt-5 p-6">
+        <h3 className="text-[19px] font-extrabold">이 선물과 함께 보낼 한 줄 메시지</h3>
+        <div className="mt-4 flex gap-2">
+          {TONES.map((t) => (
+            <button key={t.id} className="chip data-[active=true]:border-inverse data-[active=true]:bg-inverse data-[active=true]:text-on-inverse" data-active={tone === t.id} onClick={() => setTone(t.id)}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <textarea
+          value={text}
+          onChange={(e) => setEdits((prev) => ({ ...prev, [tone]: e.target.value }))}
+          rows={4}
+          maxLength={200}
+          aria-label="함께 보낼 한 줄 메시지 (직접 수정할 수 있어요)"
+          className="mt-4 block w-full resize-none rounded-2xl border border-transparent bg-surface px-5 py-4 text-body-md leading-relaxed outline-none transition focus:border-brand-500"
+        />
+        <button className="btn-outline mt-4" onClick={copy}>
+          {copied ? (
+            <>
+              <CheckIcon size={20} /> 복사됐어요
+            </>
+          ) : (
+            <>
+              <CopyIcon size={20} /> 메시지 복사
+            </>
+          )}
+        </button>
+      </section>
     </main>
   );
 }
