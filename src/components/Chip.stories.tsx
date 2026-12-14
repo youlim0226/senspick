@@ -15,5 +15,7 @@ export const Default: Story = {};
 export const Selected: Story = { args: { active: true } };
 /** 한 단계 약한 선택: brand-subtle */
 export const SelectedSecondary: Story = { args: { active: true, tone: "secondary" } };
+/** 버튼과 구분되는 작은 칩(하위 선택용) */
+export const SmallSecondary: Story = { args: { active: true, tone: "secondary", size: "sm" } };
 /** 가장 약한 하위 선택: 회색 */
 export const SelectedNeutral: Story = { args: { active: true, tone: "neutral" } };

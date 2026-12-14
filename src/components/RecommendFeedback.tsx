@@ -16,10 +16,7 @@ export const FEEDBACK_REASONS = [
 ] as const;
 export type FeedbackReason = (typeof FEEDBACK_REASONS)[number]["id"];
 
-const PLACEHOLDER: Record<FeedbackChoice, string> = {
-  helpful: "예) 비교가 한눈에 보여서 좋았어요",
-  unhelpful: "예) 추천이 다 비슷비슷해요",
-};
+const PLACEHOLDER = "더 알려주실 게 있다면 적어주세요 (선택)";
 
 /**
  * "이 추천이 선물 고르는 데 도움이 됐나요?" 피드백.
@@ -62,8 +59,24 @@ export default function RecommendFeedback({
     <section className="rounded-[var(--ds-radius-xl)] bg-surface px-5 py-5">
       <p className="text-body-md font-bold">이 추천이 선물 고르는 데 도움이 됐나요?</p>
       <div className="mt-3 flex gap-2">
-        <Chip label="도움됐어요" icon={<ThumbsUpIcon className="size-4" aria-hidden="true" />} active={choice === "helpful"} tone="secondary" onClick={() => { setChoice("helpful"); setReasons([]); }} />
-        <Chip label="아쉬워요" icon={<ThumbsDownIcon className="size-4" aria-hidden="true" />} active={choice === "unhelpful"} tone="secondary" onClick={() => setChoice("unhelpful")} />
+        {([
+          { id: "helpful", label: "도움됐어요", Icon: ThumbsUpIcon },
+          { id: "unhelpful", label: "아쉬워요", Icon: ThumbsDownIcon },
+        ] as const).map(({ id, label, Icon }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={choice === id}
+            className={`btn-outline flex-1 ${choice === id ? "bg-brand-50" : ""}`}
+            onClick={() => {
+              setChoice(id);
+              if (id === "helpful") setReasons([]);
+            }}
+          >
+            <Icon className="size-4" aria-hidden="true" />
+            {label}
+          </button>
+        ))}
       </div>
 
       {choice && (
@@ -79,7 +92,7 @@ export default function RecommendFeedback({
           {choice === "unhelpful" && (
             <div className="mb-3 flex gap-2 overflow-x-auto no-scrollbar" role="group" aria-label="아쉬운 이유 (여러 개 선택 가능)">
               {FEEDBACK_REASONS.map((r) => (
-                <Chip key={r.id} label={r.label} active={reasons.includes(r.id)} tone="neutral" onClick={() => toggleReason(r.id)} />
+                <Chip key={r.id} label={r.label} active={reasons.includes(r.id)} tone="secondary" size="sm" onClick={() => toggleReason(r.id)} />
               ))}
             </div>
           )}
@@ -87,7 +100,7 @@ export default function RecommendFeedback({
             value={text}
             maxLength={MAX_FEEDBACK}
             onChange={(e) => setText(e.target.value)}
-            placeholder={PLACEHOLDER[choice]}
+            placeholder={PLACEHOLDER}
             rows={3}
             aria-label="추천에 대한 의견"
             className="block w-full resize-none rounded-[var(--ds-radius-lg)] border border-line bg-white px-4 py-3 text-body-md outline-none transition placeholder:text-ink-500 focus:border-brand-500"
