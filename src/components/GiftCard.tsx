@@ -31,12 +31,12 @@ export default function GiftCard({
     <>
       <ProductImage product={product} src={image} />
       <div className="min-w-0 flex-1">
+        <ProductBadges badges={badgesFor(product, rec, peers)} className="mb-1.5 pr-8" />
         <p className="pr-8 text-label-lg font-extrabold leading-tight">{product.name}</p>
         <p className="mt-1 text-label-lg font-extrabold">{won(lowestPrice(product))}</p>
         <p className="mt-1 line-clamp-2 text-body-md leading-snug text-ink-500">
           {rec ? rec.one_line_pitch : product.summary}
         </p>
-        <ProductBadges badges={badgesFor(product, rec, peers)} className="mt-2.5" />
       </div>
       {onToggle && (
         <span

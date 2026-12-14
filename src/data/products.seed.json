@@ -729,5 +729,192 @@
     ],
     "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p20",
     "productUrl": "https://brand.naver.com/pradabeauty/products/13100316819"
+  },
+  {
+    "id": "p21",
+    "name": "고단백 슈톨렌 450g",
+    "short_name": "고단백 슈톨렌",
+    "brand": "",
+    "emoji": "🍞",
+    "tint": "from-orange-100 to-amber-200",
+    "occasions": [
+      "감사",
+      "응원",
+      "생일"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "건강",
+      "간식",
+      "달콤"
+    ],
+    "avoid": [
+      "알레르기",
+      "밀가루",
+      "견과"
+    ],
+    "summary": "단백질을 높인 가벼운 연말 디저트, 슈톨렌 450g",
+    "malls": [
+      {
+        "mall": "네이버 쇼핑",
+        "price": 11160,
+        "delivery": null,
+        "url": "https://search.shopping.naver.com/catalog/53072108807"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p21",
+    "productUrl": "https://search.shopping.naver.com/catalog/53072108807"
+  },
+  {
+    "id": "p22",
+    "name": "폴로 목도리",
+    "short_name": "폴로 목도리",
+    "brand": "폴로",
+    "emoji": "🧣",
+    "tint": "from-stone-200 to-amber-300",
+    "occasions": [
+      "생일",
+      "감사",
+      "응원"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "실용",
+      "감성",
+      "미니멀"
+    ],
+    "avoid": [],
+    "summary": "겨울 내내 두르기 좋은 폴로 목도리",
+    "malls": [
+      {
+        "mall": "네이버 스마트스토어",
+        "price": 87800,
+        "delivery": null,
+        "url": "https://smartstore.naver.com/planz/products/4743011426"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p22",
+    "productUrl": "https://smartstore.naver.com/planz/products/4743011426"
+  },
+  {
+    "id": "p23",
+    "name": "두피 우드 괄사",
+    "short_name": "두피 괄사",
+    "brand": "벤튼",
+    "emoji": "🪵",
+    "tint": "from-amber-100 to-orange-200",
+    "occasions": [
+      "감사",
+      "응원",
+      "생일"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "힐링",
+      "건강",
+      "실용"
+    ],
+    "avoid": [],
+    "summary": "두피를 시원하게 풀어주는 우드 괄사",
+    "malls": [
+      {
+        "mall": "네이버 브랜드스토어",
+        "price": 8900,
+        "delivery": null,
+        "url": "https://brand.naver.com/benton/products/7471673718"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p23",
+    "productUrl": "https://brand.naver.com/benton/products/7471673718"
+  },
+  {
+    "id": "p24",
+    "name": "미니괄사",
+    "short_name": "미니괄사",
+    "brand": "리터니티",
+    "emoji": "💆",
+    "tint": "from-pink-100 to-rose-200",
+    "occasions": [
+      "감사",
+      "응원",
+      "생일"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "힐링",
+      "건강",
+      "실용"
+    ],
+    "avoid": [],
+    "summary": "작아서 들고 다니기 좋은 미니 괄사",
+    "malls": [
+      {
+        "mall": "네이버 브랜드스토어",
+        "price": 35100,
+        "delivery": null,
+        "url": "https://brand.naver.com/returnity/products/9776167159"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p24",
+    "productUrl": "https://brand.naver.com/returnity/products/9776167159"
+  },
+  {
+    "id": "p25",
+    "name": "헤트라스 스톤디퓨저",
+    "short_name": "스톤디퓨저",
+    "brand": "헤트라스",
+    "emoji": "🪨",
+    "tint": "from-slate-100 to-slate-300",
+    "occasions": [
+      "집들이",
+      "생일",
+      "감사"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "향기",
+      "인테리어",
+      "감성"
+    ],
+    "avoid": [
+      "향",
+      "알레르기"
+    ],
+    "summary": "은은하게 향이 퍼지는 스톤 디퓨저",
+    "malls": [
+      {
+        "mall": "네이버 브랜드스토어",
+        "price": 34500,
+        "delivery": null,
+        "url": "https://brand.naver.com/hetras/products/11282026220"
+      }
+    ],
+    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p25",
+    "productUrl": "https://brand.naver.com/hetras/products/11282026220"
   }
 ]

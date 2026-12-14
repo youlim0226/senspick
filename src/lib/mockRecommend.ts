@@ -49,7 +49,7 @@ function score(p: Product, input: RecommendInput) {
   return s;
 }
 
-function deliveryNote(p: Product) {
+export function deliveryNote(p: Product) {
   return hasFastDelivery(p)
     ? "빠른 배송 가능 (제휴몰 기준)"
     : "일반 택배 2~3일 소요 (제휴몰 기준)";

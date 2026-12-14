@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import ChatInput from "@/components/ChatInput";
 import FilterBar from "@/components/FilterBar";
 import GiftCard from "@/components/GiftCard";
+import GiftCardSkeleton from "@/components/GiftCardSkeleton";
 import Ghost from "@/components/Ghost";
 import { fetchRecommend } from "@/lib/api";
 import { fallbackCards, getProduct } from "@/lib/products";
@@ -92,8 +93,8 @@ export default function Concierge() {
           <>
             <PickyBubble>취향을 정리하고 있어요…</PickyBubble>
             <div className="space-y-2.5" aria-busy="true">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="h-[116px] animate-pulse rounded-[28px] bg-ink-100" />
+              {[0, 1, 2, 3].map((i) => (
+                <GiftCardSkeleton key={i} />
               ))}
             </div>
           </>

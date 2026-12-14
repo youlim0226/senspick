@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { PRODUCTS, hasFastDelivery, lowestPrice } from "./products";
+import { deliveryNote } from "./mockRecommend";
+import { PRODUCTS, getProduct, lowestPrice } from "./products";
 import {
   BUDGETS,
   Product,
@@ -26,7 +27,6 @@ const SYSTEM_PROMPT = `당신은 2030 소비층의 선물 고민을 빠르게 �
 - 상황(occasion)·관계(relation)·예산(budget)과 자연어 취향을 함께 고려합니다. 취향을 모르겠다고 하면 상황과 관계에 맞는 무난하고 센스 있는 선택을 고릅니다.
 - reason_tag: '#키워드' 형태의 짧은 추천 사유 태그 1개.
 - one_line_pitch: 이 상품을 왜 골랐는지 한 줄(45자 이내).
-- delivery_note: 후보 데이터의 fast_delivery 값만 근거로, 빠른 배송 가능이면 "빠른 배송 가능 (제휴몰 기준)", 아니면 "일반 택배 2~3일 소요 (제휴몰 기준)"라고 씁니다.
 - comparison_point: 다른 후보와 구별되는 이 상품만의 결정적 장점 1줄(35자 이내, "~해요"로 끝나는 완결 문장). 다른 상품을 언급하지 않아도 단독으로 읽혀야 하며, 후보끼리 서로 다른 장점을 짚습니다.
 - messages.warm / messages.witty: 1순위 상품을 선물할 때 쓰는 한 줄 메시지(각 70자 이내). 각각 다정한 톤, 위트 있는 톤.
 - 가격·재고·배송은 제공된 데이터 밖의 사실을 지어내지 않습니다. 최저가 보장, 쿠폰·할인, 앱 내 결제·장바구니·주문 같은 기능은 언급하지 않습니다.
@@ -49,14 +49,12 @@ const OUTPUT_SCHEMA = {
           "product_id",
           "reason_tag",
           "one_line_pitch",
-          "delivery_note",
           "comparison_point",
         ],
         properties: {
           product_id: str,
           reason_tag: str,
           one_line_pitch: str,
-          delivery_note: str,
           comparison_point: str,
         },
       },
@@ -81,7 +79,6 @@ function candidateView(p: Product) {
     traits: p.traits,
     avoid: p.avoid,
     lowest_price: lowestPrice(p),
-    fast_delivery: hasFastDelivery(p),
   };
 }
 
@@ -112,7 +109,7 @@ function validate(
   allowed: Set<string>,
 ): RecommendResponse {
   const r = raw as {
-    recommendations?: Partial<Recommendation>[];
+    recommendations?: Partial<Omit<Recommendation, "delivery_note">>[];
     messages?: { warm?: unknown; witty?: unknown };
   };
   if (!r || !Array.isArray(r.recommendations)) throw new Error("bad shape");
@@ -125,7 +122,6 @@ function validate(
     if (
       !isStr(rec.reason_tag) ||
       !isStr(rec.one_line_pitch) ||
-      !isStr(rec.delivery_note) ||
       !isStr(rec.comparison_point)
     )
       continue;
@@ -134,7 +130,7 @@ function validate(
       product_id: rec.product_id,
       reason_tag: rec.reason_tag,
       one_line_pitch: rec.one_line_pitch,
-      delivery_note: rec.delivery_note,
+      delivery_note: deliveryNote(getProduct(rec.product_id)!), // 배송 문구는 데이터로 정해지므로 모델이 쓰지 않고 서버가 채운다
       comparison_point: rec.comparison_point,
     });
     if (recommendations.length === 5) break;
@@ -162,7 +158,7 @@ export async function recommendWithLLM(input: RecommendInput): Promise<Recommend
   const response = await client.messages.create(
     {
       model: model(),
-      max_tokens: 4000,
+      max_tokens: 1500,
       system: SYSTEM_PROMPT,
       messages: [{ role: "user", content: buildUserContent(input, candidates) }],
       output_config: { format: { type: "json_schema", schema: OUTPUT_SCHEMA } },
