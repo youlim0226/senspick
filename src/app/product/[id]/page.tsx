@@ -55,6 +55,8 @@ function Detail() {
   const text = edits[tone] ?? messages[tone]; // 직접 고친 문구가 있으면 그것을 쓴다
 
   const copy = async () => {
+    // 메시지 내용은 보내지 않는다 (톤과 직접 고쳤는지만)
+    track("Message Copy", { product_id: product.id, tone, edited: edits[tone] !== undefined });
     try {
       await navigator.clipboard.writeText(text);
     } catch {
