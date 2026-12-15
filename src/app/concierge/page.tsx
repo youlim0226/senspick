@@ -10,11 +10,19 @@ import GiftCardSkeleton from "@/components/GiftCardSkeleton";
 import Ghost from "@/components/Ghost";
 import { fetchRecommend } from "@/lib/api";
 import { fallbackCards, getProduct } from "@/lib/products";
-import { Recommendation } from "@/lib/types";
+import { Recommendation, RecommendResponse } from "@/lib/types";
 import { useSession } from "@/state/session";
 
 const FAIL_MESSAGE =
   "지금 취향을 정리하는 데 잠시 문제가 생겼어요. 상황과 예산 칩으로 먼저 골라보시겠어요?";
+
+/** 조건에 딱 맞는 상품이 없어 비슷한 상품으로 대신 추천했을 때의 안내 문구 */
+function relaxedMessage(f: RecommendResponse["relaxed_for"], n: number) {
+  const tail = "마음에 드는 걸 담으면 비교해 드릴게요.";
+  if (f?.kind && f.same_kind) return `${f.budget ?? ""} ${f.kind}는 없지만, 다른 ${f.kind} ${n}개를 골랐어요. ${tail}`.trim();
+  if (f?.kind) return `${f.budget ? `${f.budget} ` : ""}${f.kind}는 없지만, 비슷한 선물 ${n}개를 골랐어요. ${tail}`;
+  return `${f?.budget ?? "말씀하신 가격대"}에 딱 맞는 선물은 없어서, 가장 비슷한 가격대의 선물 ${n}개를 골랐어요. ${tail}`;
+}
 
 function PickyBubble({ children }: { children: React.ReactNode }) {
   return (
@@ -192,9 +200,9 @@ export default function Concierge() {
           <>
             <PickyBubble>
               {baseCount === 0
-                ? `${filters.budget} 가격대 선물은 아직 준비 중이에요. 다른 예산을 골라보시겠어요?`
+                ? `${filters.budget ?? "말씀하신"} 가격대 선물은 아직 준비 중이에요. 다른 예산을 골라보시겠어요?`
                 : result.relaxed
-                  ? `${filters.budget}에 딱 맞는 선물은 없어서, 가장 비슷한 가격대의 선물 ${baseCount}개를 골랐어요. 마음에 드는 걸 담으면 비교해 드릴게요.`
+                  ? relaxedMessage(result.relaxed_for, baseCount)
                   : baseText
                     ? `말씀하신 취향을 반영해 ${baseCount}개를 골랐어요. 마음에 드는 걸 담으면 비교해 드릴게요.`
                     : `조건에 맞는 선물 ${baseCount}개를 골랐어요. 마음에 드는 걸 담으면 비교해 드릴게요.`}

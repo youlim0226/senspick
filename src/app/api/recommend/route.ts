@@ -3,6 +3,7 @@ import { llmEnabled, recommendWithLLM } from "@/lib/llm";
 import { mockRecommend } from "@/lib/mockRecommend";
 import { fetchShopData } from "@/lib/naver";
 import { PRODUCTS, budgetRange, getProduct, lowestPrice } from "@/lib/products";
+import { budgetFromText, kindLabel, relevantIds } from "@/lib/relevance";
 import { clientIp, rateLimited } from "@/lib/rateLimit";
 import {
   BUDGETS,
@@ -54,9 +55,11 @@ export async function POST(req: Request) {
 
   // 예산을 고르면 실제 최저가가 그 구간에 드는 상품만 후보로 쓴다 (AI·mock 공통, 프롬프트에만 맡기지 않는다)
   // 이미 보여준 상품(exclude_ids)은 뺀다. 조건에 맞는 상품이 적으면 적은 개수만 추천한다.
-  const { budget } = input.filters;
+  // 요청한 상품 종류(예: 디저트)가 있으면 그 종류만 후보로 쓴다. 예산을 안 골랐어도 "5만원짜리"처럼 말했으면 읽는다.
+  const budget = input.filters.budget ?? budgetFromText(input.text);
   const excluded = new Set(input.exclude_ids ?? []);
-  const all = input.candidate_ids ?? PRODUCTS.map((p) => p.id);
+  const kind = relevantIds(input.text);
+  const all = (input.candidate_ids ?? PRODUCTS.map((p) => p.id)).filter((id) => !kind || kind.has(id));
   let pool = all.filter((id) => !excluded.has(id));
   let relaxed = false;
   if (budget) {
@@ -69,9 +72,10 @@ export async function POST(req: Request) {
     if (all.some((id) => gap(id) === 0)) {
       pool = pool.filter((id) => gap(id) === 0);
     } else {
-      // 해당 가격대 상품이 없다 → 가장 가까운 가격대의 비슷한 상품으로 대신 추천한다
+      // 해당 가격대 상품이 없다 → 같은 종류 중 예산보다 싼 것을 먼저, 그다음 가까운 가격대 순으로 대신 추천한다
       relaxed = true;
-      pool = [...pool].sort((a, b) => gap(a) - gap(b)).slice(0, 4);
+      const rank = (id: string) => (lowestPrice(getProduct(id)!) >= max ? 1e9 : 0) + gap(id);
+      pool = [...pool].sort((a, b) => rank(a) - rank(b)).slice(0, 4);
     }
   }
   if (pool.length === 0) {
@@ -108,7 +112,11 @@ export async function POST(req: Request) {
         return [rec.product_id, await fetchShopData(p)] as const;
       }),
     );
-    if (relaxed) result.relaxed = true;
+    if (relaxed) {
+      result.relaxed = true;
+      const said = input.filters.budget ? null : input.text.match(/\d+(?:\.\d+)?\s*만\s*원/)?.[0].replace(/\s+/g, "");
+      result.relaxed_for = { budget: said ?? budget!, kind: kindLabel(input.text), same_kind: true };
+    }
     result.offers = Object.fromEntries(
       entries.filter(([, d]) => d.offers.length > 0).map(([id, d]) => [id, d.offers]),
     );

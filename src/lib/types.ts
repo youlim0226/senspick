@@ -65,6 +65,11 @@ export interface RecommendResponse {
   mode?: string;
   /** 예산에 정확히 맞는 상품이 없어 가장 가까운 가격대의 비슷한 상품으로 대신 추천했는지 */
   relaxed?: boolean;
+  /**
+   * relaxed일 때 안내 문구용. budget: 맞는 상품이 없던 예산(없으면 null), kind: 요청한 상품 종류(있으면),
+   * same_kind: 같은 종류의 다른 가격대 상품인지(true), 종류 자체가 없어 비슷한 상품으로 대신한 건지(false)
+   */
+  relaxed_for?: { budget: string | null; kind: string | null; same_kind: boolean };
 }
 
 export interface RecommendInput {

@@ -23,6 +23,7 @@ const SYSTEM_PROMPT = `당신은 2030 소비층의 선물 고민을 빠르게 �
 - 반드시 <candidates>에 있는 상품만 추천하고, product_id는 그 목록의 값만 그대로 씁니다. 목록에 없는 ID를 만들지 않습니다.
 - 4~5개를 추천하고(후보가 부족하면 있는 만큼만 추천합니다. 후보는 가격대에 맞춰 이미 걸러진 목록입니다. 단 <note>가 있으면 예산에 맞는 상품이 없어 가장 가까운 가격대의 비슷한 상품으로 대신한 것이니, 예산에 딱 맞는 것처럼 말하지 않습니다), 가장 잘 맞는 상품을 맨 앞에 둡니다.
 - 유저가 명시한 비선호 조건(향수·향, 알레르기, 부피 등)을 어기는 상품은 절대 추천하지 않습니다. 상품의 avoid 키워드와 대조하세요.
+- <user_text>가 요청한 상품 종류(예: 디저트, 커피)와 무관한 상품은 후보에 있어도 추천하지 않습니다. 개수가 적어도 괜찮습니다. 단 요청한 종류·조건에 맞는 후보가 하나도 없으면 가장 비슷한 후보를 추천하되 exact_match를 false로 하고, requested에 요청한 것을 짧은 명사로 씁니다(예: "와인"). 맞는 후보가 있거나 특정 종류를 요청하지 않았으면 exact_match는 true, requested는 빈 문자열입니다.
 - <user_text>가 있으면 그것이 가장 중요한 기준입니다. 요청한 상품 종류·취향·분위기에 맞는 상품을 상위에 두고, 상황(occasion)·관계(relation)는 보조 기준으로만 씁니다. 같은 필터라도 user_text가 다르면 추천 구성과 순서가 확실히 달라져야 합니다. one_line_pitch와 reason_tag에는 user_text의 어떤 점을 반영했는지 드러냅니다.
 - 상황(occasion)·관계(relation)·예산(budget)과 자연어 취향을 함께 고려합니다. 취향을 모르겠다고 하면 상황과 관계에 맞는 무난하고 센스 있는 선택을 고릅니다.
 - reason_tag: '#키워드' 형태의 짧은 추천 사유 태그 1개.
@@ -38,8 +39,10 @@ const str = { type: "string" } as const;
 const OUTPUT_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["recommendations", "messages"],
+  required: ["recommendations", "messages", "exact_match", "requested"],
   properties: {
+    exact_match: { type: "boolean" },
+    requested: str,
     recommendations: {
       type: "array",
       items: {
@@ -112,6 +115,8 @@ function validate(
   const r = raw as {
     recommendations?: Partial<Omit<Recommendation, "delivery_note">>[];
     messages?: { warm?: unknown; witty?: unknown };
+    exact_match?: unknown;
+    requested?: unknown;
   };
   if (!r || !Array.isArray(r.recommendations)) throw new Error("bad shape");
 
@@ -139,11 +144,17 @@ function validate(
   if (recommendations.length < 1) throw new Error("too few valid recommendations");
   if (!isStr(r.messages?.warm) || !isStr(r.messages?.witty)) throw new Error("bad messages");
 
-  return {
+  const res: RecommendResponse = {
     summary_filters: input.filters,
     recommendations,
     messages: { warm: r.messages.warm, witty: r.messages.witty },
   };
+  // 요청한 종류가 후보에 하나도 없어 비슷한 상품으로 대신한 경우 → 화면에서 "~는 없지만 비슷한 선물" 안내
+  if (r.exact_match === false && isStr(r.requested)) {
+    res.relaxed = true;
+    res.relaxed_for = { budget: input.filters.budget, kind: r.requested.trim(), same_kind: false };
+  }
+  return res;
 }
 
 export async function recommendWithLLM(input: RecommendInput): Promise<RecommendResponse> {
@@ -159,7 +170,8 @@ export async function recommendWithLLM(input: RecommendInput): Promise<Recommend
   const response = await client.messages.create(
     {
       model: model(),
-      max_tokens: 1000,
+      max_tokens: 1500,
+      thinking: { type: "disabled" }, // 추천 문구는 바로 생성한다. 생각 단계가 토큰을 다 쓰면 응답이 비어 mock으로 대체되고 느려진다
       system: SYSTEM_PROMPT,
       messages: [{ role: "user", content: buildUserContent(input, candidates) }],
       output_config: { format: { type: "json_schema", schema: OUTPUT_SCHEMA } },
