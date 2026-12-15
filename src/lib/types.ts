@@ -63,10 +63,16 @@ export interface RecommendResponse {
   offers?: Record<string, Mall[]>;
   /** 클라이언트가 응답 헤더(x-sensepick-mode)에서 채우는 값: llm | mock | mock-fallback */
   mode?: string;
+  /** 예산에 정확히 맞는 상품이 없어 가장 가까운 가격대의 비슷한 상품으로 대신 추천했는지 */
+  relaxed?: boolean;
 }
 
 export interface RecommendInput {
   filters: Filters;
   text: string; // 최대 300자
   candidate_ids?: string[];
+  /** 이미 보여준 상품 ID. "취향 더 말하기"로 상품을 더 추가할 때 이 상품들은 빼고 고른다 */
+  exclude_ids?: string[];
+  /** 서버가 채우는 값(클라이언트 입력은 무시): 예산에 맞는 상품이 없어 비슷한 가격대 후보로 대신하는 경우 */
+  relaxed?: boolean;
 }

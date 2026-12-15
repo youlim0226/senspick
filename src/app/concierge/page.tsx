@@ -10,6 +10,7 @@ import GiftCardSkeleton from "@/components/GiftCardSkeleton";
 import Ghost from "@/components/Ghost";
 import { fetchRecommend } from "@/lib/api";
 import { fallbackCards, getProduct } from "@/lib/products";
+import { Recommendation } from "@/lib/types";
 import { useSession } from "@/state/session";
 
 const FAIL_MESSAGE =
@@ -38,14 +39,33 @@ export default function Concierge() {
   const [failed, setFailed] = useState(false);
   const [nonce, setNonce] = useState(0);
   const reqId = useRef(0);
+  // "취향 더 말하기"로 상품을 더 추가하는 중인지, 그동안 보여줄 입력 문장, 추가 이력
+  const addRef = useRef<string | null>(null);
+  const [appending, setAppending] = useState<string | null>(null);
+  const [appendFailed, setAppendFailed] = useState(false);
+  const [baseText, setBaseText] = useState(chat);
+  const [turns, setTurns] = useState<{ text: string; count: number }[]>([]);
 
-  // 필터·채팅이 바뀌거나 재시도할 때마다 추천을 다시 받는다
+  // 필터·채팅이 바뀌거나 재시도할 때마다 추천을 받는다. 취향을 더 말한 경우엔 기존 상품은 두고 새 상품만 뒤에 붙인다.
   useEffect(() => {
     const id = ++reqId.current;
+    const addText = addRef.current;
+    addRef.current = null;
+    const base = addText && result ? result : null;
     setLoading(true);
     setFailed(false);
+    setAppendFailed(false);
+    setAppending(base ? addText : null);
+    if (!base) {
+      setTurns([]);
+      setBaseText(chat);
+    }
     const startedAt = performance.now();
-    fetchRecommend({ filters, text: chat })
+    fetchRecommend({
+      filters,
+      text: chat,
+      exclude_ids: base?.recommendations.map((r) => r.product_id),
+    })
       .then((res) => {
         if (id !== reqId.current) return;
         track("Recommend Result Shown", {
@@ -53,18 +73,36 @@ export default function Concierge() {
           mode: res.mode ?? "unknown", // llm | mock | mock-fallback
           latency_ms: Math.round(performance.now() - startedAt),
           has_text: chat.length > 0, // 입력 내용은 보내지 않는다
+          appended: !!base,
+          relaxed: !!res.relaxed,
         });
-        setResult(res);
-        clearSelected();
+        if (base) {
+          setResult({
+            ...base,
+            recommendations: [...base.recommendations, ...res.recommendations],
+            images: { ...base.images, ...res.images },
+            offers: { ...base.offers, ...res.offers },
+          });
+          setTurns((t) => [...t, { text: addText!, count: res.recommendations.length }]);
+        } else {
+          setResult(res);
+          clearSelected();
+        }
       })
       .catch(() => {
         if (id !== reqId.current) return;
         track("Recommend Failed", { latency_ms: Math.round(performance.now() - startedAt) });
-        setResult(null);
-        setFailed(true);
+        if (base) {
+          setAppendFailed(true); // 이미 보여준 상품은 그대로 둔다
+        } else {
+          setResult(null);
+          setFailed(true);
+        }
       })
       .finally(() => {
-        if (id === reqId.current) setLoading(false);
+        if (id !== reqId.current) return;
+        setLoading(false);
+        setAppending(null);
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters, chat, nonce]);
@@ -75,21 +113,52 @@ export default function Concierge() {
     .map((id) => recs.find((r) => r.product_id === id))
     .filter((r): r is NonNullable<typeof r> => !!r);
   const canCompare = picked.length >= 2;
+  const baseCount = recs.length - turns.reduce((n, t) => n + t.count, 0);
+
+  const renderCards = (list: Recommendation[]) => (
+    <div className="space-y-2.5">
+      {list.map((rec) => {
+        const p = getProduct(rec.product_id);
+        return p ? (
+          <GiftCard
+            key={p.id}
+            product={p}
+            rec={rec}
+            image={result?.images?.[p.id]}
+            peers={peerProducts}
+            selected={selected.includes(p.id)}
+            onToggle={() => {
+              const adding = !selected.includes(p.id);
+              track("Gift Card Toggle", {
+                product_id: p.id,
+                action: adding ? "add" : "remove",
+                rank: recs.indexOf(rec) + 1,
+                selected_count: selected.length + (adding ? 1 : -1),
+              });
+              toggleSelected(p.id);
+            }}
+          />
+        ) : null;
+      })}
+    </div>
+  );
+
+  const userBubble = (text: string) => (
+    <div className="flex justify-end">
+      <p className="max-w-[85%] rounded-[20px] bg-ink-900 px-4 py-2.5 text-body-md font-medium text-white">
+        {text}
+      </p>
+    </div>
+  );
 
   return (
     <main className="pb-96">
       <FilterBar />
 
       <div className="space-y-4 px-5 pt-2">
-        {chat && (
-          <div className="flex justify-end">
-            <p className="max-w-[85%] rounded-[20px] bg-ink-900 px-4 py-2.5 text-body-md font-medium text-white">
-              {chat}
-            </p>
-          </div>
-        )}
+        {baseText && userBubble(baseText)}
 
-        {loading && (
+        {loading && !appending && (
           <>
             <PickyBubble>취향을 정리하고 있어요…</PickyBubble>
             <div className="space-y-2.5" aria-busy="true">
@@ -119,40 +188,49 @@ export default function Concierge() {
           </>
         )}
 
-        {!loading && !failed && result && (
+        {!failed && result && (!loading || appending) && (
           <>
             <PickyBubble>
-              {recs.length === 0
+              {baseCount === 0
                 ? `${filters.budget} 가격대 선물은 아직 준비 중이에요. 다른 예산을 골라보시겠어요?`
-                : chat
-                  ? `말씀하신 취향을 반영해 ${recs.length}개를 다시 골랐어요. 마음에 드는 걸 담으면 비교해 드릴게요.`
-                  : `조건에 맞는 선물 ${recs.length}개를 골랐어요. 마음에 드는 걸 담으면 비교해 드릴게요.`}
+                : result.relaxed
+                  ? `${filters.budget}에 딱 맞는 선물은 없어서, 가장 비슷한 가격대의 선물 ${baseCount}개를 골랐어요. 마음에 드는 걸 담으면 비교해 드릴게요.`
+                  : baseText
+                    ? `말씀하신 취향을 반영해 ${baseCount}개를 골랐어요. 마음에 드는 걸 담으면 비교해 드릴게요.`
+                    : `조건에 맞는 선물 ${baseCount}개를 골랐어요. 마음에 드는 걸 담으면 비교해 드릴게요.`}
             </PickyBubble>
-            <div className="space-y-2.5">
-              {recs.map((rec) => {
-                const p = getProduct(rec.product_id);
-                return p ? (
-                  <GiftCard
-                    key={p.id}
-                    product={p}
-                    rec={rec}
-                    image={result.images?.[p.id]}
-                    peers={peerProducts}
-                    selected={selected.includes(p.id)}
-                    onToggle={() => {
-                      const adding = !selected.includes(p.id);
-                      track("Gift Card Toggle", {
-                        product_id: p.id,
-                        action: adding ? "add" : "remove",
-                        rank: recs.indexOf(rec) + 1,
-                        selected_count: selected.length + (adding ? 1 : -1),
-                      });
-                      toggleSelected(p.id);
-                    }}
-                  />
-                ) : null;
-              })}
-            </div>
+            {renderCards(recs.slice(0, baseCount))}
+
+            {turns.map((t, i) => {
+              const start = baseCount + turns.slice(0, i).reduce((n, x) => n + x.count, 0);
+              return (
+                <div key={i} className="space-y-4">
+                  {userBubble(t.text)}
+                  <PickyBubble>
+                    {t.count > 0
+                      ? `말씀하신 취향을 반영해 ${t.count}개를 더 골랐어요.`
+                      : "더 추가할 만한 선물을 찾지 못했어요. 지금 고른 선물에서 비교해 보세요."}
+                  </PickyBubble>
+                  {renderCards(recs.slice(start, start + t.count))}
+                </div>
+              );
+            })}
+
+            {appending && (
+              <>
+                {userBubble(appending)}
+                <PickyBubble>취향을 반영해 더 찾고 있어요…</PickyBubble>
+                <div className="space-y-2.5" aria-busy="true">
+                  {[0, 1].map((i) => (
+                    <GiftCardSkeleton key={i} />
+                  ))}
+                </div>
+              </>
+            )}
+
+            {appendFailed && (
+              <PickyBubble>추가 선물을 찾는 데 문제가 생겼어요. 한 번 더 말씀해 주시겠어요?</PickyBubble>
+            )}
           </>
         )}
       </div>
@@ -161,7 +239,13 @@ export default function Concierge() {
         <ChatInput
           onSubmit={(t) => {
             track("Refine Chat Submit", { text_length: t.length }); // 내용은 보내지 않는다
-            setChat(t);
+            if (result && !failed && !loading) {
+              // 기존 상품은 그대로 두고, 이어서 말한 취향까지 합쳐 새 상품만 더 받는다
+              addRef.current = t;
+              setChat(`${chat} ${t}`.trim().slice(-300));
+            } else {
+              setChat(t);
+            }
           }}
         />
         <div className="mt-3 rounded-[var(--ds-radius-xl)] bg-ink-900 p-4 text-white">
@@ -170,6 +254,7 @@ export default function Concierge() {
               비교 보드 <span className="text-[#3D8BFF]">{picked.length}개</span>
             </p>
           </div>
+          {!canCompare && <p className="mt-1 text-body-sm text-ink-300">2개 이상 고르면 비교해드려요</p>}
           <button
             className="btn-primary mt-3 !py-2.5"
             disabled={!canCompare}
