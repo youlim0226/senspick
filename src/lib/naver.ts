@@ -42,7 +42,7 @@ export async function fetchShopData(product: Product): Promise<ShopData> {
         "X-Naver-Client-Id": process.env.NAVER_CLIENT_ID!,
         "X-Naver-Client-Secret": process.env.NAVER_CLIENT_SECRET!,
       },
-      signal: AbortSignal.timeout(4000),
+      signal: AbortSignal.timeout(2500),
       cache: "no-store",
     });
     if (!res.ok) return empty;

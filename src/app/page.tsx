@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { track } from "@/lib/analytics";
 import Ghost from "@/components/Ghost";
@@ -107,8 +107,25 @@ export default function Onboarding() {
     router.push("/home");
   };
 
+  // 좌우로 밀어서 넘기기 (가로로 50px 넘게, 세로보다 가로 이동이 클 때만)
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touch.current;
+    touch.current = null;
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx < 0) setStep((n) => Math.min(n + 1, STEPS.length - 1));
+    else setStep((n) => Math.max(n - 1, 0));
+  };
+
   return (
-    <main className="flex min-h-screen flex-col px-6 pb-7 pt-6">
+    <main
+      className="flex min-h-dvh flex-col px-6 pb-10 pt-4"
+      onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+      onTouchEnd={onTouchEnd}
+    >
       <header className="flex items-center justify-between">
         <Logo />
         <button className="text-body-md font-medium text-ink-500" onClick={() => go("skip")}>
@@ -116,18 +133,18 @@ export default function Onboarding() {
         </button>
       </header>
 
-      <div key={step} className="mt-6 flex h-[400px] animate-fadeIn flex-col justify-center">
+      <div key={step} className="mt-2 flex h-80 animate-fadeIn flex-col justify-center">
         {step === 0 && <Illustration1 />}
         {step === 1 && <Illustration2 />}
         {step === 2 && <Illustration3 />}
       </div>
 
-      <section className="mt-4">
+      <section className="mt-2">
         <h1 className="title whitespace-pre-line">{s.title}</h1>
         <p className="mt-3 text-body-md leading-normal text-ink-500">{s.body}</p>
       </section>
 
-      <div className="mt-auto flex justify-center gap-1.5 pt-6" aria-label={`${step + 1} / ${STEPS.length}`}>
+      <div className="mt-auto flex justify-center gap-1.5 pt-4" aria-label={`${step + 1} / ${STEPS.length}`}>
         {STEPS.map((_, i) => (
           <span
             key={i}
@@ -136,7 +153,7 @@ export default function Onboarding() {
         ))}
       </div>
 
-      <button className="btn-primary mt-6" onClick={() => (last ? go("finish") : setStep(step + 1))}>
+      <button className="btn-primary mt-4" onClick={() => (last ? go("finish") : setStep(step + 1))}>
         {s.cta}
       </button>
     </main>

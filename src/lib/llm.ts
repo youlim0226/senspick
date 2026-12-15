@@ -10,7 +10,7 @@ import {
 } from "./types";
 
 // 바꾸려면 ANTHROPIC_MODEL 환경 변수로 덮어쓴다.
-export const DEFAULT_MODEL = "claude-sonnet-5-5";
+export const DEFAULT_MODEL = "claude-haiku-5-5"; // 응답 속도를 위해 빠른 모델이 기본값
 export const model = () => process.env.ANTHROPIC_MODEL?.trim() || DEFAULT_MODEL;
 
 /** ANTHROPIC_API_KEY가 있을 때만 AI 추천을 쓴다. 없으면 호출 측에서 mock으로 대체한다. */
@@ -158,7 +158,7 @@ export async function recommendWithLLM(input: RecommendInput): Promise<Recommend
   const response = await client.messages.create(
     {
       model: model(),
-      max_tokens: 1500,
+      max_tokens: 1000,
       system: SYSTEM_PROMPT,
       messages: [{ role: "user", content: buildUserContent(input, candidates) }],
       output_config: { format: { type: "json_schema", schema: OUTPUT_SCHEMA } },
