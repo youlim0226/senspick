@@ -23,7 +23,7 @@ function Group({
   const { filters, setFilter } = useSession();
   return (
     <section className="mt-8">
-      <h2 className="mb-3 text-label-sm font-extrabold">{title}</h2>
+      <h2 className="mb-3 text-label-lg font-extrabold">{title}</h2>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => (
           <button
