@@ -8,6 +8,7 @@ import { clientIp, rateLimited } from "@/lib/rateLimit";
 import {
   BUDGETS,
   Filters,
+  GENDERS,
   OCCASIONS,
   RELATIONS,
   RecommendInput,
@@ -29,6 +30,7 @@ function parseInput(body: unknown): RecommendInput | null {
   const filters: Filters = {
     occasion: pick(f.occasion, OCCASIONS),
     relation: pick(f.relation, RELATIONS),
+    gender: pick(f.gender, GENDERS),
     budget: pick(f.budget, BUDGETS.map((x) => x.label)),
   };
   const text = (typeof b.text === "string" ? b.text : "").trim().slice(0, MAX_TEXT);

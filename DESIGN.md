@@ -240,7 +240,7 @@ Senspick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI 
 글꼴은 **Pretendard**를 지정했지만 웹폰트를 번들하지 않았습니다. 설치돼 있지 않으면 `-apple-system, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif` 순으로 대체됩니다(`tailwind.config.ts`). 한글 가독성을 위해 라틴 전용 글꼴(Geist 등)은 쓰지 않습니다.
 
 - **title (28px / 800):** 모든 페이지의 큰 제목은 `.title` 클래스 하나로 통일합니다. 메인의 "어떤 선물을 찾고 있나요?"는 한 줄에 들어가도록 자간을 더 좁힙니다.
-- **heading / subheading (20px, 18px / 800):** 상단 내비게이션 제목, 메인의 그룹 제목(상황·관계·예산).
+- **heading / subheading (20px, 18px / 800):** 상단 내비게이션 제목, 메인의 그룹 제목(상황·관계·성별·예산).
 - **body-lg / body-md / body-sm:** 설명 18px, 카드 안 문장 16px, 면책 같은 작은 안내 13px.
 - **label-lg / label-md / label-sm:** 버튼 16px, 칩·태그 14px. 굵기로 위계를 만들고 크기는 최소로 늘립니다.
 - **ui-label (14px / 500):** shadcn 컴포넌트(Button·Input)의 기본 글자 크기.
@@ -274,7 +274,7 @@ shadcn 컴포넌트의 기본 모서리(8~12px)는 앱 화면의 `full`·`xl`과
 
 앱 화면용 직접 만든 클래스와 shadcn 컴포넌트를 구분해서 정의했습니다.
 
-- **button-brand (`.btn-primary`):** 화면의 핵심 행동. `brand` 채움, 흰 글자, `full` 모서리. 비활성(`button-brand-disabled`)은 중립 채움 배경에 진한 글자로, 안내 문구를 읽을 수 있게 합니다. 비활성일 때는 버튼 문구로 이유를 알려줍니다("상황·관계·예산을 골라주세요").
+- **button-brand (`.btn-primary`):** 화면의 핵심 행동. `brand` 채움, 흰 글자, `full` 모서리. 비활성(`button-brand-disabled`)은 중립 채움 배경에 진한 글자로, 안내 문구를 읽을 수 있게 합니다. 비활성일 때는 버튼 문구로 이유를 알려줍니다("상황, 관계, 성별, 예산을 골라주세요").
 - **button-outline (`.btn-outline`):** 보조 행동(다시 시도, 메시지 복사). 흰 배경에 `brand` 테두리와 글자.
 - **button-toggle (`.btn-toggle`):** 두 개 이상 중 하나를 고르는 버튼(예: 피드백의 "도움됐어요/아쉬워요"). 선택 전에는 흰 배경에 `line` 회색 테두리, 선택하면 `brand` 채움(`button-toggle-selected`)으로 바뀝니다. 두 상태의 테두리 두께·패딩·아이콘 간격이 같아서 눌러도 내용 위치가 변하지 않습니다.
 - **button-brand-subtle (`.btn-subtle`):** `button-brand`보다 한 단계 약한 행동. `brand-subtle` 배경에 `brand-strong` 글자, `full` 모서리. 의견 보내기처럼 주 행동 아래에서 따라오는 제출 버튼에 씁니다. 비활성은 `button-brand`와 같습니다.

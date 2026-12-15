@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Ghost from "@/components/Ghost";
 import Logo from "@/components/Logo";
 import { SparkleIcon } from "@/components/Icons";
-import { BUDGETS, Filters, OCCASIONS, RELATIONS } from "@/lib/types";
+import { BUDGETS, Filters, GENDERS, OCCASIONS, RELATIONS } from "@/lib/types";
 import { useSession } from "@/state/session";
 
 const HINTS = ["먹을 걸로", "미니멀하게", "취향을 잘 몰라요"];
@@ -45,7 +45,7 @@ export default function Home() {
   const router = useRouter();
   const { filters, setChat, setResult, clearSelected } = useSession();
   const [text, setText] = useState("");
-  const ready = !!(filters.occasion && filters.relation && filters.budget);
+  const ready = !!(filters.occasion && filters.relation && filters.gender && filters.budget);
 
   const addHint = (h: string) =>
     setText((t) => (t.includes(h) ? t : t ? `${t}, ${h}` : h).slice(0, 300));
@@ -54,6 +54,7 @@ export default function Home() {
     track("Find Gifts Click", {
       occasion: filters.occasion ?? null,
       relation: filters.relation ?? null,
+      gender: filters.gender ?? null,
       budget: filters.budget ?? null,
       has_text: text.trim().length > 0, // 입력 내용은 보내지 않는다
     });
@@ -74,10 +75,11 @@ export default function Home() {
         <span className="text-label-sm font-bold text-ink-500">피키 · AI 선물 가이드</span>
       </div>
       <h1 className="title mt-3 whitespace-nowrap !tracking-[-0.04em]">어떤 선물을 찾고 있나요?</h1>
-      <p className="mt-3 text-body-md text-ink-500">세 가지만 고르면 바로 골라 드릴게요.</p>
+      <p className="mt-3 text-body-md text-ink-500">네 가지만 고르면 바로 골라 드릴게요.</p>
 
       <Group title="상황" field="occasion" options={OCCASIONS} />
       <Group title="관계" field="relation" options={RELATIONS} />
+      <Group title="성별" field="gender" options={GENDERS} />
       <Group title="예산" field="budget" options={BUDGETS.map((b) => b.label)} />
 
       <section className="mt-8">
@@ -105,7 +107,7 @@ export default function Home() {
 
       <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 bg-gradient-to-t from-white via-white to-transparent px-6 pb-8 pt-10">
         <button className="btn-primary" disabled={!ready} onClick={go}>
-          {ready ? "선물 후보 보기" : "상황·관계·예산을 골라주세요"}
+          {ready ? "선물 후보 보기" : "상황, 관계, 성별, 예산을 골라주세요"}
         </button>
       </div>
     </main>

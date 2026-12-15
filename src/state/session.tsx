@@ -23,6 +23,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [filters, setFilters] = useState<Filters>({
     occasion: null,
     relation: null,
+    gender: null,
     budget: null,
   });
   const [chat, setChat] = useState("");

@@ -1,5 +1,6 @@
 export const OCCASIONS = ["생일", "집들이", "감사", "응원"] as const;
 export const RELATIONS = ["친구", "가족", "연인", "직장동료"] as const;
+export const GENDERS = ["남자", "여자"] as const; // 선물 받는 사람의 성별
 export const BUDGETS = [
   { label: "2만원 이하", min: 0, max: 20000 },
   { label: "2~3만원", min: 20000, max: 30000 },
@@ -8,6 +9,7 @@ export const BUDGETS = [
 ] as const;
 
 export type Occasion = (typeof OCCASIONS)[number];
+export type Gender = (typeof GENDERS)[number];
 export type Relation = (typeof RELATIONS)[number];
 export type BudgetLabel = (typeof BUDGETS)[number]["label"];
 export type Delivery = "일반 택배" | "빠른 배송";
@@ -41,6 +43,7 @@ export interface Product {
 export interface Filters {
   occasion: Occasion | null;
   relation: Relation | null;
+  gender: Gender | null;
   budget: BudgetLabel | null;
 }
 
