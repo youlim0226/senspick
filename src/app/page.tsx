@@ -63,12 +63,12 @@ function Illustration2() {
         <MiniChips label="상황" items={[{ text: "생일", on: true }, { text: "집들이" }, { text: "감사" }]} />
         <MiniChips label="관계" items={[{ text: "친구", on: true }, { text: "연인" }, { text: "가족" }]} />
         <div className="mt-5 flex flex-col items-center gap-1.5" aria-label="더 있어요">
-          {[0, 1, 2].map((i) => (
+          {[0, 1].map((i) => (
             <span key={i} className="size-1.5 rounded-full bg-ink-300" />
           ))}
         </div>
       </div>
-      <div className="absolute -bottom-[18px] left-[46%] rounded-2xl border border-line bg-white px-3.5 py-2 text-label-sm font-semibold">
+      <div className="absolute -bottom-[18px] left-[54%] whitespace-nowrap rounded-2xl border border-line bg-white px-3.5 py-2 text-label-sm font-semibold">
         미니멀리스트야!
       </div>
       <Ghost size={76} className="absolute -bottom-[68px] -right-[26%]" />
@@ -95,7 +95,7 @@ function Illustration3() {
           <CopyIcon size={16} /> 메시지 복사
         </p>
       </div>
-      <Ghost size={72} mood="happy" className="mt-2 ml-3" />
+      <Ghost size={72} mood="happy" className="mt-2 ml-10" />
     </div>
   );
 }
