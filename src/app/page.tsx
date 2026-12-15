@@ -95,7 +95,7 @@ function Illustration3() {
           <CopyIcon size={16} /> 메시지 복사
         </p>
       </div>
-      <Ghost size={72} mood="happy" className="mt-2 ml-10" />
+      <Ghost size={72} mood="happy" className="mt-2 ml-3" />
     </div>
   );
 }
