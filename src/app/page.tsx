@@ -14,8 +14,8 @@ const STEPS = [
     cta: "다음",
   },
   {
-    title: "칩 네 번이면\n충분해요",
-    body: "상황·관계·성별·예산만 고르고, 취향은 피키에게 편하게 말해 주세요. 잘 몰라도 괜찮아요.",
+    title: "칩 네번이면\n충분해요",
+    body: "네가지 칩만 고르고 취향은 피키에게 편하게 말해 주세요. 잘 몰라도 괜찮아요.",
     cta: "다음",
   },
   {
@@ -62,7 +62,11 @@ function Illustration2() {
       <div className="rounded-[var(--ds-radius-xl)] border border-line bg-white p-5">
         <MiniChips label="상황" items={[{ text: "생일", on: true }, { text: "집들이" }, { text: "감사" }]} />
         <MiniChips label="관계" items={[{ text: "친구", on: true }, { text: "연인" }, { text: "가족" }]} />
-        <MiniChips label="예산" items={[{ text: "~3만원" }, { text: "~5만원", on: true }]} />
+        <div className="mt-5 flex justify-center gap-1.5" aria-label="더 있어요">
+          {[0, 1, 2].map((i) => (
+            <span key={i} className="size-1.5 rounded-full bg-ink-300" />
+          ))}
+        </div>
       </div>
       <div className="absolute -bottom-[18px] left-[36%] rounded-2xl border border-line bg-white px-3.5 py-2 text-label-sm font-semibold">
         미니멀리스트야!
@@ -80,13 +84,13 @@ function Illustration3() {
         <p className="text-label-sm font-bold">
           비교 보드 <span className="text-[#3D8BFF]">2개</span>
         </p>
-        <p className="mt-1.5 text-body-md font-medium">
+        <p className="mt-1.5 text-ui-label font-medium">
           드립백은 패키징이 고급스럽고, 그래놀라는 매일 먹기 실용적이에요.
         </p>
       </div>
       <div className="ml-[19%] mt-3 w-[93%] rounded-[var(--ds-radius-xl)] border border-line bg-white p-4">
         <p className="text-body-sm font-bold text-ink-500">함께 보낼 한 줄 메시지</p>
-        <p className="mt-1.5 text-body-md font-medium">생일 축하해! 네 취향 떠올리면서 골랐어.</p>
+        <p className="mt-1.5 text-ui-label font-medium">생일 축하해! 네 취향 떠올리면서 골랐어.</p>
         <p className="mt-3 flex items-center gap-1.5 text-label-sm font-bold">
           <CopyIcon size={16} /> 메시지 복사
         </p>
