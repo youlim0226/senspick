@@ -28,7 +28,7 @@ colors:
 typography:
   title:
     fontFamily: Pretendard
-    fontSize: 32px
+    fontSize: 28px
     fontWeight: 800
     lineHeight: 1.3
     letterSpacing: -0.025em
@@ -239,7 +239,7 @@ Senspick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI 
 
 글꼴은 **Pretendard**를 지정했지만 웹폰트를 번들하지 않았습니다. 설치돼 있지 않으면 `-apple-system, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif` 순으로 대체됩니다(`tailwind.config.ts`). 한글 가독성을 위해 라틴 전용 글꼴(Geist 등)은 쓰지 않습니다.
 
-- **title (32px / 800):** 모든 페이지의 큰 제목은 `.title` 클래스 하나로 통일합니다. 메인의 "어떤 선물을 찾고 있나요?"는 한 줄에 들어가도록 자간을 더 좁힙니다.
+- **title (28px / 800):** 모든 페이지의 큰 제목은 `.title` 클래스 하나로 통일합니다. 메인의 "어떤 선물을 찾고 있나요?"는 한 줄에 들어가도록 자간을 더 좁힙니다.
 - **heading / subheading (20px, 18px / 800):** 상단 내비게이션 제목, 메인의 그룹 제목(상황·관계·예산).
 - **body-lg / body-md / body-sm:** 설명 18px, 카드 안 문장 16px, 면책 같은 작은 안내 13px.
 - **label-lg / label-md / label-sm:** 버튼 16px, 칩·태그 14px. 굵기로 위계를 만들고 크기는 최소로 늘립니다.
@@ -292,7 +292,7 @@ shadcn 컴포넌트의 기본 모서리(8~12px)는 앱 화면의 `full`·`xl`과
 ## Do's and Don'ts
 
 - **Do** 하단 고정 CTA(`button-brand`)는 한 화면에 하나만 둡니다. 보조 행동은 `button-outline`이나 `ghost`로 낮춥니다. (목록 카드 안에서 반복되는 "A로 선택", "구매하기"는 카드마다 하나씩만 허용합니다.)
-- **Do** 모든 페이지의 큰 제목은 `.title`(32px)로 통일합니다. 화면마다 제목 크기를 따로 정하지 않습니다.
+- **Do** 모든 페이지의 큰 제목은 `.title`(28px)로 통일합니다. 화면마다 제목 크기를 따로 정하지 않습니다.
 - **Don't** 컴포넌트에 hex나 임의 색을 직접 쓰지 않습니다. `primary`·`brand`·`danger`·`muted`처럼 역할 토큰(Tailwind 클래스)만 씁니다.
 - **Don't** `danger`를 장식이나 강조에 쓰지 않습니다. 오류와 파괴적 행동에만 씁니다. 선택됨·강조는 항상 `brand`입니다.
 - **Don't** shadcn 컴포넌트를 앱 화면에 기본 모서리(8~12px) 그대로 넣지 않습니다. 같은 화면 안에서 `full`·`xl` 모서리와 섞이지 않도록 `rounded-full` 등으로 맞춥니다.

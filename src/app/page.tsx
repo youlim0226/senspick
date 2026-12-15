@@ -58,7 +58,7 @@ function Illustration1() {
 /** 2페이지: 칩 카드 + 말풍선 + 피키 */
 function Illustration2() {
   return (
-    <div className="relative mb-12 ml-[6%] w-[76%]">
+    <div className="relative mb-12 ml-[8%] w-[66%]">
       <div className="rounded-[var(--ds-radius-xl)] border border-line bg-white p-5">
         <MiniChips label="상황" items={[{ text: "생일", on: true }, { text: "집들이" }, { text: "감사" }]} />
         <MiniChips label="관계" items={[{ text: "친구", on: true }, { text: "연인" }, { text: "가족" }]} />
@@ -75,7 +75,7 @@ function Illustration2() {
 /** 3페이지: 비교 보드 + 한 줄 메시지 + 웃는 피키 */
 function Illustration3() {
   return (
-    <div className="relative ml-[6%] w-[79%]">
+    <div className="relative ml-[8%] w-[70%]">
       <div className="rounded-[var(--ds-radius-xl)] bg-ink-900 p-4 text-white">
         <p className="text-label-sm font-bold">
           비교 보드 <span className="text-[#3D8BFF]">2개</span>
@@ -133,23 +133,31 @@ export default function Onboarding() {
         </button>
       </header>
 
-      <div key={step} className="mt-2 flex h-80 animate-fadeIn flex-col justify-center">
+      <div key={step} className={`mt-2 flex h-80 animate-fadeIn flex-col justify-center ${step > 0 ? "pt-6" : ""}`}>
         {step === 0 && <Illustration1 />}
         {step === 1 && <Illustration2 />}
         {step === 2 && <Illustration3 />}
       </div>
 
-      <section className="mt-2">
+      <section className="mt-6">
         <h1 className="title whitespace-pre-line">{s.title}</h1>
         <p className="mt-3 text-body-md leading-normal text-ink-500">{s.body}</p>
       </section>
 
-      <div className="mt-auto flex justify-center gap-1.5 pt-4" aria-label={`${step + 1} / ${STEPS.length}`}>
+      <div className="mt-auto flex justify-center pt-4" aria-label={`${step + 1} / ${STEPS.length}`}>
         {STEPS.map((_, i) => (
-          <span
+          <button
             key={i}
-            className={`h-1.5 rounded-full transition-all ${i === step ? "w-5 bg-brand-500" : "w-1.5 bg-ink-300"}`}
-          />
+            type="button"
+            aria-label={`${i + 1}번째 안내로 이동`}
+            aria-current={i === step}
+            onClick={() => setStep(i)}
+            className="flex h-6 items-center px-1"
+          >
+            <span
+              className={`h-1.5 rounded-full transition-all ${i === step ? "w-5 bg-brand-500" : "w-1.5 bg-ink-300"}`}
+            />
+          </button>
         ))}
       </div>
 

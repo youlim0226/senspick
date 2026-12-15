@@ -40,7 +40,7 @@
   --color-fill-neutral: #edebe5;
   --color-inverse: #16161a;
   --color-on-inverse: #ffffff;
-  --text-title: 32px;
+  --text-title: 28px;
   --text-heading: 20px;
   --text-subheading: 18px;
   --text-body-lg: 18px;
@@ -232,7 +232,7 @@
   }
   /* 모든 페이지의 큰 제목: 32 */
   .title {
-    @apply text-[32px] font-extrabold leading-[1.3] tracking-tight;
+    @apply text-title font-extrabold leading-[1.3] tracking-tight;
   }
   .no-scrollbar {
     scrollbar-width: none;
