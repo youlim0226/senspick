@@ -1,11 +1,12 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { BackIcon, CheckIcon, CopyIcon } from "@/components/Icons";
 import ProductImage from "@/components/ProductImage";
 import { getProduct, won } from "@/lib/products";
 import { makeMessages } from "@/lib/messages";
+import { track } from "@/lib/analytics";
 import { trackOutlinkClick } from "@/lib/track";
 import { useSession } from "@/state/session";
 
@@ -27,6 +28,12 @@ function Detail() {
   const [edits, setEdits] = useState<Partial<Record<Tone, string>>>({});
 
   const product = getProduct(id);
+
+  // 제휴 링크 CTR의 분모: 상품 상세를 본 횟수 (Outlink Click / Product View)
+  useEffect(() => {
+    if (product) track("Product View", { product_id: product.id });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product?.id]);
   if (!product) {
     return (
       <main className="p-8 text-center">

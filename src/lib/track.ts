@@ -1,5 +1,7 @@
 /** 아웃링크 클릭 추적 (클라이언트). 개인정보 없이 탭 단위 익명 세션 ID만 사용한다. */
 
+import { track } from "@/lib/analytics";
+
 export interface OutlinkClick {
   product_id: string;
   mall: string;
@@ -20,6 +22,8 @@ export function sessionId() {
 }
 
 export function trackOutlinkClick(click: OutlinkClick) {
+  // 제휴 링크 CTR의 분자 (믹스패널). 서버 로그 전송은 아래에서 그대로 한다.
+  track("Outlink Click", { product_id: click.product_id, mall: click.mall, source: click.source });
   const body = JSON.stringify({
     event: "outlink_click",
     session_id: sessionId(),
