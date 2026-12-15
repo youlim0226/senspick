@@ -88,19 +88,14 @@ function Illustration3() {
           드립백은 패키징이 고급스럽고, 그래놀라는 매일 먹기 실용적이에요.
         </p>
       </div>
-      <div className="ml-[8%] w-max">
-        <div className="mt-3 rounded-[var(--ds-radius-xl)] border border-line bg-white p-4">
-          <p className="text-body-sm font-bold text-ink-500">함께 보낼 한 줄 메시지</p>
-          <p className="mt-1.5 whitespace-nowrap text-ui-label font-medium">생일 축하해! 네 취향 떠올리면서 골랐어.</p>
-          <p className="mt-3 flex items-center gap-1.5 text-label-sm font-bold">
-            <CopyIcon size={16} /> 메시지 복사
-          </p>
-        </div>
-        {/* 피키는 메시지 박스의 오른쪽 끝에 맞춘다 */}
-        <div className="mt-2 flex justify-end">
-          <Ghost size={72} mood="happy" />
-        </div>
+      <div className="ml-[8%] mt-3 w-max rounded-[var(--ds-radius-xl)] border border-line bg-white p-4">
+        <p className="text-body-sm font-bold text-ink-500">함께 보낼 한 줄 메시지</p>
+        <p className="mt-1.5 whitespace-nowrap text-ui-label font-medium">생일 축하해! 네 취향 떠올리면서 골랐어.</p>
+        <p className="mt-3 flex items-center gap-1.5 text-label-sm font-bold">
+          <CopyIcon size={16} /> 메시지 복사
+        </p>
       </div>
+      <Ghost size={72} mood="happy" className="mt-2 ml-10" />
     </div>
   );
 }
