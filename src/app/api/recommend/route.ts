@@ -9,6 +9,7 @@ import {
   BUDGETS,
   Filters,
   GENDERS,
+  MAX_OCCASION_NOTE,
   OCCASIONS,
   RELATIONS,
   RecommendInput,
@@ -29,6 +30,7 @@ function parseInput(body: unknown): RecommendInput | null {
   const f = (b.filters ?? {}) as Record<string, unknown>;
   const filters: Filters = {
     occasion: pick(f.occasion, OCCASIONS),
+    occasion_note: typeof f.occasion_note === "string" ? f.occasion_note.trim().slice(0, MAX_OCCASION_NOTE) : "",
     relation: pick(f.relation, RELATIONS),
     gender: pick(f.gender, GENDERS),
     budget: pick(f.budget, BUDGETS.map((x) => x.label)),

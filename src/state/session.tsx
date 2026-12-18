@@ -22,6 +22,7 @@ const SessionCtx = createContext<SessionValue | null>(null);
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [filters, setFilters] = useState<Filters>({
     occasion: null,
+    occasion_note: "",
     relation: null,
     gender: null,
     budget: null,

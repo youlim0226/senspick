@@ -262,9 +262,8 @@ export default function Concierge() {
         )}
       </div>
 
-      <Toast message={toast} />
-
       <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 bg-gradient-to-t from-white via-white to-transparent px-5 pb-6 pt-8">
+        <Toast message={toast} />
         <ChatInput
           onSubmit={(t) => {
             track("Refine Chat Submit", { text_length: t.length }); // 내용은 보내지 않는다

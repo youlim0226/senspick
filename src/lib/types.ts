@@ -1,6 +1,6 @@
-export const OCCASIONS = ["생일", "집들이", "감사", "응원"] as const;
+export const OCCASIONS = ["생일", "집들이", "감사", "응원", "기타"] as const;
 export const RELATIONS = ["친구", "가족", "연인", "직장동료"] as const;
-export const GENDERS = ["남자", "여자"] as const; // 선물 받는 사람의 성별
+export const GENDERS = ["남자", "여자", "상관없음"] as const; // 선물 받는 사람의 성별 (상관없음 = 성별을 가리지 않음)
 export const BUDGETS = [
   { label: "2만원 이하", min: 0, max: 20000 },
   { label: "2~3만원", min: 20000, max: 30000 },
@@ -42,6 +42,8 @@ export interface Product {
 
 export interface Filters {
   occasion: Occasion | null;
+  /** 상황이 "기타"일 때 직접 적은 상황 (최대 20자) */
+  occasion_note?: string;
   relation: Relation | null;
   gender: Gender | null;
   budget: BudgetLabel | null;
@@ -83,4 +85,12 @@ export interface RecommendInput {
   exclude_ids?: string[];
   /** 서버가 채우는 값(클라이언트 입력은 무시): 예산에 맞는 상품이 없어 비슷한 가격대 후보로 대신하는 경우 */
   relaxed?: boolean;
+}
+
+export const MAX_OCCASION_NOTE = 20;
+
+/** 화면·문구에 쓰는 상황 이름. "기타"면 직접 적은 말을 쓴다. */
+export function occasionLabel(f: Pick<Filters, "occasion" | "occasion_note">): string | null {
+  if (!f.occasion) return null;
+  return f.occasion === "기타" ? f.occasion_note?.trim() || "기타" : f.occasion;
 }

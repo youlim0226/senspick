@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { pickFallback, pickWithLLM } from "@/lib/comparePick";
 import { getProduct } from "@/lib/products";
 import { clientIp, rateLimited } from "@/lib/rateLimit";
-import { BUDGETS, Filters, GENDERS, OCCASIONS, Product, RELATIONS } from "@/lib/types";
+import { BUDGETS, Filters, GENDERS, MAX_OCCASION_NOTE, OCCASIONS, Product, RELATIONS } from "@/lib/types";
 
 export const maxDuration = 30;
 
@@ -28,6 +28,7 @@ export async function POST(req: Request) {
   const f = (body.filters ?? {}) as Record<string, unknown>;
   const filters: Filters = {
     occasion: pick(f.occasion, OCCASIONS),
+    occasion_note: typeof f.occasion_note === "string" ? f.occasion_note.trim().slice(0, MAX_OCCASION_NOTE) : "",
     relation: pick(f.relation, RELATIONS),
     gender: pick(f.gender, GENDERS),
     budget: pick(f.budget, BUDGETS.map((b) => b.label)),
