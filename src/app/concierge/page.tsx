@@ -184,7 +184,7 @@ export default function Concierge() {
         {loading && !appending && (
           <>
             <PickyBubble>
-              <StepLoading steps={loadingSteps(filters)} />
+              <StepLoading steps={loadingSteps(filters, chat)} />
             </PickyBubble>
             <div className="space-y-2.5" aria-busy="true">
               {[0, 1, 2, 3].map((i) => (

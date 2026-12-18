@@ -20,3 +20,12 @@ export const WithFilters: Story = {
 export const NoFilters: Story = {
   args: { steps: loadingSteps({ occasion: null, relation: null, gender: null, budget: null }) },
 };
+/** 채팅에 쓴 상품 종류·취향 키워드까지 반영 */
+export const WithChatKeywords: Story = {
+  args: {
+    steps: loadingSteps(
+      { occasion: "생일", relation: "연인", gender: null, budget: null },
+      "미니멀하고 감성적인 디퓨저면 좋겠어요. 3만원 정도",
+    ),
+  },
+};
