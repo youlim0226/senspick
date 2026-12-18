@@ -263,6 +263,11 @@ export default function Concierge() {
             </p>
           </div>
           {!canCompare && <p className="mt-1 text-body-sm text-ink-300">2개 이상 고르면 비교해드려요</p>}
+          {selected.length >= 4 && (
+            <p className="mt-1 text-body-sm text-ink-300" aria-live="polite">
+              최대 4개까지 담을 수 있어요. 다른 상품을 담으려면 하나를 빼 주세요
+            </p>
+          )}
           <button
             className="btn-primary mt-3 !py-2.5"
             disabled={!canCompare}
