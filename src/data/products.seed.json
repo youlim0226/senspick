@@ -544,7 +544,7 @@
   },
   {
     "id": "p16",
-    "name": "탬버린즈 핸드크림",
+    "name": "탬버린즈 핸드크림 15ml",
     "brand": "플로어",
     "emoji": "🤲",
     "tint": "from-pink-100 to-rose-200",
@@ -570,17 +570,17 @@
     "summary": "향과 브랜드 감성으로 고르는 핸드크림 선물",
     "malls": [
       {
-        "mall": "네이버 쇼핑",
-        "price": 21000,
+        "mall": "네이버 브랜드스토어",
+        "price": 18500,
         "delivery": null,
-        "url": "https://search.shopping.naver.com/catalog/52870140686"
+        "url": "https://brand.naver.com/tamburins/products/9428618341"
       }
     ],
-    "productUrl": "https://search.shopping.naver.com/catalog/52870140686"
+    "productUrl": "https://brand.naver.com/tamburins/products/9428618341"
   },
   {
     "id": "p17",
-    "name": "스탠리 스트로 텀블러 887ml",
+    "name": "스탠리 퀜처 H2 텀블러 887ml",
     "short_name": "스탠리 텀블러",
     "brand": "스탠리",
     "emoji": "🥤",
@@ -604,12 +604,12 @@
     "malls": [
       {
         "mall": "네이버 브랜드스토어",
-        "price": 54000,
+        "price": 49000,
         "delivery": null,
-        "url": "https://brand.naver.com/stanley_korea/products/11394847936"
+        "url": "https://brand.naver.com/stanley_korea/products/11819858435"
       }
     ],
-    "productUrl": "https://brand.naver.com/stanley_korea/products/11394847936"
+    "productUrl": "https://brand.naver.com/stanley_korea/products/11819858435"
   },
   {
     "id": "p18",
