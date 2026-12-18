@@ -139,8 +139,8 @@
     --ds-spacing-app-width: 430px;
     --ds-radius-sm: 8px;
     --ds-radius-md: 12px;
-    --ds-radius-lg: 16px;
-    --ds-radius-xl: 28px;
+    --ds-radius-lg: 12px;
+    --ds-radius-xl: 20px;
     --ds-radius-full: 9999px;
   }
   .dark {
@@ -228,7 +228,7 @@
     @apply inline-flex w-full items-center justify-center rounded-full bg-brand-50 px-6 py-3 text-label-md font-bold text-brand-700 transition active:scale-[0.98] disabled:bg-ink-100 disabled:text-ink-700;
   }
   .card {
-    @apply rounded-[28px] border border-line bg-white;
+    @apply rounded-[var(--ds-radius-xl)] border border-line bg-white;
   }
   /* 모든 페이지의 큰 제목: 32 */
   .title {

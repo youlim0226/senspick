@@ -24,13 +24,13 @@ export default function ProductImage({
         loading="lazy"
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className={`shrink-0 rounded-2xl border border-line bg-white object-cover ${className}`}
+        className={`shrink-0 rounded-[var(--ds-radius-lg)] border border-line bg-white object-cover ${className}`}
       />
     );
   }
   return (
     <div
-      className={`flex shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-[34px] ${product.tint} ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-[var(--ds-radius-lg)] bg-gradient-to-br text-[34px] ${product.tint} ${className}`}
     >
       {product.emoji}
     </div>

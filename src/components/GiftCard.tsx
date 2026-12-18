@@ -50,7 +50,7 @@ export default function GiftCard({
     </>
   );
 
-  const cls = `relative flex gap-4 rounded-[28px] border bg-white p-4 text-left transition active:scale-[0.99] ${
+  const cls = `relative flex gap-4 rounded-[var(--ds-radius-xl)] border bg-white p-4 text-left transition active:scale-[0.99] ${
     selected ? "border-2 border-brand-500" : "border-line"
   }`;
 

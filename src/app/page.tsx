@@ -68,7 +68,7 @@ function Illustration2() {
           ))}
         </div>
       </div>
-      <div className="absolute -bottom-[18px] left-[54%] whitespace-nowrap rounded-2xl border border-line bg-white px-3.5 py-2 text-label-sm font-semibold">
+      <div className="absolute -bottom-[18px] left-[54%] whitespace-nowrap rounded-[var(--ds-radius-lg)] border border-line bg-white px-3.5 py-2 text-label-sm font-semibold">
         미니멀리스트야!
       </div>
       <Ghost size={76} className="absolute -bottom-[68px] -right-[26%]" />

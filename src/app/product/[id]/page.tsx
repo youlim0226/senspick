@@ -80,7 +80,7 @@ function Detail() {
         <h1 className="text-[20px] font-extrabold">구매처 선택</h1>
       </header>
 
-      <section className="mt-6 flex items-center gap-4 rounded-[28px] border-2 border-brand-500 bg-white p-4">
+      <section className="mt-6 flex items-center gap-4 rounded-[var(--ds-radius-xl)] border-2 border-brand-500 bg-white p-4">
         <ProductImage product={product} src={result?.images?.[product.id]} />
         <div className="min-w-0">
           <p className="text-[16px] font-extrabold text-brand-500">
@@ -145,7 +145,7 @@ function Detail() {
           rows={4}
           maxLength={200}
           aria-label="함께 보낼 한 줄 메시지 (직접 수정할 수 있어요)"
-          className="mt-4 block w-full resize-none rounded-2xl border border-transparent bg-surface px-5 py-4 text-body-md leading-relaxed outline-none transition focus:border-brand-500"
+          className="mt-4 block w-full resize-none rounded-[var(--ds-radius-lg)] border border-transparent bg-surface px-5 py-4 text-body-md leading-relaxed outline-none transition focus:border-brand-500"
         />
         <button className="btn-outline mt-4" onClick={copy}>
           {copied ? (

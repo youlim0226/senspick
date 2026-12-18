@@ -80,8 +80,8 @@ typography:
 rounded:
   sm: 8px
   md: 12px
-  lg: 16px
-  xl: 28px
+  lg: 12px
+  xl: 20px
   full: 9999px
 spacing:
   xs: 4px
@@ -263,8 +263,8 @@ Senspick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI 
 둥근 모서리가 Senspick의 인상을 만듭니다.
 
 - **full (9999px):** 버튼, 칩, 입력창, 채팅 말풍선 등 누르거나 입력하는 요소.
-- **xl (28px):** 앱 화면의 카드, 비교 보드 패널.
-- **lg (16px):** 상품 이미지 타일, 카드 안의 회색 박스.
+- **xl (20px):** 앱 화면의 카드, 비교 보드 패널.
+- **lg (12px):** 상품 이미지 타일, 카드 안의 회색 박스.
 - **sm (8px):** 태그(빠른 배송 가능, 구매처 N곳).
 - **md (12px):** shadcn Card·Dialog의 기본 모서리.
 
