@@ -61,6 +61,8 @@ export default function Concierge() {
   // "취향 더 말하기"로 상품을 더 추가하는 중인지, 그동안 보여줄 입력 문장, 추가 이력
   const addRef = useRef<string | null>(null);
   const [appending, setAppending] = useState<string | null>(null);
+  // 채팅을 치면 내 말풍선(과 아래에 붙는 새 상품)으로 자동 스크롤하기 위한 위치
+  const appendRef = useRef<HTMLDivElement>(null);
   const [appendFailed, setAppendFailed] = useState(false);
   const [baseText, setBaseText] = useState(chat);
   const [turns, setTurns] = useState<{ text: string; count: number }[]>([]);
@@ -125,6 +127,10 @@ export default function Concierge() {
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters, chat, nonce]);
+
+  useEffect(() => {
+    if (appending) appendRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [appending]);
 
   const recs = result?.recommendations ?? [];
   const peerProducts = recs.map((r) => getProduct(r.product_id)).filter((p): p is NonNullable<typeof p> => !!p);
@@ -242,7 +248,7 @@ export default function Concierge() {
             })}
 
             {appending && (
-              <>
+              <div ref={appendRef} className="scroll-mt-16 space-y-4">
                 {userBubble(appending)}
                 <PickyBubble>
                   <StepLoading steps={["취향을 반영해 더 찾고 있어요…", "새로 말씀하신 취향에 맞는 선물을 고르는 중이에요…"]} />
@@ -252,7 +258,7 @@ export default function Concierge() {
                     <GiftCardSkeleton key={i} />
                   ))}
                 </div>
-              </>
+              </div>
             )}
 
             {appendFailed && (
@@ -273,6 +279,7 @@ export default function Concierge() {
               setChat(`${chat} ${t}`.trim().slice(-300));
             } else {
               setChat(t);
+              window.scrollTo({ top: 0, behavior: "smooth" }); // 처음부터 다시 찾으니 맨 위에서 새 결과를 보여준다
             }
           }}
         />

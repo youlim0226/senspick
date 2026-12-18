@@ -916,5 +916,43 @@
     ],
     "productUrl": "https://brand.naver.com/hetras/products/11282026220",
     "image_url": "/products/p25.png"
+  },
+  {
+    "id": "p26",
+    "name": "코렐 원형 중접시 2P",
+    "short_name": "코렐 중접시",
+    "brand": "코렐",
+    "emoji": "🍽️",
+    "tint": "from-sky-100 to-sky-300",
+    "occasions": [
+      "집들이",
+      "감사",
+      "생일"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "실용",
+      "미니멀",
+      "인테리어"
+    ],
+    "avoid": [
+      "깨짐"
+    ],
+    "summary": "어떤 식탁에도 잘 어울리는 코렐 원형 중접시 2개 세트",
+    "malls": [
+      {
+        "mall": "네이버 브랜드스토어",
+        "price": 21600,
+        "delivery": null,
+        "url": "https://brand.naver.com/corellebrands/products/13000575143"
+      }
+    ],
+    "image_url": "/products/p26.png",
+    "productUrl": "https://brand.naver.com/corellebrands/products/13000575143"
   }
 ]

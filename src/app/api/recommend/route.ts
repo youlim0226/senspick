@@ -82,6 +82,14 @@ export async function POST(req: Request) {
       pool = [...pool].sort((a, b) => rank(a) - rank(b)).slice(0, 4);
     }
   }
+  // 고른 상황·관계 칩에 맞는 상품을 먼저 쓴다. 단 그러면 후보가 3개 아래로 줄 때는 좁히지 않는다.
+  const narrow = (pred: (p: NonNullable<ReturnType<typeof getProduct>>) => boolean) => {
+    const next = pool.filter((id) => pred(getProduct(id)!));
+    if (next.length >= 3) pool = next;
+  };
+  const { occasion, relation } = input.filters;
+  if (occasion && occasion !== "기타") narrow((p) => p.occasions.includes(occasion));
+  if (relation) narrow((p) => p.relations.includes(relation));
   if (pool.length === 0) {
     // 더 보여줄 상품이 없다 (화면에서 안내 문구를 보여준다)
     return NextResponse.json(
