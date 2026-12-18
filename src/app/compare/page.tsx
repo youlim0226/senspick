@@ -87,8 +87,8 @@ export default function Compare() {
               type="button"
               aria-pressed={on}
               onClick={() => setChosen(on ? null : product.id)}
-              className={`relative flex flex-col rounded-[var(--ds-radius-xl)] border-2 bg-white p-4 text-left transition active:scale-[0.99] ${
-                on ? "border-brand-500" : "border-line"
+              className={`relative flex flex-col rounded-[var(--ds-radius-xl)] border bg-white p-4 text-left transition active:scale-[0.99] ${
+                on ? "border-brand-500 ring-1 ring-inset ring-brand-500" : "border-line"
               }`}
             >
               <span
