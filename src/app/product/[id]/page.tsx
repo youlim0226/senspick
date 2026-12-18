@@ -96,7 +96,8 @@ function Detail() {
 
       <ul className="mt-5 space-y-3">
         {malls.map((m, i) => (
-          <li key={`${m.mall}-${i}`} className="card flex items-center justify-between gap-3 px-6 py-5">
+          <li key={`${m.mall}-${i}`} className="card px-6 py-5">
+            <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <p className="truncate text-subheading font-extrabold">{m.mall}</p>
@@ -123,12 +124,13 @@ function Detail() {
             >
               구매하기
             </a>
+            </div>
+            <p className="mt-4 border-t border-line pt-3 text-body-sm text-ink-500">
+              표시된 가격은 대표 가격이며 실제 판매가, 배송과 다를 수 있어요.
+            </p>
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-[13px] text-ink-500">
-        표시된 가격은 대표 가격이며 실제 판매가·배송과 다를 수 있어요.
-      </p>
 
       <section className="card mt-5 p-6">
         <h3 className="text-[19px] font-extrabold">이 선물과 함께 보낼 한 줄 메시지</h3>

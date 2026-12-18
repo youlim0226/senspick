@@ -78,7 +78,7 @@ export default function Compare() {
         <br />한 줄로 짚어 드려요
       </h2>
 
-      <div className="mt-6 grid grid-cols-2 gap-3">
+      <div className="mt-6 grid grid-cols-2 gap-2">
         {items.map(({ product, rec }) => {
           const on = chosen === product.id;
           return (
@@ -100,7 +100,7 @@ export default function Compare() {
               </span>
               <ProductImage product={product} src={result?.images?.[product.id]} className="h-[72px] w-[72px]" />
               <div className="mt-3 min-w-0">
-                <ProductBadges badges={badgesFor(product, rec, peers)} className="mb-1.5" />
+                <ProductBadges badges={badgesFor(product, rec, peers)} max={2} inline className="mb-1.5" />
                 <p className="text-subheading font-extrabold leading-tight">{product.name}</p>
                 <p className="mt-1 text-body-md text-ink-500">{won(lowestPrice(product))}</p>
               </div>
