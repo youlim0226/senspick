@@ -77,23 +77,21 @@ export default function Compare() {
         <br />한 줄로 짚어 드려요
       </h2>
 
-      <div className="mt-6 space-y-3.5">
+      <div className="mt-6 grid grid-cols-2 gap-3">
         {items.map(({ product, rec }) => (
-          <section key={product.id} className="card p-5">
-            <div className="flex items-center gap-4">
-              <ProductImage product={product} src={result?.images?.[product.id]} className="h-[72px] w-[72px]" />
-              <div className="min-w-0">
-                <ProductBadges badges={badgesFor(product, rec, peers)} className="mb-1.5" />
-                <p className="text-heading font-extrabold leading-tight">{product.name}</p>
-                <p className="mt-1 text-body-md text-ink-500">{won(lowestPrice(product))}</p>
-              </div>
+          <section key={product.id} className="card flex flex-col p-4">
+            <ProductImage product={product} src={result?.images?.[product.id]} className="h-[72px] w-[72px]" />
+            <div className="mt-3 min-w-0">
+              <ProductBadges badges={badgesFor(product, rec, peers)} className="mb-1.5" />
+              <p className="text-subheading font-extrabold leading-tight">{product.name}</p>
+              <p className="mt-1 text-body-md text-ink-500">{won(lowestPrice(product))}</p>
             </div>
-            <p className="mt-4 rounded-[var(--ds-radius-lg)] bg-surface px-4 py-3 text-body-md leading-snug">
+            <p className="mt-3 rounded-[var(--ds-radius-lg)] bg-surface mb-3 px-3 py-2.5 text-body-sm leading-snug">
               {rec.comparison_point}
             </p>
             <button
               type="button"
-              className="btn-primary mt-4 !py-3.5"
+              className="btn-primary mt-auto !py-3.5"
               onClick={() => {
                 track("Product Select", { product_id: product.id });
                 router.push(`/product/${product.id}`);
@@ -104,6 +102,7 @@ export default function Compare() {
           </section>
         ))}
 
+        <div className="col-span-2">
         <RecommendFeedback
           onSubmit={(choice, text, reasons) => {
             track("Compare Feedback", {
@@ -120,6 +119,7 @@ export default function Compare() {
             });
           }}
         />
+        </div>
       </div>
 
       {/* 스크롤과 상관없이 화면 하단에 붙어 있는 "피키의 한 줄" */}

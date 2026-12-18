@@ -22,7 +22,7 @@ export async function POST(req: Request) {
   }
 
   const ids = Array.isArray(body.product_ids) ? body.product_ids.filter((x): x is string => typeof x === "string") : [];
-  const products = [...new Set(ids)].slice(0, 5).map(getProduct).filter((p): p is Product => !!p);
+  const products = [...new Set(ids)].slice(0, 4).map(getProduct).filter((p): p is Product => !!p);
   if (products.length < 2) return NextResponse.json({ error: "invalid_input" }, { status: 400 });
 
   const f = (body.filters ?? {}) as Record<string, unknown>;

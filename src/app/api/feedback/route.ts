@@ -25,7 +25,7 @@ export async function POST(req: Request) {
     ? [...new Set(b.reasons.filter((x): x is string => typeof x === "string" && REASONS.includes(x)))]
     : [];
   const ids = Array.isArray(b.product_ids)
-    ? b.product_ids.filter((x): x is string => typeof x === "string" && !!getProduct(x)).slice(0, 5)
+    ? b.product_ids.filter((x): x is string => typeof x === "string" && !!getProduct(x)).slice(0, 4)
     : [];
   const ok =
     (b.helpful === true || b.helpful === false) &&

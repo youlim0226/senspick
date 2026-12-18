@@ -41,7 +41,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       selected,
       toggleSelected: (id) =>
         setSelected((cur) =>
-          cur.includes(id) ? cur.filter((x) => x !== id) : cur.length >= 5 ? cur : [...cur, id],
+          cur.includes(id) ? cur.filter((x) => x !== id) : cur.length >= 4 ? cur : [...cur, id],
         ),
       clearSelected: () => setSelected([]),
     }),
