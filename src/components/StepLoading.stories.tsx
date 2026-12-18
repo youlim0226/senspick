@@ -6,7 +6,7 @@ const meta = {
   title: "App/StepLoading",
   component: StepLoading,
   tags: ["autodocs"],
-  args: { steps: ["취향을 정리하고 있어요…", "선물을 찾는 중이에요…"], intervalMs: 1500 },
+  args: { steps: ["취향을 정리하고 있어요…", "선물을 찾는 중이에요…"], intervalMs: 600_000 /* 비주얼 테스트에서 문구가 바뀌어 흔들리지 않게 사실상 멈춰 둔다 */ },
 } satisfies Meta<typeof StepLoading>;
 export default meta;
 type Story = StoryObj<typeof meta>;
