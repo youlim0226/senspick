@@ -1,6 +1,7 @@
 "use client";
 
 import { track } from "@/lib/analytics";
+import Toast from "@/components/Toast";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import ChatInput from "@/components/ChatInput";
@@ -43,6 +44,14 @@ export default function Concierge() {
   const router = useRouter();
   const { filters, chat, setChat, result, setResult, selected, toggleSelected, clearSelected } =
     useSession();
+  const [toast, setToast] = useState<string | null>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const showToast = (msg: string) => {
+    setToast(msg);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), 2500);
+  };
+  useEffect(() => () => clearTimeout(toastTimer.current), []);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
   const [nonce, setNonce] = useState(0);
@@ -137,6 +146,10 @@ export default function Concierge() {
             selected={selected.includes(p.id)}
             onToggle={() => {
               const adding = !selected.includes(p.id);
+              if (adding && selected.length >= 4) {
+                showToast("최대 4개까지 담을 수 있어요. 다른 상품을 담으려면 하나를 빼 주세요");
+                return;
+              }
               track("Gift Card Toggle", {
                 product_id: p.id,
                 action: adding ? "add" : "remove",
@@ -243,6 +256,8 @@ export default function Concierge() {
         )}
       </div>
 
+      <Toast message={toast} />
+
       <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 bg-gradient-to-t from-white via-white to-transparent px-5 pb-6 pt-8">
         <ChatInput
           onSubmit={(t) => {
@@ -263,11 +278,6 @@ export default function Concierge() {
             </p>
           </div>
           {!canCompare && <p className="mt-1 text-body-sm text-ink-300">2개 이상 고르면 비교해드려요</p>}
-          {selected.length >= 4 && (
-            <p className="mt-1 text-body-sm text-ink-300" aria-live="polite">
-              최대 4개까지 담을 수 있어요. 다른 상품을 담으려면 하나를 빼 주세요
-            </p>
-          )}
           <button
             className="btn-primary mt-3 !py-2.5"
             disabled={!canCompare}

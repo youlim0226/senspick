@@ -4,7 +4,7 @@ import { track } from "@/lib/analytics";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Ghost from "@/components/Ghost";
-import { BackIcon } from "@/components/Icons";
+import { BackIcon, CheckIcon } from "@/components/Icons";
 import ProductBadges from "@/components/ProductBadges";
 import RecommendFeedback from "@/components/RecommendFeedback";
 import ProductImage from "@/components/ProductImage";
@@ -30,6 +30,7 @@ export default function Compare() {
 
   // 피키의 한 줄: 채팅 취향에 가장 가까운 상품 하나를 골라 한 줄로 알려준다
   const idsKey = items.map((it) => it.product.id).join(",");
+  const [chosen, setChosen] = useState<string | null>(null);
   const [pickLine, setPickLine] = useState<string | null>(null);
   useEffect(() => {
     const ids = idsKey ? idsKey.split(",") : [];
@@ -78,29 +79,37 @@ export default function Compare() {
       </h2>
 
       <div className="mt-6 grid grid-cols-2 gap-3">
-        {items.map(({ product, rec }) => (
-          <section key={product.id} className="card flex flex-col p-4">
-            <ProductImage product={product} src={result?.images?.[product.id]} className="h-[72px] w-[72px]" />
-            <div className="mt-3 min-w-0">
-              <ProductBadges badges={badgesFor(product, rec, peers)} className="mb-1.5" />
-              <p className="text-subheading font-extrabold leading-tight">{product.name}</p>
-              <p className="mt-1 text-body-md text-ink-500">{won(lowestPrice(product))}</p>
-            </div>
-            <p className="mt-3 rounded-[var(--ds-radius-lg)] bg-surface mb-3 px-3 py-2.5 text-body-sm leading-snug">
-              {rec.comparison_point}
-            </p>
+        {items.map(({ product, rec }) => {
+          const on = chosen === product.id;
+          return (
             <button
+              key={product.id}
               type="button"
-              className="btn-primary mt-auto !py-3.5"
-              onClick={() => {
-                track("Product Select", { product_id: product.id });
-                router.push(`/product/${product.id}`);
-              }}
+              aria-pressed={on}
+              onClick={() => setChosen(on ? null : product.id)}
+              className={`card relative flex flex-col p-4 text-left transition active:scale-[0.99] ${
+                on ? "border-2 border-brand-500" : ""
+              }`}
             >
-              상품 선택하기
+              <span
+                className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border transition ${
+                  on ? "border-brand-500 bg-brand-500 text-white" : "border-line bg-white text-ink-300"
+                }`}
+              >
+                <CheckIcon size={15} />
+              </span>
+              <ProductImage product={product} src={result?.images?.[product.id]} className="h-[72px] w-[72px]" />
+              <div className="mt-3 min-w-0">
+                <ProductBadges badges={badgesFor(product, rec, peers)} className="mb-1.5" />
+                <p className="text-subheading font-extrabold leading-tight">{product.name}</p>
+                <p className="mt-1 text-body-md text-ink-500">{won(lowestPrice(product))}</p>
+              </div>
+              <p className="mt-3 w-full rounded-[var(--ds-radius-lg)] bg-surface px-3 py-2.5 text-body-sm leading-snug">
+                {rec.comparison_point}
+              </p>
             </button>
-          </section>
-        ))}
+          );
+        })}
 
         <div className="col-span-2">
         <RecommendFeedback
@@ -131,6 +140,18 @@ export default function Compare() {
             {pickLine ?? <span className="text-ink-300">고르는 중이에요…</span>}
           </p>
         </section>
+        <button
+          type="button"
+          className="btn-primary mt-3"
+          disabled={!chosen}
+          onClick={() => {
+            if (!chosen) return;
+            track("Product Select", { product_id: chosen });
+            router.push(`/product/${chosen}`);
+          }}
+        >
+          상품 선택하기
+        </button>
       </div>
     </main>
   );
