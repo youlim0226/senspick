@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Product } from "@/lib/types";
 
-/** 실제 판매 상품 이미지. 없거나 불러오지 못하면 이모지 타일로 대체한다. */
+/** 실제 판매 상품 이미지(직접 등록 → 네이버 검색 순). 없거나 불러오지 못하면 이모지 타일로 대체한다. */
 export default function ProductImage({
   product,
   src,
@@ -15,11 +15,13 @@ export default function ProductImage({
 }) {
   const [failed, setFailed] = useState(false);
 
-  if (src && !failed) {
+  // 직접 등록한 이미지(image_url)가 있으면 그것을, 없으면 네이버 검색 이미지를 쓴다
+  const url = product.image_url || src;
+  if (url && !failed) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={src}
+        src={url}
         alt={product.name}
         loading="lazy"
         referrerPolicy="no-referrer"

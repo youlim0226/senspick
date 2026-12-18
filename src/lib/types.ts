@@ -36,7 +36,7 @@ export interface Product {
   avoid: string[]; // 비선호 조건 키워드 (향, 알레르기, 부피 …)
   summary: string;
   productUrl?: string; // 상품 상세 주소(선택). 없으면 상품명으로 만든 네이버 쇼핑 검색 링크를 쓴다
-  image_url?: string; // 샘플 이미지 URL (현재는 자리표시자. 화면 이미지는 네이버 검색 결과를 우선 사용)
+  image_url?: string; // 직접 등록한 상품 이미지(public 기준 경로, 예: /products/p01.jpg). 있으면 네이버 검색 이미지보다 먼저 쓴다
   malls: Mall[];
 }
 

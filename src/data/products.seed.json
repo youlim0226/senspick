@@ -35,7 +35,7 @@
         "url": "https://smartstore.naver.com/horong1/products/4508672223"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p01"
+    "image_url": "/products/p01.jpg"
   },
   {
     "id": "p02",
@@ -72,7 +72,7 @@
         "url": "https://smartstore.naver.com/caffemuseo/products/4858185631"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p02",
+    "image_url": "/products/p02.jpg",
     "productUrl": "https://smartstore.naver.com/caffemuseo/products/4858185631"
   },
   {
@@ -109,7 +109,7 @@
         "url": "https://smartstore.naver.com/seeeeeri_a/products/7489836769"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p03",
+    "image_url": "/products/p03.png",
     "productUrl": "https://smartstore.naver.com/seeeeeri_a/products/7489836769"
   },
   {
@@ -146,7 +146,7 @@
         "url": "https://smartstore.naver.com/oliavestore/products/13002709634"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p04",
+    "image_url": "/products/p04.png",
     "productUrl": "https://smartstore.naver.com/oliavestore/products/13002709634"
   },
   {
@@ -182,7 +182,7 @@
         "url": "https://brand.naver.com/hbafstore/products/8157059351"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p05",
+    "image_url": "/products/p05.webp",
     "productUrl": "https://brand.naver.com/hbafstore/products/8157059351"
   },
   {
@@ -218,7 +218,7 @@
         "url": "https://smartstore.naver.com/mellpium/products/9438092180"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p06",
+    "image_url": "/products/p06.png",
     "productUrl": "https://smartstore.naver.com/mellpium/products/9438092180"
   },
   {
@@ -255,7 +255,6 @@
         "url": "https://smartstore.naver.com/laatu/products/2295253019"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p07",
     "productUrl": "https://smartstore.naver.com/laatu/products/2295253019"
   },
   {
@@ -293,7 +292,6 @@
         "url": "https://brand.naver.com/nonfiction/products/6942208612"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p08",
     "productUrl": "https://brand.naver.com/nonfiction/products/6942208612"
   },
   {
@@ -329,7 +327,6 @@
         "url": "https://search.shopping.naver.com/catalog/49180297622"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p09",
     "productUrl": "https://search.shopping.naver.com/catalog/49180297622"
   },
   {
@@ -368,7 +365,6 @@
         "url": "https://product.shopping.naver.com/kurlynmart/12274618033"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p10",
     "productUrl": "https://product.shopping.naver.com/kurlynmart/12274618033"
   },
   {
@@ -401,7 +397,6 @@
         "url": "https://brand.naver.com/starbucks/products/6576890067"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p11",
     "productUrl": "https://brand.naver.com/starbucks/products/6576890067"
   },
   {
@@ -437,7 +432,6 @@
         "url": "https://brand.naver.com/kotona/products/11660223804"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p12",
     "productUrl": "https://brand.naver.com/kotona/products/11660223804"
   },
   {
@@ -474,7 +468,6 @@
         "url": "https://smartstore.naver.com/labomflower/products/9665918935"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p13",
     "productUrl": "https://smartstore.naver.com/labomflower/products/9665918935"
   },
   {
@@ -510,7 +503,6 @@
         "url": "https://smartstore.naver.com/acne110/products/8566190007"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p14",
     "productUrl": "https://smartstore.naver.com/acne110/products/8566190007"
   },
   {
@@ -548,7 +540,6 @@
         "url": "https://brand.naver.com/cocodor/products/9317312561"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p15",
     "productUrl": "https://brand.naver.com/cocodor/products/9317312561"
   },
   {
@@ -585,7 +576,6 @@
         "url": "https://search.shopping.naver.com/catalog/52870140686"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p16",
     "productUrl": "https://search.shopping.naver.com/catalog/52870140686"
   },
   {
@@ -619,7 +609,6 @@
         "url": "https://brand.naver.com/stanley_korea/products/11394847936"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p17",
     "productUrl": "https://brand.naver.com/stanley_korea/products/11394847936"
   },
   {
@@ -656,7 +645,6 @@
         "url": "https://smartstore.naver.com/30scent/products/11734036740"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p18",
     "productUrl": "https://smartstore.naver.com/30scent/products/11734036740"
   },
   {
@@ -692,7 +680,6 @@
         "url": "https://brand.naver.com/tamburins/products/10928612386"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p19",
     "productUrl": "https://brand.naver.com/tamburins/products/10928612386"
   },
   {
@@ -727,7 +714,6 @@
         "url": "https://brand.naver.com/pradabeauty/products/13100316819"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p20",
     "productUrl": "https://brand.naver.com/pradabeauty/products/13100316819"
   },
   {
@@ -767,7 +753,6 @@
         "url": "https://search.shopping.naver.com/catalog/53072108807"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p21",
     "productUrl": "https://search.shopping.naver.com/catalog/53072108807"
   },
   {
@@ -803,7 +788,6 @@
         "url": "https://smartstore.naver.com/planz/products/4743011426"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p22",
     "productUrl": "https://smartstore.naver.com/planz/products/4743011426"
   },
   {
@@ -839,7 +823,6 @@
         "url": "https://brand.naver.com/benton/products/7471673718"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p23",
     "productUrl": "https://brand.naver.com/benton/products/7471673718"
   },
   {
@@ -875,7 +858,6 @@
         "url": "https://brand.naver.com/returnity/products/9776167159"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p24",
     "productUrl": "https://brand.naver.com/returnity/products/9776167159"
   },
   {
@@ -914,7 +896,6 @@
         "url": "https://brand.naver.com/hetras/products/11282026220"
       }
     ],
-    "image_url": "https://placehold.co/400x400/EDEBE5/16161A.png?text=p25",
     "productUrl": "https://brand.naver.com/hetras/products/11282026220"
   }
 ]
