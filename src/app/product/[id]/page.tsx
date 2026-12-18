@@ -132,6 +132,7 @@ function Detail() {
 
       <section className="card mt-5 p-6">
         <h3 className="text-[19px] font-extrabold">이 선물과 함께 보낼 한 줄 메시지</h3>
+        <p className="mt-1 text-body-sm text-ink-500">선물하기 메시지 칸이나 카톡에 붙여 넣어보세요.</p>
         <div className="mt-4 flex gap-2">
           {TONES.map((t) => (
             <button key={t.id} className="chip" data-active={tone === t.id} data-tone="secondary" onClick={() => setTone(t.id)}>
