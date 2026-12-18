@@ -1,6 +1,8 @@
 "use client";
 
 import { track } from "@/lib/analytics";
+import StepLoading from "@/components/StepLoading";
+import { loadingSteps } from "@/lib/loadingSteps";
 import Toast from "@/components/Toast";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -31,7 +33,7 @@ function PickyBubble({ children }: { children: React.ReactNode }) {
       <Ghost size={34} />
       <div className="flex-1">
         <p className="mb-1 ml-1 text-body-sm font-bold text-ink-500">피키</p>
-        <div className="rounded-[18px] border border-line bg-white px-4 py-3 text-body-md leading-snug">
+        <div className="rounded-[var(--ds-radius-xl)] border border-line bg-white px-4 py-3 text-body-md leading-snug">
           {children}
         </div>
       </div>
@@ -166,7 +168,7 @@ export default function Concierge() {
 
   const userBubble = (text: string) => (
     <div className="flex justify-end">
-      <p className="max-w-[85%] rounded-[20px] bg-ink-900 px-4 py-2.5 text-body-md font-medium text-white">
+      <p className="max-w-[85%] rounded-[var(--ds-radius-xl)] bg-ink-900 px-4 py-2.5 text-body-md font-medium text-white">
         {text}
       </p>
     </div>
@@ -181,7 +183,9 @@ export default function Concierge() {
 
         {loading && !appending && (
           <>
-            <PickyBubble>취향을 정리하고 있어요…</PickyBubble>
+            <PickyBubble>
+              <StepLoading steps={loadingSteps(filters)} />
+            </PickyBubble>
             <div className="space-y-2.5" aria-busy="true">
               {[0, 1, 2, 3].map((i) => (
                 <GiftCardSkeleton key={i} />
@@ -240,7 +244,9 @@ export default function Concierge() {
             {appending && (
               <>
                 {userBubble(appending)}
-                <PickyBubble>취향을 반영해 더 찾고 있어요…</PickyBubble>
+                <PickyBubble>
+                  <StepLoading steps={["취향을 반영해 더 찾고 있어요…", "새로 말씀하신 취향에 맞는 선물을 고르는 중이에요…"]} />
+                </PickyBubble>
                 <div className="space-y-2.5" aria-busy="true">
                   {[0, 1].map((i) => (
                     <GiftCardSkeleton key={i} />
