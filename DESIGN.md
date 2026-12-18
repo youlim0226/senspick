@@ -57,6 +57,11 @@ typography:
     fontSize: 13px
     fontWeight: 400
     lineHeight: 1.4
+  caption:
+    fontFamily: Pretendard
+    fontSize: 12px
+    fontWeight: 700
+    lineHeight: 1.4
   label-lg:
     fontFamily: Pretendard
     fontSize: 16px
@@ -242,6 +247,7 @@ Senspick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI 
 - **title (28px / 800):** 모든 페이지의 큰 제목은 `.title` 클래스 하나로 통일합니다. 메인의 "어떤 선물을 찾고 있나요?"는 한 줄에 들어가도록 자간을 더 좁힙니다.
 - **heading / subheading (20px, 18px / 800):** 상단 내비게이션 제목, 메인의 그룹 제목(상황·관계·성별·예산).
 - **body-lg / body-md / body-sm:** 설명 18px, 카드 안 문장 16px, 면책 같은 작은 안내 13px.
+- **caption (12px / 700):** 상품 카드·비교 보드의 뱃지 태그(빠른 배송 가능, 구매처 N곳 등) 글자.
 - **label-lg / label-md / label-sm:** 버튼 16px, 칩·태그 14px. 굵기로 위계를 만들고 크기는 최소로 늘립니다.
 - **ui-label (14px / 500):** shadcn 컴포넌트(Button·Input)의 기본 글자 크기.
 

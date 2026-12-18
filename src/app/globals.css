@@ -46,6 +46,7 @@
   --text-body-lg: 18px;
   --text-body-md: 16px;
   --text-body-sm: 13px;
+  --text-caption: 12px;
   --text-label-lg: 16px;
   --text-label-md: 16px;
   --text-label-sm: 14px;
@@ -57,6 +58,7 @@
   --font-weight-body-lg: 400;
   --font-weight-body-md: 400;
   --font-weight-body-sm: 400;
+  --font-weight-caption: 700;
   --font-weight-label-lg: 700;
   --font-weight-label-md: 600;
   --font-weight-label-sm: 700;

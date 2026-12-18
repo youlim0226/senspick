@@ -8,7 +8,7 @@ export default function ProductBadges({ badges, className = "" }: { badges: Prod
       {badges.map((b) => (
         <span
           key={b.text}
-          className={`rounded-lg px-2.5 py-1 text-body-sm font-bold ${
+          className={`rounded-lg px-2.5 py-1 text-caption font-bold ${
             b.tone === "brand" ? "bg-brand-50 text-brand-700" : "bg-ink-100 text-ink-700 font-semibold"
           }`}
         >

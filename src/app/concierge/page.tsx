@@ -273,7 +273,11 @@ export default function Concierge() {
         <ChatInput
           onSubmit={(t) => {
             track("Refine Chat Submit", { text_length: t.length }); // 내용은 보내지 않는다
-            if (result && !failed && !loading) {
+            if (result && !failed && !loading && recs.length >= 5) {
+              // 추천은 최대 5개라 더 붙일 자리가 없다 → 이어서 말한 취향까지 합쳐 처음부터 새로 찾는다
+              setChat(`${chat} ${t}`.trim().slice(-300));
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            } else if (result && !failed && !loading) {
               // 기존 상품은 그대로 두고, 이어서 말한 취향까지 합쳐 새 상품만 더 받는다
               addRef.current = t;
               setChat(`${chat} ${t}`.trim().slice(-300));

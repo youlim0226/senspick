@@ -20,6 +20,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
 const MAX_TEXT = 300;
+const MAX_RECOMMEND = 5; // 추천 상품은 화면에 최대 5개
 
 const pick = <T extends string>(v: unknown, allowed: readonly T[]): T | null =>
   typeof v === "string" && (allowed as readonly string[]).includes(v) ? (v as T) : null;
@@ -62,6 +63,7 @@ export async function POST(req: Request) {
   // 요청한 상품 종류(예: 디저트)가 있으면 그 종류만 후보로 쓴다. 예산을 안 골랐어도 "5만원짜리"처럼 말했으면 읽는다.
   const budget = input.filters.budget ?? budgetFromText(input.text);
   const excluded = new Set(input.exclude_ids ?? []);
+  const room = MAX_RECOMMEND - excluded.size; // 이미 보여준 상품까지 합쳐 최대 5개
   const kind = relevantIds(input.text);
   const all = (input.candidate_ids ?? PRODUCTS.map((p) => p.id)).filter((id) => !kind || kind.has(id));
   let pool = all.filter((id) => !excluded.has(id));
@@ -90,7 +92,7 @@ export async function POST(req: Request) {
   const { occasion, relation } = input.filters;
   if (occasion && occasion !== "기타") narrow((p) => p.occasions.includes(occasion));
   if (relation) narrow((p) => p.relations.includes(relation));
-  if (pool.length === 0) {
+  if (pool.length === 0 || room <= 0) {
     // 더 보여줄 상품이 없다 (화면에서 안내 문구를 보여준다)
     return NextResponse.json(
       { summary_filters: input.filters, recommendations: [], messages: { warm: "", witty: "" } },
@@ -116,6 +118,8 @@ export async function POST(req: Request) {
     } else {
       result = await mockRecommend(input);
     }
+
+    result.recommendations = result.recommendations.slice(0, room);
 
     // 추천된 상품별 제휴몰 대표 가격·링크 (네이버 쇼핑 검색, 실패 시 빈 배열 → 시드 정보 사용)
     const entries = await Promise.all(
