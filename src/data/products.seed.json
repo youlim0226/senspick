@@ -255,7 +255,8 @@
         "url": "https://smartstore.naver.com/laatu/products/2295253019"
       }
     ],
-    "productUrl": "https://smartstore.naver.com/laatu/products/2295253019"
+    "productUrl": "https://smartstore.naver.com/laatu/products/2295253019",
+    "image_url": "/products/p07.png"
   },
   {
     "id": "p08",
@@ -292,7 +293,8 @@
         "url": "https://brand.naver.com/nonfiction/products/6942208612"
       }
     ],
-    "productUrl": "https://brand.naver.com/nonfiction/products/6942208612"
+    "productUrl": "https://brand.naver.com/nonfiction/products/6942208612",
+    "image_url": "/products/p08.png"
   },
   {
     "id": "p09",
@@ -327,7 +329,8 @@
         "url": "https://search.shopping.naver.com/catalog/49180297622"
       }
     ],
-    "productUrl": "https://search.shopping.naver.com/catalog/49180297622"
+    "productUrl": "https://search.shopping.naver.com/catalog/49180297622",
+    "image_url": "/products/p09.png"
   },
   {
     "id": "p10",
@@ -365,7 +368,8 @@
         "url": "https://product.shopping.naver.com/kurlynmart/12274618033"
       }
     ],
-    "productUrl": "https://product.shopping.naver.com/kurlynmart/12274618033"
+    "productUrl": "https://product.shopping.naver.com/kurlynmart/12274618033",
+    "image_url": "/products/p10.png"
   },
   {
     "id": "p11",
@@ -397,7 +401,8 @@
         "url": "https://brand.naver.com/starbucks/products/6576890067"
       }
     ],
-    "productUrl": "https://brand.naver.com/starbucks/products/6576890067"
+    "productUrl": "https://brand.naver.com/starbucks/products/6576890067",
+    "image_url": "/products/p11.png"
   },
   {
     "id": "p12",
@@ -432,7 +437,8 @@
         "url": "https://brand.naver.com/kotona/products/11660223804"
       }
     ],
-    "productUrl": "https://brand.naver.com/kotona/products/11660223804"
+    "productUrl": "https://brand.naver.com/kotona/products/11660223804",
+    "image_url": "/products/p12.jpg"
   },
   {
     "id": "p13",
@@ -468,7 +474,8 @@
         "url": "https://smartstore.naver.com/labomflower/products/9665918935"
       }
     ],
-    "productUrl": "https://smartstore.naver.com/labomflower/products/9665918935"
+    "productUrl": "https://smartstore.naver.com/labomflower/products/9665918935",
+    "image_url": "/products/p13.png"
   },
   {
     "id": "p14",
@@ -503,7 +510,8 @@
         "url": "https://smartstore.naver.com/acne110/products/8566190007"
       }
     ],
-    "productUrl": "https://smartstore.naver.com/acne110/products/8566190007"
+    "productUrl": "https://smartstore.naver.com/acne110/products/8566190007",
+    "image_url": "/products/p14.png"
   },
   {
     "id": "p15",
@@ -540,7 +548,8 @@
         "url": "https://brand.naver.com/cocodor/products/9317312561"
       }
     ],
-    "productUrl": "https://brand.naver.com/cocodor/products/9317312561"
+    "productUrl": "https://brand.naver.com/cocodor/products/9317312561",
+    "image_url": "/products/p15.png"
   },
   {
     "id": "p16",
@@ -576,7 +585,8 @@
         "url": "https://brand.naver.com/tamburins/products/9428618341"
       }
     ],
-    "productUrl": "https://brand.naver.com/tamburins/products/9428618341"
+    "productUrl": "https://brand.naver.com/tamburins/products/9428618341",
+    "image_url": "/products/p16.png"
   },
   {
     "id": "p17",
@@ -609,7 +619,8 @@
         "url": "https://brand.naver.com/stanley_korea/products/11819858435"
       }
     ],
-    "productUrl": "https://brand.naver.com/stanley_korea/products/11819858435"
+    "productUrl": "https://brand.naver.com/stanley_korea/products/11819858435",
+    "image_url": "/products/p17.jpg"
   },
   {
     "id": "p18",
@@ -645,7 +656,8 @@
         "url": "https://smartstore.naver.com/30scent/products/11734036740"
       }
     ],
-    "productUrl": "https://smartstore.naver.com/30scent/products/11734036740"
+    "productUrl": "https://smartstore.naver.com/30scent/products/11734036740",
+    "image_url": "/products/p18.png"
   },
   {
     "id": "p19",
@@ -680,7 +692,8 @@
         "url": "https://brand.naver.com/tamburins/products/10928612386"
       }
     ],
-    "productUrl": "https://brand.naver.com/tamburins/products/10928612386"
+    "productUrl": "https://brand.naver.com/tamburins/products/10928612386",
+    "image_url": "/products/p19.png"
   },
   {
     "id": "p20",
@@ -714,11 +727,12 @@
         "url": "https://brand.naver.com/pradabeauty/products/13100316819"
       }
     ],
-    "productUrl": "https://brand.naver.com/pradabeauty/products/13100316819"
+    "productUrl": "https://brand.naver.com/pradabeauty/products/13100316819",
+    "image_url": "/products/p20.png"
   },
   {
     "id": "p21",
-    "name": "고단백 슈톨렌 450g",
+    "name": "널담 고단백 슈톨렌 450g",
     "short_name": "고단백 슈톨렌",
     "brand": "",
     "emoji": "🍞",
@@ -747,13 +761,14 @@
     "summary": "단백질을 높인 가벼운 연말 디저트, 슈톨렌 450g",
     "malls": [
       {
-        "mall": "네이버 쇼핑",
-        "price": 11160,
+        "mall": "네이버 브랜드스토어",
+        "price": 16500,
         "delivery": null,
-        "url": "https://search.shopping.naver.com/catalog/53072108807"
+        "url": "https://brand.naver.com/nuldam/products/7675743027"
       }
     ],
-    "productUrl": "https://search.shopping.naver.com/catalog/53072108807"
+    "productUrl": "https://brand.naver.com/nuldam/products/7675743027",
+    "image_url": "/products/p21.png"
   },
   {
     "id": "p22",
@@ -788,7 +803,8 @@
         "url": "https://smartstore.naver.com/planz/products/4743011426"
       }
     ],
-    "productUrl": "https://smartstore.naver.com/planz/products/4743011426"
+    "productUrl": "https://smartstore.naver.com/planz/products/4743011426",
+    "image_url": "/products/p22.png"
   },
   {
     "id": "p23",
@@ -823,7 +839,8 @@
         "url": "https://brand.naver.com/benton/products/7471673718"
       }
     ],
-    "productUrl": "https://brand.naver.com/benton/products/7471673718"
+    "productUrl": "https://brand.naver.com/benton/products/7471673718",
+    "image_url": "/products/p23.png"
   },
   {
     "id": "p24",
@@ -858,7 +875,8 @@
         "url": "https://brand.naver.com/returnity/products/9776167159"
       }
     ],
-    "productUrl": "https://brand.naver.com/returnity/products/9776167159"
+    "productUrl": "https://brand.naver.com/returnity/products/9776167159",
+    "image_url": "/products/p24.png"
   },
   {
     "id": "p25",
@@ -896,6 +914,7 @@
         "url": "https://brand.naver.com/hetras/products/11282026220"
       }
     ],
-    "productUrl": "https://brand.naver.com/hetras/products/11282026220"
+    "productUrl": "https://brand.naver.com/hetras/products/11282026220",
+    "image_url": "/products/p25.png"
   }
 ]
