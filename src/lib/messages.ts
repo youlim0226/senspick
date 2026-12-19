@@ -25,7 +25,16 @@ const SHORT: Record<Occasion, string> = {
   기타: "작은 마음이에요. 기쁘게 받아줘요.",
 };
 
+// 반말: 친구·가족처럼 편한 사이에게 보내는 말투
+const CASUAL: Record<Occasion, (n: string) => string> = {
+  생일: (n) => `생일 축하해! 올해도 좋은 일만 가득하길 바라면서 ${n} 골랐어.`,
+  집들이: (n) => `새 집 진짜 축하해! 편안한 공간이 되길 바라면서 ${n} 준비했어.`,
+  "감사": (n) => `늘 고마웠어. 작은 마음이지만 ${n}, 잘 써주면 좋겠어.`,
+  응원: (n) => `요즘 진짜 수고 많았어. 힘내라고 ${n} 보내. 항상 응원할게!`,
+  기타: (n) => `그냥 마음 담아서 ${n} 골랐어. 기쁘게 받아줘.`,
+};
+
 export function makeMessages(product: Product, occasion: Occasion | null) {
   const o: Occasion = occasion ?? "감사";
-  return { warm: WARM[o](product.name), witty: WITTY[o](product.name), short: SHORT[o] };
+  return { warm: WARM[o](product.name), witty: WITTY[o](product.name), casual: CASUAL[o](product.name), short: SHORT[o] };
 }

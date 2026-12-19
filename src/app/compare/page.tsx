@@ -8,7 +8,7 @@ import { BackIcon, CheckIcon } from "@/components/Icons";
 import ProductBadges from "@/components/ProductBadges";
 import RecommendFeedback from "@/components/RecommendFeedback";
 import ProductImage from "@/components/ProductImage";
-import { badgesFor, getProduct, lowestPrice, won } from "@/lib/products";
+import { badgesFor, getProduct, lowestPrice, shortBadgeText, won } from "@/lib/products";
 import { sendFeedback } from "@/lib/track";
 import { withEulReul } from "@/lib/utils";
 import { useSession } from "@/state/session";
@@ -100,8 +100,12 @@ export default function Compare() {
               </span>
               <ProductImage product={product} src={result?.images?.[product.id]} className="h-[72px] w-[72px]" />
               <div className="mt-3 min-w-0">
-                <ProductBadges badges={badgesFor(product, rec, peers)} max={2} inline className="mb-1.5" />
-                <p className="text-subheading font-extrabold leading-tight">{product.name}</p>
+                <ProductBadges
+                  badges={badgesFor(product, rec, peers).map((b) => ({ ...b, text: shortBadgeText(b.text) }))}
+                  max={2} inline
+                  className="mb-1.5"
+                />
+                <p className="line-clamp-2 h-[2lh] text-subheading font-extrabold leading-tight">{product.name}</p>
                 <p className="mt-1 text-body-md text-ink-500">{won(lowestPrice(product))}</p>
               </div>
               <p className="mt-3 w-full rounded-[var(--ds-radius-lg)] bg-surface px-3 py-2.5 text-body-sm leading-snug">
