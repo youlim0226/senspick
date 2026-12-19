@@ -954,5 +954,42 @@
     ],
     "image_url": "/products/p26.png",
     "productUrl": "https://brand.naver.com/corellebrands/products/13000575143"
+    },
+  {
+    "id": "p27",
+    "name": "위글위글 무릎담요",
+    "short_name": "위글위글 담요",
+    "brand": "위글위글",
+    "emoji": "🧣",
+    "tint": "from-rose-100 to-rose-300",
+    "occasions": [
+      "집들이",
+      "생일",
+      "감사",
+      "응원"
+    ],
+    "relations": [
+      "친구",
+      "가족",
+      "연인",
+      "직장동료"
+    ],
+    "traits": [
+      "힐링",
+      "감성",
+      "실용"
+    ],
+    "avoid": [],
+    "summary": "사무실과 집에서 두루 쓰기 좋은 포근한 무릎담요",
+    "malls": [
+      {
+        "mall": "네이버 브랜드스토어",
+        "price": 34200,
+        "delivery": null,
+        "url": "https://brand.naver.com/wigglewiggle/products/5139383871"
+      }
+    ],
+    "image_url": "/products/p27.png",
+    "productUrl": "https://brand.naver.com/wigglewiggle/products/5139383871"
   }
 ]
