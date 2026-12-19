@@ -222,7 +222,9 @@ export default function Concierge() {
         {!failed && result && (!loading || appending) && (
           <>
             <PickyBubble>
-              {baseCount === 0
+              {baseCount === 0 && result.empty_for
+                ? `${result.empty_for}에 어울리는 선물은 아직 준비되지 않았어요. 다른 상황이나 취향으로 말씀해 주시겠어요?`
+                : baseCount === 0
                 ? `${filters.budget ?? "말씀하신"} 가격대 선물은 아직 준비 중이에요. 다른 예산을 골라보시겠어요?`
                 : result.relaxed
                   ? relaxedMessage(result.relaxed_for, baseCount)

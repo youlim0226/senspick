@@ -68,6 +68,8 @@ export interface RecommendResponse {
   offers?: Record<string, Mall[]>;
   /** 클라이언트가 응답 헤더(x-sensepick-mode)에서 채우는 값: llm | mock | mock-fallback */
   mode?: string;
+  /** 추천이 비었을 때, 채팅에서 말한 상황(예: "집들이")에 맞는 상품이 더 없어서인 경우 그 상황 이름 */
+  empty_for?: string;
   /** 예산에 정확히 맞는 상품이 없어 가장 가까운 가격대의 비슷한 상품으로 대신 추천했는지 */
   relaxed?: boolean;
   /**

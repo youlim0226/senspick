@@ -3,7 +3,7 @@ import { llmEnabled, recommendWithLLM } from "@/lib/llm";
 import { mockRecommend } from "@/lib/mockRecommend";
 import { fetchShopData } from "@/lib/naver";
 import { PRODUCTS, budgetRange, getProduct, lowestPrice } from "@/lib/products";
-import { budgetFromText, kindLabel, relevantIds } from "@/lib/relevance";
+import { budgetFromText, excludedIds, kindLabel, occasionFromText, relevantIds } from "@/lib/relevance";
 import { clientIp, rateLimited } from "@/lib/rateLimit";
 import {
   BUDGETS,
@@ -65,7 +65,10 @@ export async function POST(req: Request) {
   const excluded = new Set(input.exclude_ids ?? []);
   const room = MAX_RECOMMEND - excluded.size; // 이미 보여준 상품까지 합쳐 최대 5개
   const kind = relevantIds(input.text);
-  const all = (input.candidate_ids ?? PRODUCTS.map((p) => p.id)).filter((id) => !kind || kind.has(id));
+  const unwanted = excludedIds(input.text); // "커피 말고"처럼 빼 달라고 한 종류
+  const all = (input.candidate_ids ?? PRODUCTS.map((p) => p.id)).filter(
+    (id) => (!kind || kind.has(id)) && !unwanted.has(id),
+  );
   let pool = all.filter((id) => !excluded.has(id));
   let relaxed = false;
   if (budget) {
@@ -90,12 +93,21 @@ export async function POST(req: Request) {
     if (next.length >= 3) pool = next;
   };
   const { occasion, relation } = input.filters;
-  if (occasion && occasion !== "기타") narrow((p) => p.occasions.includes(occasion));
+  // 채팅에서 "집들이 인기상품"처럼 상황을 직접 말했으면 칩보다 우선하고, 그 상황에 맞는 상품만 쓴다(적어도 억지로 채우지 않는다)
+  const saidOccasion = occasionFromText(input.text);
+  if (saidOccasion) {
+    pool = pool.filter((id) => getProduct(id)!.occasions.includes(saidOccasion));
+  } else if (occasion && occasion !== "기타") narrow((p) => p.occasions.includes(occasion));
   if (relation) narrow((p) => p.relations.includes(relation));
   if (pool.length === 0 || room <= 0) {
     // 더 보여줄 상품이 없다 (화면에서 안내 문구를 보여준다)
     return NextResponse.json(
-      { summary_filters: input.filters, recommendations: [], messages: { warm: "", witty: "" } },
+      {
+        summary_filters: input.filters,
+        recommendations: [],
+        messages: { warm: "", witty: "" },
+        ...(saidOccasion && !budget ? { empty_for: saidOccasion } : {}),
+      },
       { headers: { "x-sensepick-mode": "empty" } },
     );
   }

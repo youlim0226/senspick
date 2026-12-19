@@ -18,7 +18,7 @@ const failedOnce = new Set<string>();
 const NEGATION = ["싫", "빼", "말고", "없", "알레르기", "못 ", "안 "];
 
 /** 유저가 명시한 비선호 조건(향·알레르기·부피 등) 위반 여부 */
-function violatesAvoid(p: Product, text: string) {
+export function violatesAvoid(p: Product, text: string) {
   return p.avoid.some((kw) => {
     const idx = text.indexOf(kw);
     if (idx < 0) return false;
