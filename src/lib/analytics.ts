@@ -32,6 +32,7 @@ function initAmplitude() {
   if (ampReady || !AMP_KEY || typeof window === "undefined") return ampReady;
   try {
     amplitude.init(AMP_KEY, {
+      serverZone: "US", // 프로젝트 리전(US). EU 프로젝트로 바꾸면 "EU"
       autocapture: false, // 믹스패널과 동일하게 직접 보낸 이벤트만 기록
       identityStorage: "localStorage",
       trackingOptions: { ipAddress: false },
