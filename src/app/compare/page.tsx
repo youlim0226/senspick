@@ -33,6 +33,13 @@ export default function Compare() {
   const idsKey = items.map((it) => it.product.id).join(",");
   const [chosen, setChosen] = useState<string | null>(null);
   const [pickLine, setPickLine] = useState<string | null>(null);
+  // 피키의 한 줄이 나오고 3초 뒤에 피드백을 보여준다
+  const [showFeedback, setShowFeedback] = useState(false);
+  useEffect(() => {
+    if (!pickLine) return;
+    const t = setTimeout(() => setShowFeedback(true), 3000);
+    return () => clearTimeout(t);
+  }, [pickLine]);
   useEffect(() => {
     const ids = idsKey ? idsKey.split(",") : [];
     if (ids.length < 2) return;
@@ -122,7 +129,8 @@ export default function Compare() {
           );
         })}
 
-        <div className="col-span-2">
+        {showFeedback && (
+        <div className="col-span-2 animate-fadeIn">
         <RecommendFeedback
           onSubmit={(choice, text, reasons) => {
             track("Compare Feedback", {
@@ -140,13 +148,16 @@ export default function Compare() {
           }}
         />
         </div>
+        )}
       </div>
 
       {/* 스크롤과 상관없이 화면 하단에 붙어 있는 "피키의 한 줄" */}
       <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 bg-gradient-to-t from-white via-white to-transparent px-4 pb-4 pt-8">
-        <section className="flex items-center gap-3 rounded-[var(--ds-radius-xl)] border border-line bg-white px-5 py-4 shadow-sm">
-          <Ghost size={36} className="shrink-0" />
-          <span className="shrink-0 text-label-sm font-extrabold text-brand-500">피키의 한 줄</span>
+        <section className="flex items-center gap-3 rounded-[var(--ds-radius-xl)] border border-line/60 bg-white px-5 py-4 shadow-sm shadow-ink-900/5">
+          <div className="flex shrink-0 flex-col items-center gap-1">
+            <Ghost size={36} />
+            <span className="text-label-sm font-extrabold text-brand-500">피키의 한 줄</span>
+          </div>
           <p className="line-clamp-3 min-w-0 flex-1 text-body-md leading-snug text-ink-900" aria-live="polite">
             {pickLine ?? <span className="text-ink-500">고르는 중이에요…</span>}
           </p>
