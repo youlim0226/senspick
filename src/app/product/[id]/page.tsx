@@ -6,7 +6,7 @@ import { BackIcon, CheckIcon, CopyIcon } from "@/components/Icons";
 import ProductImage from "@/components/ProductImage";
 import { getProduct, won } from "@/lib/products";
 import { makeMessages } from "@/lib/messages";
-import { track } from "@/lib/analytics";
+import { startPageDuration, track } from "@/lib/analytics";
 import { trackOutlinkClick } from "@/lib/track";
 import { useSession } from "@/state/session";
 
@@ -35,6 +35,9 @@ function Detail() {
     if (product) track("Product View", { product_id: product.id });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product?.id]);
+
+  // 구매처 선택 화면 체류 시간
+  useEffect(() => startPageDuration("product"), []);
   if (!product) {
     return (
       <main className="p-8 text-center">
