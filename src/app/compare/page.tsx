@@ -145,27 +145,33 @@ export default function Compare() {
 
       {/* 스크롤과 상관없이 화면 하단에 붙어 있는 "피키의 한 줄" */}
       <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 bg-gradient-to-t from-white via-white to-transparent px-4 pb-4 pt-8">
-        {!pickClosed && (
-          <section>
-            <div className="flex items-start gap-3 rounded-[var(--ds-radius-xl)] bg-ink-900 py-4 pl-5 pr-3 text-white">
-              <span className="shrink-0 pt-0.5 text-label-sm font-extrabold text-[#6FA8FF]">피키의 한 줄</span>
-              <p className="min-w-0 flex-1 text-body-md leading-snug" aria-live="polite">
-                {pickLine ?? <span className="text-ink-300">고르는 중이에요…</span>}
+        <section className="flex items-end gap-2">
+          <button
+            type="button"
+            aria-label="피키의 한 줄 열기"
+            aria-expanded={!pickClosed}
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line bg-white shadow-sm transition active:scale-95"
+            onClick={() => setPickClosed((v) => !v)}
+          >
+            <Ghost size={32} />
+          </button>
+          {!pickClosed && (
+            <div className="flex min-w-0 flex-1 items-start gap-3 rounded-[var(--ds-radius-xl)] border border-line bg-white py-4 pl-5 pr-3 shadow-sm">
+              <span className="shrink-0 pt-0.5 text-label-sm font-extrabold text-brand-500">피키의 한 줄</span>
+              <p className="min-w-0 flex-1 text-body-md leading-snug text-ink-900" aria-live="polite">
+                {pickLine ?? <span className="text-ink-500">고르는 중이에요…</span>}
               </p>
               <button
                 type="button"
                 aria-label="피키의 한 줄 닫기"
-                className="shrink-0 rounded-full p-1 text-ink-300 transition active:scale-95"
+                className="shrink-0 rounded-full p-1 text-ink-500 transition active:scale-95"
                 onClick={() => setPickClosed(true)}
               >
                 <CloseIcon />
               </button>
             </div>
-            <div className="mt-2 flex h-12 w-12 items-center justify-center rounded-full bg-ink-900">
-              <Ghost size={32} />
-            </div>
-          </section>
-        )}
+          )}
+        </section>
         <button
           type="button"
           className="btn-primary mt-3"
