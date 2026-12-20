@@ -50,7 +50,13 @@ export default function Compare() {
       signal: AbortSignal.timeout(20_000),
     })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d: { line?: string }) => alive && setPickLine(d.line || fallback()))
+      .then((d: { line?: string; product_id?: string }) => {
+        if (!alive) return;
+        setPickLine(d.line || fallback());
+        // 피키가 고른 상품을 미리 선택해 둔다. 유저가 먼저 직접 골랐다면 그대로 둔다
+        const picked = d.product_id;
+        if (picked && ids.includes(picked)) setChosen((prev) => prev ?? picked);
+      })
       .catch(() => alive && setPickLine(fallback()));
     return () => {
       alive = false;
