@@ -68,7 +68,7 @@ export default function RecommendFeedback({
             key={id}
             type="button"
             aria-pressed={choice === id}
-            className="btn-toggle flex-1 !font-medium"
+            className="btn-toggle flex-1 !text-label-sm !font-medium"
             data-active={choice === id}
             onClick={() => {
               setChoice(id);
