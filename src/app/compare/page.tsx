@@ -1,6 +1,6 @@
 "use client";
 
-import { track } from "@/lib/analytics";
+import { startPageDuration, track } from "@/lib/analytics";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Ghost from "@/components/Ghost";
@@ -18,6 +18,7 @@ import { useSession } from "@/state/session";
 export default function Compare() {
   const router = useRouter();
   const { result, selected, filters, chat } = useSession();
+  useEffect(() => startPageDuration("compare"), []);
 
   const items = selected
     .map((id) => ({

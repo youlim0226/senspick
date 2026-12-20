@@ -1,6 +1,6 @@
 "use client";
 
-import { track } from "@/lib/analytics";
+import { startPageDuration, track } from "@/lib/analytics";
 import StepLoading from "@/components/StepLoading";
 import { loadingSteps } from "@/lib/loadingSteps";
 import Toast from "@/components/Toast";
@@ -54,6 +54,7 @@ export default function Concierge() {
     toastTimer.current = setTimeout(() => setToast(null), 2500);
   };
   useEffect(() => () => clearTimeout(toastTimer.current), []);
+  useEffect(() => startPageDuration("concierge"), []);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
   const [nonce, setNonce] = useState(0);

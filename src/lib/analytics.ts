@@ -62,3 +62,37 @@ export function track(event: string, props?: Record<string, string | number | bo
 }
 
 export const trackPageView = (path: string) => track("Page View", { path });
+
+/**
+ * 화면 체류 시간 측정: 탭이 보이는 시간만 모아서, 화면을 떠날 때(이동·탭 닫기) 한 번 보낸다.
+ * 경로와 초 단위 숫자만 보내고 입력한 내용은 보내지 않는다. 1초 미만은 무시한다.
+ */
+export function startPageDuration(screen: string) {
+  let visibleMs = 0;
+  let since = document.visibilityState === "visible" ? Date.now() : null;
+  let sent = false;
+
+  const pause = () => {
+    if (since !== null) visibleMs += Date.now() - since;
+    since = null;
+  };
+  const onVisibility = () => {
+    if (document.visibilityState === "visible") since = Date.now();
+    else pause();
+  };
+  const flush = () => {
+    if (sent) return;
+    sent = true;
+    pause();
+    const seconds = Math.round(visibleMs / 1000);
+    if (seconds >= 1) track("Page Duration", { screen, seconds });
+  };
+
+  document.addEventListener("visibilitychange", onVisibility);
+  window.addEventListener("pagehide", flush);
+  return () => {
+    document.removeEventListener("visibilitychange", onVisibility);
+    window.removeEventListener("pagehide", flush);
+    flush();
+  };
+}
