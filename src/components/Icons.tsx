@@ -29,3 +29,6 @@ export const HeartIcon = ({ size = 48 }: { size?: number }) => (
 export const ChevronDownIcon = ({ size = 16 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" {...base} strokeWidth={3}><path d="M6 9l6 6 6-6" /></svg>
 );
+export const CloseIcon = ({ size = 18 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base}><path d="M6 6l12 12M18 6L6 18" /></svg>
+);
