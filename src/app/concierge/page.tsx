@@ -290,7 +290,7 @@ export default function Concierge() {
             }
           }}
         />
-        <div className="mt-3 rounded-[var(--ds-radius-xl)] bg-ink-900 p-4 text-white">
+        <div className="mt-3 rounded-[var(--ds-radius-xl)] bg-ink-900/70 p-4 text-white">
           <div className="flex items-center justify-between">
             <p className="text-label-lg font-extrabold">
               비교 보드 <span className="text-[#3D8BFF]">{picked.length}개</span>
