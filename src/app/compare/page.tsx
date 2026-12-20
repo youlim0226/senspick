@@ -32,14 +32,11 @@ export default function Compare() {
   const idsKey = items.map((it) => it.product.id).join(",");
   const [chosen, setChosen] = useState<string | null>(null);
   const [pickLine, setPickLine] = useState<string | null>(null);
-  // 피키가 고른 상품 id (2개 담으면 1개, 3개 이상이면 2개)
-  const [pickIds, setPickIds] = useState<string[]>([]);
   useEffect(() => {
     const ids = idsKey ? idsKey.split(",") : [];
     if (ids.length < 2) return;
     let alive = true;
     setPickLine(null);
-    setPickIds([]);
     const fallback = () => {
       const names = ids.map((id) => getProduct(id)).filter((p): p is NonNullable<typeof p> => !!p);
       const first = names[0];
@@ -52,11 +49,7 @@ export default function Compare() {
       signal: AbortSignal.timeout(20_000),
     })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d: { line?: string; product_id?: string; second_product_id?: string }) => {
-        if (!alive) return;
-        setPickLine(d.line || fallback());
-        setPickIds([d.product_id, d.second_product_id].filter((x): x is string => !!x && ids.includes(x)));
-      })
+      .then((d: { line?: string }) => alive && setPickLine(d.line || fallback()))
       .catch(() => alive && setPickLine(fallback()));
     return () => {
       alive = false;
@@ -105,12 +98,7 @@ export default function Compare() {
               >
                 <CheckIcon size={15} />
               </span>
-              <div className="relative h-[72px] w-[72px]">
-                <ProductImage product={product} src={result?.images?.[product.id]} className="h-full w-full" />
-                {pickIds.includes(product.id) && (
-                  <span className="absolute left-1 top-1 text-caption text-brand">피키픽</span>
-                )}
-              </div>
+              <ProductImage product={product} src={result?.images?.[product.id]} className="h-[72px] w-[72px]" />
               <div className="mt-3 min-w-0">
                 <ProductBadges
                   badges={badgesFor(product, rec, peers).map((b) => ({ ...b, text: shortBadgeText(b.text) }))}
