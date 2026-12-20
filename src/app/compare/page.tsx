@@ -158,7 +158,7 @@ export default function Compare() {
           {!pickClosed && (
             <div className="flex min-w-0 flex-1 items-start gap-3 rounded-[var(--ds-radius-xl)] border border-line bg-white py-4 pl-5 pr-3 shadow-sm">
               <span className="shrink-0 pt-0.5 text-label-sm font-extrabold text-brand-500">피키의 한 줄</span>
-              <p className="min-w-0 flex-1 text-body-md leading-snug text-ink-900" aria-live="polite">
+              <p className="min-w-0 flex-1 line-clamp-3 text-body-md leading-snug text-ink-900" aria-live="polite">
                 {pickLine ?? <span className="text-ink-500">고르는 중이에요…</span>}
               </p>
               <button
