@@ -60,24 +60,25 @@ export default function Concierge() {
   const [nonce, setNonce] = useState(0);
   const reqId = useRef(0);
   // "취향 더 말하기"로 상품을 더 추가하는 중인지, 그동안 보여줄 입력 문장, 추가 이력
-  const addRef = useRef<string | null>(null);
+  // roundShown: 지금 라운드에 이미 보여준 상품 수 (새 라운드면 0)
+  const addRef = useRef<{ text: string; roundShown: number } | null>(null);
   const [appending, setAppending] = useState<string | null>(null);
   // 채팅을 치면 내 말풍선(과 아래에 붙는 새 상품)으로 자동 스크롤하기 위한 위치
   const appendRef = useRef<HTMLDivElement>(null);
   const [appendFailed, setAppendFailed] = useState(false);
   const [baseText, setBaseText] = useState(chat);
-  const [turns, setTurns] = useState<{ text: string; count: number }[]>([]);
+  const [turns, setTurns] = useState<{ text: string; count: number; newRound: boolean }[]>([]);
 
   // 필터·채팅이 바뀌거나 재시도할 때마다 추천을 받는다. 취향을 더 말한 경우엔 기존 상품은 두고 새 상품만 뒤에 붙인다.
   useEffect(() => {
     const id = ++reqId.current;
-    const addText = addRef.current;
+    const add = addRef.current;
     addRef.current = null;
-    const base = addText && result ? result : null;
+    const base = add && result ? result : null;
     setLoading(true);
     setFailed(false);
     setAppendFailed(false);
-    setAppending(base ? addText : null);
+    setAppending(base ? add!.text : null);
     if (!base) {
       setTurns([]);
       setBaseText(chat);
@@ -87,6 +88,7 @@ export default function Concierge() {
       filters,
       text: chat,
       exclude_ids: base?.recommendations.map((r) => r.product_id),
+      round_shown: base ? add!.roundShown : undefined,
     })
       .then((res) => {
         if (id !== reqId.current) return;
@@ -105,7 +107,7 @@ export default function Concierge() {
             images: { ...base.images, ...res.images },
             offers: { ...base.offers, ...res.offers },
           });
-          setTurns((t) => [...t, { text: addText!, count: res.recommendations.length }]);
+          setTurns((t) => [...t, { text: add!.text, count: res.recommendations.length, newRound: add!.roundShown === 0 }]);
         } else {
           setResult(res);
           clearSelected();
@@ -140,6 +142,10 @@ export default function Concierge() {
     .filter((r): r is NonNullable<typeof r> => !!r);
   const canCompare = picked.length >= 2;
   const baseCount = recs.length - turns.reduce((n, t) => n + t.count, 0);
+  // 지금 라운드(처음 추천 또는 마지막 새 라운드부터)에 보여준 상품 수. 한 라운드는 최대 5개
+  const lastRound = turns.map((t) => t.newRound).lastIndexOf(true);
+  const roundCount =
+    lastRound < 0 ? recs.length : turns.slice(lastRound).reduce((n, t) => n + t.count, 0);
 
   const renderCards = (list: Recommendation[]) => (
     <div className="space-y-2.5">
@@ -242,7 +248,7 @@ export default function Concierge() {
                   {userBubble(t.text)}
                   <PickyBubble>
                     {t.count > 0
-                      ? `말씀하신 취향을 반영해 ${t.count}개를 더 골랐어요.`
+                      ? `말씀하신 취향을 반영해 ${t.count}개를 ${t.newRound ? "새로" : "더"} 골랐어요.`
                       : "더 추가할 만한 선물을 찾지 못했어요. 지금 고른 선물에서 비교해 보세요."}
                   </PickyBubble>
                   {renderCards(recs.slice(start, start + t.count))}
@@ -276,13 +282,10 @@ export default function Concierge() {
         <ChatInput
           onSubmit={(t) => {
             track("Refine Chat Submit", { text_length: t.length }); // 내용은 보내지 않는다
-            if (result && !failed && !loading && recs.length >= 5) {
-              // 추천은 최대 5개라 더 붙일 자리가 없다 → 이어서 말한 취향까지 합쳐 처음부터 새로 찾는다
-              setChat(`${chat} ${t}`.trim().slice(-300));
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            } else if (result && !failed && !loading) {
-              // 기존 상품은 그대로 두고, 이어서 말한 취향까지 합쳐 새 상품만 더 받는다
-              addRef.current = t;
+            if (result && !failed && !loading) {
+              // 기존 상품과 대화 이력은 그대로 두고, 이어서 말한 취향까지 합쳐 새 상품만 아래에 더 받는다.
+              // 한 라운드는 최대 5개라, 이미 5개를 보여줬으면 새 라운드로 최대 5개를 더 찾는다.
+              addRef.current = { text: t, roundShown: roundCount >= 5 ? 0 : roundCount };
               setChat(`${chat} ${t}`.trim().slice(-300));
             } else {
               setChat(t);

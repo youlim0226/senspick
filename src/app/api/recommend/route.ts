@@ -43,7 +43,11 @@ function parseInput(body: unknown): RecommendInput | null {
   const exclude_ids = Array.isArray(b.exclude_ids)
     ? b.exclude_ids.filter((x): x is string => typeof x === "string" && !!getProduct(x))
     : undefined;
-  return { filters, text, candidate_ids, exclude_ids };
+  const round_shown =
+    typeof b.round_shown === "number" && Number.isInteger(b.round_shown) && b.round_shown >= 0
+      ? b.round_shown
+      : undefined;
+  return { filters, text, candidate_ids, exclude_ids, round_shown };
 }
 
 export async function POST(req: Request) {
@@ -63,7 +67,8 @@ export async function POST(req: Request) {
   // 요청한 상품 종류(예: 디저트)가 있으면 그 종류만 후보로 쓴다. 예산을 안 골랐어도 "5만원짜리"처럼 말했으면 읽는다.
   const budget = input.filters.budget ?? budgetFromText(input.text);
   const excluded = new Set(input.exclude_ids ?? []);
-  const room = MAX_RECOMMEND - excluded.size; // 이미 보여준 상품까지 합쳐 최대 5개
+  // 한 라운드에 이미 보여준 상품까지 합쳐 최대 5개. 5개를 다 보여준 뒤 이어서 말하면 새 라운드로 다시 최대 5개
+  const room = MAX_RECOMMEND - Math.min(input.round_shown ?? excluded.size, excluded.size);
   const kind = relevantIds(input.text);
   const unwanted = excludedIds(input.text); // "커피 말고"처럼 빼 달라고 한 종류
   const all = (input.candidate_ids ?? PRODUCTS.map((p) => p.id)).filter(
