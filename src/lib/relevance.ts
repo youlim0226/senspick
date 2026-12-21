@@ -1,5 +1,5 @@
 import { PRODUCTS } from "./products";
-import { BUDGETS, BudgetLabel, Occasion } from "./types";
+import { BUDGETS, BudgetLabel, Gender, Occasion } from "./types";
 
 /**
  * 유저가 말한 "상품 종류"(디저트, 커피 …)에 맞는 상품만 골라낸다.
@@ -130,4 +130,22 @@ export function kindLabel(text: string): string | null {
   const group = KIND_GROUPS.find((g) => g.some((w) => mentions(text, w).positive));
   if (group) return group[0];
   return wantsEdible(text) ? EDIBLE_LABEL : null;
+}
+
+/**
+ * 채팅에서 말한 받는 사람의 성별 ("남자친구", "아빠", "와이프" …). 둘 다 나오거나("엄마 아빠") 없으면 null.
+ * "형"·"딸"·"이모"는 "인형", "딸기", "이모티콘" 같은 말에 걸리므로 뒤에 조사·선물이 붙은 경우만 본다.
+ */
+const SUFFIX = "(?=\\s|$|[,.!?]|에게|한테|께|선물|생일|용|이|가|은|는|을|를|랑|이랑)";
+const MALE_RE = new RegExp(
+  `남자|남친|남편|신랑|아빠|아버지|아버님|시아버지|장인어른|할아버지|오빠|남동생|삼촌|형님|아들|(?:^|\\s)형${SUFFIX}`,
+);
+const FEMALE_RE = new RegExp(
+  `여자|여친|아내|와이프|신부|엄마|어머니|어머님|시어머니|장모|할머니|언니|누나|여동생|고모|이모${SUFFIX}|딸${SUFFIX}`,
+);
+export function genderFromText(text: string): Exclude<Gender, "상관없음"> | null {
+  const male = MALE_RE.test(text);
+  const female = FEMALE_RE.test(text);
+  if (male === female) return null;
+  return male ? "남자" : "여자";
 }

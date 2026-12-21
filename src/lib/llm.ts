@@ -29,7 +29,7 @@ const SYSTEM_PROMPT = `당신은 2030 소비층의 선물 고민을 빠르게 �
 - 유저가 여러 번 말해서 이어 붙은 <user_text>에서 앞뒤 요구가 충돌하면 나중에 말한 것을 따릅니다.
 - 요구에 확실히 맞는다고 보기 어려운 상품은 넣지 않습니다. 채우려고 억지로 개수를 맞추지 말고, 확신하는 것만 적게 추천합니다.
 - <user_text>가 있으면 그것이 가장 중요한 기준입니다. 요청한 상품 종류·취향·분위기에 맞는 상품을 상위에 두고, 상황(occasion)·관계(relation)는 보조 기준으로만 씁니다. 같은 필터라도 user_text가 다르면 추천 구성과 순서가 확실히 달라져야 합니다. one_line_pitch와 reason_tag에는 user_text의 어떤 점을 반영했는지 드러냅니다.
-- 상황(occasion)·관계(relation)·받는 사람의 성별(recipient_gender)·예산(budget)과 자연어 취향을 함께 고려합니다. 성별은 보조 기준으로만 쓰고, 성별로 취향을 단정하거나 고정관념에 기대지 않습니다. 취향을 모르겠다고 하면 상황과 관계에 맞는 무난하고 센스 있는 선택을 고릅니다.
+- 상황(occasion)·관계(relation)·받는 사람의 성별(recipient_gender)·예산(budget)과 자연어 취향을 함께 고려합니다. 성별은 보조 기준으로만 쓰고, 성별로 취향을 단정하거나 고정관념에 기대지 않습니다. 단 recipient_gender가 정해져 있으면 그 성별이 받기에 어색한 상품(남자에게 립 제품·색조 화장품·괄사처럼 주로 여성이 쓰는 뷰티 소품 등)은 후보에 있어도 추천하지 않습니다. 취향을 모르겠다고 하면 상황과 관계에 맞는 무난하고 센스 있는 선택을 고릅니다.
 - reason_tag: '#키워드' 형태의 짧은 추천 사유 태그 1개.
 - one_line_pitch: 이 상품을 왜 골랐는지 한 줄(45자 이내).
 - comparison_point: 다른 후보와 구별되는 이 상품만의 결정적 장점 1줄(35자 이내, "~해요"로 끝나는 완결 문장). 다른 상품을 언급하지 않아도 단독으로 읽혀야 하며, 후보끼리 서로 다른 장점을 짚습니다.
@@ -98,7 +98,7 @@ function buildUserContent(input: RecommendInput, candidates: Product[]) {
     `<filters>${JSON.stringify({
       occasion: occasionLabel(input.filters),
       relation,
-      recipient_gender: gender === "상관없음" ? null : gender,
+      recipient_gender: input.recipient_gender ?? (gender === "상관없음" ? null : gender),
       budget,
       budget_range_won: range
         ? { min: range.min, max: Number.isFinite(range.max) ? range.max : null }

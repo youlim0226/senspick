@@ -465,6 +465,7 @@
       "향",
       "알레르기"
     ],
+    "for_gender": "여자",
     "summary": "비누로 만든 꽃다발, 꽃과 향기를 함께 전하는 선물",
     "malls": [
       {
@@ -718,6 +719,7 @@
     "avoid": [
       "향"
     ],
+    "for_gender": "여자",
     "summary": "은은한 광택으로 마무리해 주는 프라다 뷰티 밤",
     "malls": [
       {
@@ -830,6 +832,7 @@
       "실용"
     ],
     "avoid": [],
+    "for_gender": "여자",
     "summary": "두피를 시원하게 풀어주는 우드 괄사",
     "malls": [
       {
@@ -866,6 +869,7 @@
       "실용"
     ],
     "avoid": [],
+    "for_gender": "여자",
     "summary": "작아서 들고 다니기 좋은 미니 괄사",
     "malls": [
       {
@@ -954,7 +958,7 @@
     ],
     "image_url": "/products/p26.png",
     "productUrl": "https://brand.naver.com/corellebrands/products/13000575143"
-    },
+  },
   {
     "id": "p27",
     "name": "위글위글 무릎담요",

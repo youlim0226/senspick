@@ -34,6 +34,8 @@ export interface Product {
   relations: Relation[];
   traits: string[]; // 취향 키워드 (미니멀, 실용 …)
   avoid: string[]; // 비선호 조건 키워드 (향, 알레르기, 부피 …)
+  /** 한쪽 성별에게만 어울리는 상품(립 제품·괄사처럼). 받는 사람이 다른 성별이면 후보에서 뺀다. 없으면 누구에게나 */
+  for_gender?: "남자" | "여자";
   summary: string;
   productUrl?: string; // 상품 상세 주소(선택). 없으면 상품명으로 만든 네이버 쇼핑 검색 링크를 쓴다
   image_url?: string; // 직접 등록한 상품 이미지(public 기준 경로, 예: /products/p01.jpg). 있으면 네이버 검색 이미지보다 먼저 쓴다
@@ -89,6 +91,8 @@ export interface RecommendInput {
   round_shown?: number;
   /** 서버가 채우는 값(클라이언트 입력은 무시): 예산에 맞는 상품이 없어 비슷한 가격대 후보로 대신하는 경우 */
   relaxed?: boolean;
+  /** 서버가 채우는 값: 칩과 채팅에서 읽은 받는 사람의 성별 (채팅에서 말한 것이 우선, 모르면 null) */
+  recipient_gender?: Exclude<Gender, "상관없음"> | null;
 }
 
 export const MAX_OCCASION_NOTE = 20;
