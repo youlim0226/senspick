@@ -3,7 +3,7 @@ import { llmEnabled, recommendWithLLM } from "@/lib/llm";
 import { mockRecommend } from "@/lib/mockRecommend";
 import { fetchShopData } from "@/lib/naver";
 import { PRODUCTS, budgetRange, getProduct, lowestPrice } from "@/lib/products";
-import { budgetFromText, excludedIds, kindLabel, occasionFromText, relevantIds } from "@/lib/relevance";
+import { budgetFromText, excludedIds, genderFromText, kindLabel, occasionFromText, relevantIds } from "@/lib/relevance";
 import { clientIp, rateLimited } from "@/lib/rateLimit";
 import {
   BUDGETS,
@@ -66,8 +66,16 @@ export async function POST(req: Request) {
   const room = MAX_RECOMMEND - excluded.size; // 이미 보여준 상품까지 합쳐 최대 5개
   const kind = relevantIds(input.text);
   const unwanted = excludedIds(input.text); // "커피 말고"처럼 빼 달라고 한 종류
+  // 받는 사람의 성별: 채팅에서 "남자친구", "아빠"처럼 말했으면 칩보다 우선한다.
+  // 한쪽 성별용 상품(립 제품·괄사 등)은 다른 성별에게 추천하지 않는다 (AI·mock 공통, 프롬프트에만 맡기지 않는다)
+  const chipGender = input.filters.gender === "상관없음" ? null : input.filters.gender;
+  const gender = genderFromText(input.text) ?? chipGender;
+  const fitsGender = (id: string) => {
+    const only = getProduct(id)!.for_gender;
+    return !gender || !only || only === gender;
+  };
   const all = (input.candidate_ids ?? PRODUCTS.map((p) => p.id)).filter(
-    (id) => (!kind || kind.has(id)) && !unwanted.has(id),
+    (id) => (!kind || kind.has(id)) && !unwanted.has(id) && fitsGender(id),
   );
   let pool = all.filter((id) => !excluded.has(id));
   let relaxed = false;
@@ -113,6 +121,7 @@ export async function POST(req: Request) {
   }
   input.candidate_ids = pool;
   input.relaxed = relaxed;
+  input.recipient_gender = gender;
 
   try {
     // Anthropic 키가 있으면 AI 추천, 키가 없거나 호출이 실패하면 mock 결과로 대체한다.
