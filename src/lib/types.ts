@@ -87,6 +87,8 @@ export interface RecommendInput {
   candidate_ids?: string[];
   /** 이미 보여준 상품 ID. "취향 더 말하기"로 상품을 더 추가할 때 이 상품들은 빼고 고른다 */
   exclude_ids?: string[];
+  /** 지금 라운드에 이미 보여준 상품 수(없으면 exclude_ids 개수). 한 라운드는 최대 5개라, 5개를 다 보여준 뒤 채팅을 이어가면 0으로 보내 새 라운드를 연다 */
+  round_shown?: number;
   /** 서버가 채우는 값(클라이언트 입력은 무시): 예산에 맞는 상품이 없어 비슷한 가격대 후보로 대신하는 경우 */
   relaxed?: boolean;
   /** 서버가 채우는 값: 칩과 채팅에서 읽은 받는 사람의 성별 (채팅에서 말한 것이 우선, 모르면 null) */
