@@ -27,7 +27,7 @@ const KIND_GROUPS: string[][] = [
 
 // "먹을 걸로", "음식", "간식"처럼 종류를 뭉뚱그려 말한 경우: 먹거나 마시는 상품 전체를 한 종류로 본다.
 // 단 "먹을 건 말고"처럼 뺀다고 한 경우는 제외한다.
-const EDIBLE_RE = /먹을\s*(?:거|걸|것|꺼|게)|먹거리|먹는|음식|식품|간식|디저트|마실\s*(?:거|걸|것)/;
+const EDIBLE_RE = /먹을\s*(?:거|걸|것|꺼|게)|먹거리|먹는|음식|식품|간식|마실\s*(?:거|걸|것)/;
 const EDIBLE_TERMS = ["커피", "드립백", "올리브", "오일", "견과", "쿠키", "슈톨렌", "디저트", "비타민", "간식", "초콜릿", "과자", "빵", "케이크"];
 const EDIBLE_LABEL = "먹거리";
 const EXCLUDE_RE = /말고|싫|빼|제외|아닌|없/;
@@ -43,13 +43,45 @@ function wantsEdible(text: string) {
 const haystack = (p: (typeof PRODUCTS)[number]) => `${p.name} ${p.brand} ${p.summary}`;
 
 // "커피 말고", "디퓨저는 별로", "향초 싫어"처럼 그 단어를 뺀다고 한 경우
-const NEGATE_AFTER_RE = /말고|싫|빼|제외|아닌|없|별로|안\s*(?:좋|땡|끌|받)/;
+const NEGATE_AFTER_RE = /말고|싫|빼|제외|아닌|없|별로|안\s*(?:좋|땡|끌|받)|지양|피하|피해|원치|원하지/;
+
+/**
+ * "괄사나 립스틱 담요 지양"처럼 부정 표현 앞에 나열한 말들의 위치(구간).
+ * 부정 표현 바로 앞 단어부터 거슬러 올라가며, "추천인데"처럼 서술어로 끝나는 말을 만나면 멈춘다.
+ */
+const NEGATE_SCAN_RE = new RegExp(NEGATE_AFTER_RE.source, "g");
+const CLAUSE_END_RE = /(?:인데|는데|은데|이고|지만|해서|해줘|줘|요|다|면|니까|고|서|데|해|네|죠)$/;
+const PARTICLE_RE = /(?:이나|이랑|하고|이며|랑|나|와|과|은|는|이|가|을|를|도|만)$/;
+const STOP_WORDS = new Set(["선물", "추천", "남자", "여자", "친구", "상품", "제품", "종류", "스타일", "느낌", "그런", "이런", "너무"]);
+
+function negatedTokens(text: string): { start: number; end: number; word: string }[] {
+  const out: { start: number; end: number; word: string }[] = [];
+  for (const m of text.matchAll(NEGATE_SCAN_RE)) {
+    const clauseStart = Math.max(text.lastIndexOf(".", m.index!), text.lastIndexOf("!", m.index!), text.lastIndexOf("?", m.index!), text.lastIndexOf("\n", m.index!)) + 1;
+    const before = text.slice(clauseStart, m.index);
+    const toks = [...before.matchAll(/[^\s,]+/g)].map((t) => ({ raw: t[0], start: clauseStart + t.index! }));
+    for (let k = toks.length - 1, n = 0; k >= 0 && n < 5; k--, n++) {
+      const { raw, start } = toks[k];
+      if (k < toks.length - 1 && CLAUSE_END_RE.test(raw)) break;
+      const stripped = raw.replace(PARTICLE_RE, "");
+      const word = stripped.length >= 2 ? stripped : raw;
+      if (word.length < 2 || STOP_WORDS.has(word)) continue;
+      out.push({ start, end: start + raw.length, word });
+    }
+  }
+  return out;
+}
 
 /** text에서 w가 나온 자리들을 (긍정으로 쓴 곳, 부정으로 쓴 곳)으로 나눈다. 부정은 바로 뒤 같은 절에서 판단한다. */
 function mentions(text: string, w: string) {
   let positive = false;
   let negative = false;
+  const spans = negatedTokens(text);
   for (let i = text.indexOf(w); i >= 0; i = text.indexOf(w, i + w.length)) {
+    if (spans.some((s) => i >= s.start && i < s.end)) {
+      negative = true;
+      continue;
+    }
     const after = text.slice(i + w.length, i + w.length + 10).split(/[,.!?\n]/)[0];
     if (NEGATE_AFTER_RE.test(after)) negative = true;
     else positive = true;
@@ -92,6 +124,10 @@ export function excludedIds(text: string): Set<string> {
         if (m.negative && !m.positive) bad.add(p.id);
       }
     }
+  }
+  // "괄사나 립스틱 담요 지양"처럼 말한 단어가 상품 이름·소개에 들어 있으면 그 상품을 뺀다
+  for (const { word } of negatedTokens(text)) {
+    for (const p of PRODUCTS) if (`${haystack(p)} ${p.short_name ?? ""}`.includes(word)) bad.add(p.id);
   }
   return bad;
 }
