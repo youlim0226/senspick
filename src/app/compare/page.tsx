@@ -33,6 +33,9 @@ export default function Compare() {
   const idsKey = items.map((it) => it.product.id).join(",");
   const [chosen, setChosen] = useState<string | null>(null);
   const [pickLine, setPickLine] = useState<string | null>(null);
+  const [lines, setLines] = useState<Record<string, string>>({});
+  // 유저가 카드를 직접 누른 뒤에는 고른 상품에 맞는 한 줄로 바꾼다
+  const [touched, setTouched] = useState(false);
   // 피키의 한 줄이 나오고 3초 뒤에 피드백을 보여준다
   const [showFeedback, setShowFeedback] = useState(false);
   useEffect(() => {
@@ -45,6 +48,7 @@ export default function Compare() {
     if (ids.length < 2) return;
     let alive = true;
     setPickLine(null);
+    setLines({});
     const fallback = () => {
       const names = ids.map((id) => getProduct(id)).filter((p): p is NonNullable<typeof p> => !!p);
       const first = names[0];
@@ -57,9 +61,10 @@ export default function Compare() {
       signal: AbortSignal.timeout(20_000),
     })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d: { line?: string; product_id?: string }) => {
+      .then((d: { line?: string; product_id?: string; lines?: Record<string, string> }) => {
         if (!alive) return;
         setPickLine(d.line || fallback());
+        setLines(d.lines ?? {});
         // 피키가 고른 상품을 미리 선택해 둔다. 유저가 먼저 직접 골랐다면 그대로 둔다
         const picked = d.product_id;
         if (picked && ids.includes(picked)) setChosen((prev) => prev ?? picked);
@@ -100,7 +105,10 @@ export default function Compare() {
               key={product.id}
               type="button"
               aria-pressed={on}
-              onClick={() => setChosen(on ? null : product.id)}
+              onClick={() => {
+                setTouched(true);
+                setChosen(on ? null : product.id);
+              }}
               className={`relative flex flex-col rounded-[var(--ds-radius-xl)] border bg-white p-4 text-left transition active:scale-[0.99] ${
                 on ? "border-brand-500 ring-1 ring-inset ring-brand-500" : "border-line"
               }`}
@@ -158,7 +166,7 @@ export default function Compare() {
           <div className="min-w-0 flex-1">
             <span className="text-label-sm font-extrabold text-brand-500">피키의 한 줄</span>
             <p className="mt-0.5 line-clamp-3 text-body-md leading-snug text-ink-900" aria-live="polite">
-              {pickLine ?? <span className="text-ink-500">고르는 중이에요…</span>}
+              {(touched && chosen && lines[chosen]) || pickLine || <span className="text-ink-500">고르는 중이에요…</span>}
             </p>
           </div>
         </section>
