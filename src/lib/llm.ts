@@ -17,6 +17,16 @@ export const model = () => process.env.ANTHROPIC_MODEL?.trim() || DEFAULT_MODEL;
 /** ANTHROPIC_API_KEY가 있을 때만 AI 추천을 쓴다. 없으면 호출 측에서 mock으로 대체한다. */
 export const llmEnabled = () => !!process.env.ANTHROPIC_API_KEY?.trim();
 
+/**
+ * 생각 단계를 끄는 값은 모델마다 다르다. 안 받는 값을 보내면 400이 나서 mock으로 대체된다.
+ * 목록에 없는 모델은 아무것도 보내지 않는다(모델 기본값).
+ */
+function thinkingOff(name: string): { thinking?: Anthropic.ThinkingConfigParam } {
+  if (name.startsWith("claude-sonnet-5-5")) return { thinking: { type: "between_tools" } };
+  if (name.startsWith("claude-haiku-")) return { thinking: { type: "disabled" } };
+  return {};
+}
+
 const SYSTEM_PROMPT = `당신은 2030 소비층의 선물 고민을 빠르게 해결해주는 센스 있는 AI 선물 컨시어지 '센스픽'입니다.
 톤: 담백하고 세련되며 실용적인 조언자. 과장·아부·이모지 남발 없이 짧고 또렷하게 말합니다.
 
@@ -177,8 +187,8 @@ export async function recommendWithLLM(input: RecommendInput): Promise<Recommend
   const response = await client.messages.create(
     {
       model: model(),
-      max_tokens: 1800,
-      thinking: { type: "disabled" }, // 추천 문구는 바로 생성한다. 생각 단계가 토큰을 다 쓰면 응답이 비어 mock으로 대체되고 느려진다
+      max_tokens: 4000, // 생각 단계를 못 끄는 모델도 응답이 잘리지 않게 넉넉히 둔다
+      ...thinkingOff(model()), // 추천 문구는 바로 생성한다. 생각 단계가 토큰을 다 쓰면 응답이 비어 mock으로 대체되고 느려진다
       system: SYSTEM_PROMPT,
       messages: [{ role: "user", content: buildUserContent(input, candidates) }],
       output_config: { format: { type: "json_schema", schema: OUTPUT_SCHEMA } },
