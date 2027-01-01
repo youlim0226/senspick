@@ -3,7 +3,7 @@ export default function Toast({ message }: { message: string | null }) {
   return (
     <div role="status" aria-live="polite" className="pointer-events-none">
       {message && (
-        <p className="mb-3 animate-fadeIn rounded-full bg-ink-900 px-5 py-3 text-center text-body-sm font-bold leading-snug text-white">
+        <p className="mb-3 animate-fadeIn rounded-full bg-fg-neutral-inverse px-5 py-3 text-center text-body-small font-bold leading-snug text-neutral-inverse">
           {message}
         </p>
       )}

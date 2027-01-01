@@ -28,7 +28,7 @@ const STEPS = [
 function MiniChips({ label, items }: { label: string; items: { text: string; on?: boolean }[] }) {
   return (
     <div className="first:mt-0 mt-5">
-      <p className="mb-2 text-body-sm font-bold text-ink-700">{label}</p>
+      <p className="mb-2 text-body-small font-bold text-neutral-secondary">{label}</p>
       <div className="flex flex-wrap gap-1.5">
         {items.map((c) => (
           <span key={c.text} className="chip chip-sm !px-3" data-active={!!c.on}>
@@ -44,9 +44,9 @@ function MiniChips({ label, items }: { label: string; items: { text: string; on?
 function Illustration1() {
   return (
     <div className="relative mx-auto aspect-square w-3/4">
-      <div className="absolute inset-0 rounded-full bg-brand-50" />
+      <div className="absolute inset-0 rounded-full bg-fg-brand-secondary" />
       <div className="absolute left-0 top-[13%]"><GiftIcon size={36} /></div>
-      <div className="absolute left-[86%] top-[17%] text-ink-900"><SparkleIcon size={24} /></div>
+      <div className="absolute left-[86%] top-[17%] text-neutral-primary"><SparkleIcon size={24} /></div>
       <div className="absolute left-[88%] top-[76%]"><HeartIcon size={24} /></div>
       <div className="absolute left-[20%] top-[27%] w-[60%]">
         <Ghost size={300} className="h-auto w-full animate-floaty" />
@@ -59,16 +59,16 @@ function Illustration1() {
 function Illustration2() {
   return (
     <div className="relative mb-12 ml-[8%] w-[66%]">
-      <div className="rounded-[var(--ds-radius-xl)] border border-line bg-white p-5">
+      <div className="rounded-(--ds-radius-large) border border-neutral-primary bg-fg-neutral-primary p-5">
         <MiniChips label="상황" items={[{ text: "생일", on: true }, { text: "집들이" }, { text: "감사" }]} />
         <MiniChips label="관계" items={[{ text: "친구", on: true }, { text: "연인" }, { text: "가족" }]} />
         <div className="mt-5 flex flex-col items-center gap-1.5" aria-label="더 있어요">
           {[0, 1].map((i) => (
-            <span key={i} className="size-1.5 rounded-full bg-ink-300" />
+            <span key={i} className="size-1.5 rounded-full bg-fg-neutral-subtle" />
           ))}
         </div>
       </div>
-      <div className="absolute -bottom-[18px] left-[54%] whitespace-nowrap rounded-[var(--ds-radius-lg)] border border-line bg-white px-3.5 py-2 text-label-sm font-semibold">
+      <div className="absolute -bottom-[18px] left-[54%] whitespace-nowrap rounded-(--ds-radius-medium) border border-neutral-primary bg-fg-neutral-primary px-3.5 py-2 text-label-small font-semibold">
         미니멀리스트야!
       </div>
       <Ghost size={76} className="absolute -bottom-[68px] -right-[26%]" />
@@ -80,18 +80,18 @@ function Illustration2() {
 function Illustration3() {
   return (
     <div className="relative ml-[8%] w-[70%]">
-      <div className="rounded-[var(--ds-radius-xl)] bg-ink-900 p-4 text-white">
-        <p className="text-label-sm font-bold">
-          비교 보드 <span className="text-[#3D8BFF]">2개</span>
+      <div className="rounded-(--ds-radius-large) bg-fg-neutral-inverse p-4 text-neutral-inverse">
+        <p className="text-label-small font-bold">
+          비교 보드 <span className="text-brand-inverse">2개</span>
         </p>
         <p className="mt-1.5 text-ui-label font-medium">
           드립백은 패키징이 고급스럽고, 그래놀라는 매일 먹기 실용적이에요.
         </p>
       </div>
-      <div className="ml-[8%] mt-3 w-max rounded-[var(--ds-radius-xl)] border border-line bg-white p-4">
-        <p className="text-body-sm font-bold text-ink-500">함께 보낼 한 줄 메시지</p>
+      <div className="ml-[8%] mt-3 w-max rounded-(--ds-radius-large) border border-neutral-primary bg-fg-neutral-primary p-4">
+        <p className="text-body-small font-bold text-neutral-tertiary">함께 보낼 한 줄 메시지</p>
         <p className="mt-1.5 whitespace-nowrap text-ui-label font-medium">생일 축하해! 네 취향 떠올리면서 골랐어.</p>
-        <p className="mt-3 flex items-center gap-1.5 text-label-sm font-bold">
+        <p className="mt-3 flex items-center gap-1.5 text-label-small font-bold">
           <CopyIcon size={16} /> 메시지 복사
         </p>
       </div>
@@ -132,7 +132,7 @@ export default function Onboarding() {
     >
       <header className="flex items-center justify-between">
         <Logo />
-        <button className="text-body-md font-medium text-ink-500" onClick={() => go("skip")}>
+        <button className="text-body-medium font-medium text-neutral-tertiary" onClick={() => go("skip")}>
           건너뛰기
         </button>
       </header>
@@ -145,7 +145,7 @@ export default function Onboarding() {
 
       <section className="mt-6">
         <h1 className="title whitespace-pre-line">{s.title}</h1>
-        <p className="mt-3 text-body-md leading-normal text-ink-500">{s.body}</p>
+        <p className="mt-3 text-body-medium leading-normal text-neutral-tertiary">{s.body}</p>
       </section>
 
       <div className="mt-auto flex justify-center pt-4" aria-label={`${step + 1} / ${STEPS.length}`}>
@@ -159,7 +159,7 @@ export default function Onboarding() {
             className="flex h-6 items-center px-1"
           >
             <span
-              className={`h-1.5 rounded-full transition-all ${i === step ? "w-5 bg-brand-500" : "w-1.5 bg-ink-300"}`}
+              className={`h-1.5 rounded-full transition-all ${i === step ? "w-5 bg-fg-brand-primary" : "w-1.5 bg-fg-neutral-subtle"}`}
             />
           </button>
         ))}

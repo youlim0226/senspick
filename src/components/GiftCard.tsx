@@ -32,16 +32,16 @@ export default function GiftCard({
       <ProductImage product={product} src={image} />
       <div className="min-w-0 flex-1">
         <ProductBadges badges={badgesFor(product, rec, peers)} className="mb-1.5 pr-8" />
-        <p className="pr-8 text-label-lg font-extrabold leading-tight">{product.name}</p>
-        <p className="mt-1 text-label-lg font-extrabold">{won(lowestPrice(product))}</p>
-        <p className="mt-1 line-clamp-2 text-body-md leading-snug text-ink-500">
+        <p className="pr-8 text-label-large font-extrabold leading-tight">{product.name}</p>
+        <p className="mt-1 text-label-large font-extrabold">{won(lowestPrice(product))}</p>
+        <p className="mt-1 line-clamp-2 text-body-medium leading-snug text-neutral-tertiary">
           {rec ? rec.one_line_pitch : product.summary}
         </p>
       </div>
       {onToggle && (
         <span
           className={`absolute right-4 top-4 flex h-7 w-7 items-center justify-center rounded-full border transition ${
-            selected ? "border-brand-500 bg-brand-500 text-white" : "border-line bg-white text-ink-300"
+            selected ? "border-brand-primary bg-fg-brand-primary text-neutral-inverse" : "border-neutral-primary bg-fg-neutral-primary text-icon-neutral-subtle"
           }`}
         >
           <CheckIcon size={15} />
@@ -50,8 +50,8 @@ export default function GiftCard({
     </>
   );
 
-  const cls = `relative flex gap-4 rounded-[var(--ds-radius-xl)] border bg-white p-4 text-left transition active:scale-[0.99] ${
-    selected ? "border-2 border-brand-500" : "border-line"
+  const cls = `relative flex gap-4 rounded-(--ds-card-radius) border bg-card-fg-default p-4 text-left transition active:scale-[0.99] ${
+    selected ? "border-2 border-card-border-selected" : "border-card-border-default"
   }`;
 
   return onToggle ? (

@@ -41,7 +41,7 @@ function Detail() {
   if (!product) {
     return (
       <main className="p-8 text-center">
-        <p className="text-ink-500">상품을 찾을 수 없어요.</p>
+        <p className="text-neutral-tertiary">상품을 찾을 수 없어요.</p>
         <button className="btn-primary mt-6" onClick={() => router.push("/home")}>
           홈으로
         </button>
@@ -91,7 +91,7 @@ function Detail() {
         <div className="flex items-center gap-4 py-4">
           <ProductImage product={product} src={result?.images?.[product.id]} className="h-18 w-18" />
           <div className="min-w-0">
-            <p className="text-body-sm text-ink-500">{pick ? `${pick} · ` : ""}선택한 선물</p>
+            <p className="text-body-small text-neutral-tertiary">{pick ? `${pick} · ` : ""}선택한 선물</p>
             <p className="mt-1 break-keep text-subheading font-extrabold leading-tight">{product.name}</p>
           </div>
         </div>
@@ -99,14 +99,14 @@ function Detail() {
           {malls.map((m, i) => (
             <li
               key={`${m.mall}-${i}`}
-              className="flex items-center justify-between gap-3 border-t border-line py-4"
+              className="flex items-center justify-between gap-3 border-t border-neutral-primary py-4"
             >
               <div className="min-w-0">
-                <p className="truncate text-label-sm font-semibold text-ink-700">{m.mall}</p>
+                <p className="truncate text-label-small font-semibold text-neutral-secondary">{m.mall}</p>
                 <p className="mt-1 text-heading font-extrabold">{won(m.price)}</p>
                 <p
-                  className={`mt-1 text-body-sm ${
-                    m.delivery === "빠른 배송" ? "font-semibold text-brand-700" : "text-ink-500"
+                  className={`mt-1 text-body-small ${
+                    m.delivery === "빠른 배송" ? "font-semibold text-brand-strong" : "text-neutral-tertiary"
                   }`}
                 >
                   {m.delivery ?? "배송은 판매처에서 확인"}
@@ -119,7 +119,7 @@ function Detail() {
                 onClick={() =>
                   trackOutlinkClick({ product_id: product.id, mall: m.mall, source: m.source ?? "seed" })
                 }
-                className="shrink-0 rounded-full bg-brand-500 px-6 py-3 text-label-md font-bold text-white transition active:scale-95"
+                className="shrink-0 rounded-full bg-fg-brand-primary px-6 py-3 text-label-medium font-bold text-neutral-inverse transition active:scale-95"
               >
                 구매하기
               </a>
@@ -127,13 +127,13 @@ function Detail() {
           ))}
         </ul>
       </section>
-      <p className="mt-3 break-keep text-body-sm text-ink-500">
+      <p className="mt-3 break-keep text-body-small text-neutral-tertiary">
         표시된 가격은 대표 가격이며 실제 판매가, 배송과 다를 수 있어요.
       </p>
 
       <section className="mt-9">
         <h3 className="text-heading font-extrabold">이 선물과 함께 보낼 한 줄 메시지</h3>
-        <p className="mt-1 text-body-sm text-ink-500">선물하기 메시지 칸이나 카톡에 붙여 넣어보세요.</p>
+        <p className="mt-1 text-body-small text-neutral-tertiary">선물하기 메시지 칸이나 카톡에 붙여 넣어보세요.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {TONES.map((t) => (
             <button key={t.id} className="chip" data-active={tone === t.id} data-tone="secondary" onClick={() => setTone(t.id)}>
@@ -147,7 +147,7 @@ function Detail() {
           rows={3}
           maxLength={200}
           aria-label="함께 보낼 한 줄 메시지 (직접 수정할 수 있어요)"
-          className="mt-3 block w-full resize-none rounded-[var(--ds-radius-lg)] border border-transparent bg-surface p-4 text-body-md leading-relaxed outline-none transition focus:border-brand-500"
+          className="mt-3 block w-full resize-none rounded-(--ds-radius-medium) border border-transparent bg-neutral-secondary p-4 text-body-medium leading-relaxed outline-none transition focus:border-brand-primary"
         />
         <button className="btn-outline mt-3" onClick={copy}>
           {copied ? (

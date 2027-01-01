@@ -3,30 +3,114 @@ version: alpha
 name: Senspick
 description: 2030을 위한 AI 선물 컨시어지 "피키"의 모바일 웹 디자인 시스템
 colors:
-  primary: "#0066FF"
-  on-primary: "#FFFFFF"
-  brand: "#0066FF"
-  on-brand: "#FFFFFF"
-  brand-strong: "#0052CC"
-  brand-subtle: "#EAF1FF"
-  danger: "oklch(0.577 0.245 27.325)"
-  danger-text: "oklch(0.505 0.213 27.518)"
-  danger-subtle: "#FDE6E7"
-  muted: "oklch(0.97 0 0)"
-  on-muted: "oklch(0.556 0 0)"
-  background: "#FFFFFF"
-  surface: "#F5F5F5"
-  border: "oklch(0.922 0 0)"
-  line: "#E6E3DC"
-  text: "#16161A"
-  text-secondary: "#3F3F46"
-  text-muted: "#76746E"
-  text-subtle: "#C9C6BE"
-  fill-neutral: "#EDEBE5"
-  inverse: "#16161A"
-  on-inverse: "#FFFFFF"
-  disabled: "#DBDBDB"
-  on-disabled: "#777777"
+  # 프리미티브: 값만 담는다. 화면 코드에서 직접 쓰지 않는다
+  base-white: "#FFFFFF"
+  gray-5: "#F5F5F5"
+  gray-20: "#DBDBDB"
+  gray-50: "#737373"
+  gray-70: "#3F3F46"
+  gray-90: "#16161A"
+  warm-gray-5: "#EDEBE5"
+  warm-gray-10: "#E6E3DC"
+  warm-gray-20: "#C9C6BE"
+  warm-gray-50: "#76746E"
+  blue-5: "#EAF1FF"
+  blue-40: "#3D8BFF"
+  blue-50: "#0066FF"
+  blue-60: "#0052CC"
+  red-5: "#FDE6E7"
+  red-50: "#E7000B"
+  red-60: "#C10007"
+  # 시멘틱: 쓰임새-색군-강도
+  text-neutral-primary: "{colors.gray-90}"
+  text-neutral-secondary: "{colors.gray-70}"
+  text-neutral-tertiary: "{colors.warm-gray-50}"
+  text-neutral-disabled: "{colors.gray-50}"
+  text-neutral-inverse: "{colors.base-white}"
+  text-neutral-inverse-secondary: "{colors.warm-gray-20}"
+  text-brand-primary: "{colors.blue-50}"
+  text-brand-strong: "{colors.blue-60}"
+  text-brand-inverse: "{colors.blue-40}"
+  text-danger-primary: "{colors.red-60}"
+  icon-neutral-primary: "{colors.gray-90}"
+  icon-neutral-subtle: "{colors.warm-gray-20}"
+  icon-neutral-disabled: "{colors.gray-50}"
+  icon-neutral-inverse: "{colors.base-white}"
+  icon-brand-primary: "{colors.blue-50}"
+  icon-brand-strong: "{colors.blue-60}"
+  fg-brand-primary: "{colors.blue-50}"
+  fg-brand-secondary: "{colors.blue-5}"
+  fg-neutral-primary: "{colors.base-white}"
+  fg-neutral-secondary: "{colors.warm-gray-5}"
+  fg-neutral-subtle: "{colors.warm-gray-20}"
+  fg-neutral-disabled: "{colors.gray-20}"
+  fg-neutral-inverse: "{colors.gray-90}"
+  fg-danger-secondary: "{colors.red-5}"
+  bg-neutral-primary: "{colors.base-white}"
+  bg-neutral-secondary: "{colors.gray-5}"
+  border-neutral-primary: "{colors.warm-gray-10}"
+  border-brand-primary: "{colors.blue-50}"
+  border-danger-primary: "{colors.red-50}"
+  # 컴포넌트: 컴포넌트-변형-쓰임새-상태
+  button-primary-fg-default: "{colors.fg-brand-primary}"
+  button-primary-text-default: "{colors.text-neutral-inverse}"
+  button-primary-icon-default: "{colors.icon-neutral-inverse}"
+  button-primary-fg-disabled: "{colors.fg-neutral-disabled}"
+  button-primary-text-disabled: "{colors.text-neutral-disabled}"
+  button-primary-icon-disabled: "{colors.icon-neutral-disabled}"
+  button-secondary-fg-default: "{colors.fg-brand-secondary}"
+  button-secondary-text-default: "{colors.text-brand-strong}"
+  button-secondary-icon-default: "{colors.icon-brand-strong}"
+  button-secondary-fg-disabled: "{colors.fg-neutral-disabled}"
+  button-secondary-text-disabled: "{colors.text-neutral-disabled}"
+  button-secondary-icon-disabled: "{colors.icon-neutral-disabled}"
+  button-outline-fg-default: "{colors.fg-neutral-primary}"
+  button-outline-border-default: "{colors.border-brand-primary}"
+  button-outline-text-default: "{colors.text-brand-primary}"
+  button-outline-icon-default: "{colors.icon-brand-primary}"
+  button-toggle-fg-default: "{colors.fg-neutral-primary}"
+  button-toggle-border-default: "{colors.border-neutral-primary}"
+  button-toggle-text-default: "{colors.text-neutral-primary}"
+  button-toggle-icon-default: "{colors.icon-neutral-primary}"
+  button-toggle-fg-selected: "{colors.fg-brand-primary}"
+  button-toggle-border-selected: "{colors.border-brand-primary}"
+  button-toggle-text-selected: "{colors.text-neutral-inverse}"
+  button-toggle-icon-selected: "{colors.icon-neutral-inverse}"
+  chip-fg-default: "{colors.fg-neutral-primary}"
+  chip-border-default: "{colors.border-neutral-primary}"
+  chip-text-default: "{colors.text-neutral-primary}"
+  chip-primary-fg-selected: "{colors.fg-brand-primary}"
+  chip-primary-text-selected: "{colors.text-neutral-inverse}"
+  chip-secondary-fg-selected: "{colors.fg-brand-secondary}"
+  chip-secondary-text-selected: "{colors.text-brand-strong}"
+  chip-neutral-fg-selected: "{colors.fg-neutral-secondary}"
+  chip-neutral-text-selected: "{colors.text-neutral-secondary}"
+  card-fg-default: "{colors.fg-neutral-primary}"
+  card-border-default: "{colors.border-neutral-primary}"
+  card-border-selected: "{colors.border-brand-primary}"
+  card-text-default: "{colors.text-neutral-primary}"
+  tag-neutral-fg-default: "{colors.fg-neutral-secondary}"
+  tag-neutral-text-default: "{colors.text-neutral-secondary}"
+  tag-brand-fg-default: "{colors.fg-brand-secondary}"
+  tag-brand-text-default: "{colors.text-brand-strong}"
+  panel-inverse-fg-default: "{colors.fg-neutral-inverse}"
+  panel-inverse-text-default: "{colors.text-neutral-inverse}"
+  ui-button-primary-fg-default: "{colors.fg-brand-primary}"
+  ui-button-primary-text-default: "{colors.text-neutral-inverse}"
+  ui-button-primary-icon-default: "{colors.icon-neutral-inverse}"
+  ui-button-neutral-fg-default: "{colors.bg-neutral-secondary}"
+  ui-button-neutral-text-default: "{colors.text-neutral-primary}"
+  ui-button-neutral-icon-default: "{colors.icon-neutral-primary}"
+  ui-button-danger-fg-default: "{colors.fg-danger-secondary}"
+  ui-button-danger-text-default: "{colors.text-danger-primary}"
+  ui-input-fg-default: "{colors.fg-neutral-primary}"
+  ui-input-border-default: "{colors.border-neutral-primary}"
+  ui-input-border-invalid: "{colors.border-danger-primary}"
+  ui-input-text-default: "{colors.text-neutral-primary}"
+  ui-badge-primary-fg-default: "{colors.fg-brand-primary}"
+  ui-badge-primary-text-default: "{colors.text-neutral-inverse}"
+  ui-dialog-fg-default: "{colors.fg-neutral-primary}"
+  ui-dialog-text-default: "{colors.text-neutral-primary}"
 typography:
   title:
     fontFamily: Pretendard
@@ -44,17 +128,17 @@ typography:
     fontSize: 18px
     fontWeight: 800
     lineHeight: 1.3
-  body-lg:
+  body-large:
     fontFamily: Pretendard
     fontSize: 18px
     fontWeight: 400
     lineHeight: 1.5
-  body-md:
+  body-medium:
     fontFamily: Pretendard
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.4
-  body-sm:
+  body-small:
     fontFamily: Pretendard
     fontSize: 13px
     fontWeight: 400
@@ -64,17 +148,17 @@ typography:
     fontSize: 12px
     fontWeight: 700
     lineHeight: 1.4
-  label-lg:
+  label-large:
     fontFamily: Pretendard
     fontSize: 16px
     fontWeight: 700
     lineHeight: 1.2
-  label-md:
+  label-medium:
     fontFamily: Pretendard
     fontSize: 16px
     fontWeight: 600
     lineHeight: 1.2
-  label-sm:
+  label-small:
     fontFamily: Pretendard
     fontSize: 14px
     fontWeight: 700
@@ -85,112 +169,138 @@ typography:
     fontWeight: 500
     lineHeight: 1.2
 rounded:
-  sm: 8px
-  md: 12px
-  lg: 12px
-  xl: 20px
-  full: 9999px
+  radius-8: 8px
+  radius-12: 12px
+  radius-20: 20px
+  radius-full: 9999px
+  radius-small: "{rounded.radius-8}"
+  radius-medium: "{rounded.radius-12}"
+  radius-large: "{rounded.radius-20}"
+  button-radius: "{rounded.radius-full}"
+  chip-radius: "{rounded.radius-full}"
+  card-radius: "{rounded.radius-large}"
+  tag-radius: "{rounded.radius-small}"
+  panel-radius: "{rounded.radius-large}"
+  ui-button-radius: "{rounded.radius-small}"
+  ui-input-radius: "{rounded.radius-small}"
+  ui-badge-radius: "{rounded.radius-full}"
+  ui-dialog-radius: "{rounded.radius-medium}"
 spacing:
-  xs: 4px
-  sm: 8px
-  md: 12px
-  lg: 16px
-  xl: 24px
-  page-margin: 20px
-  section: 36px
+  size-4: 4px
+  size-8: 8px
+  size-12: 12px
+  size-16: 16px
+  size-20: 20px
+  size-24: 24px
+  size-36: 36px
+  space-xsmall: "{spacing.size-4}"
+  space-small: "{spacing.size-8}"
+  space-medium: "{spacing.size-12}"
+  space-large: "{spacing.size-16}"
+  space-xlarge: "{spacing.size-24}"
+  space-page: "{spacing.size-20}"
+  space-section: "{spacing.size-36}"
+  button-padding-x: "{spacing.space-xlarge}"
+  button-primary-padding-y: "{spacing.space-large}"
+  button-secondary-padding-y: "{spacing.space-medium}"
+  button-outline-padding-y: "{spacing.space-medium}"
+  button-toggle-padding-y: "{spacing.space-medium}"
   app-width: 430px
 components:
-  button-brand:
-    backgroundColor: "{colors.brand}"
-    textColor: "{colors.on-brand}"
-    typography: "{typography.label-lg}"
-    rounded: "{rounded.full}"
-    padding: 18px 24px
-  button-brand-disabled:
-    backgroundColor: "{colors.disabled}"
-    textColor: "{colors.on-disabled}"
-  button-outline:
-    backgroundColor: "{colors.background}"
-    textColor: "{colors.brand}"
-    typography: "{typography.label-lg}"
-    rounded: "{rounded.full}"
+  button-primary:
+    backgroundColor: "{colors.button-primary-fg-default}"
+    textColor: "{colors.button-primary-text-default}"
+    typography: "{typography.label-large}"
+    rounded: "{rounded.button-radius}"
     padding: 16px 24px
+  button-primary-disabled:
+    backgroundColor: "{colors.button-primary-fg-disabled}"
+    textColor: "{colors.button-primary-text-disabled}"
+  button-secondary:
+    backgroundColor: "{colors.button-secondary-fg-default}"
+    textColor: "{colors.button-secondary-text-default}"
+    typography: "{typography.label-medium}"
+    rounded: "{rounded.button-radius}"
+    padding: 12px 24px
+  button-secondary-disabled:
+    backgroundColor: "{colors.button-secondary-fg-disabled}"
+    textColor: "{colors.button-secondary-text-disabled}"
+  button-outline:
+    backgroundColor: "{colors.button-outline-fg-default}"
+    textColor: "{colors.button-outline-text-default}"
+    typography: "{typography.label-large}"
+    rounded: "{rounded.button-radius}"
+    padding: 12px 24px
   button-toggle:
-    backgroundColor: "{colors.background}"
-    textColor: "{colors.text}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.full}"
+    backgroundColor: "{colors.button-toggle-fg-default}"
+    textColor: "{colors.button-toggle-text-default}"
+    typography: "{typography.label-medium}"
+    rounded: "{rounded.button-radius}"
     padding: 12px 24px
   button-toggle-selected:
-    backgroundColor: "{colors.brand}"
-    textColor: "{colors.on-brand}"
-  button-brand-subtle:
-    backgroundColor: "{colors.brand-subtle}"
-    textColor: "{colors.brand-strong}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.full}"
-    padding: 12px 24px
+    backgroundColor: "{colors.button-toggle-fg-selected}"
+    textColor: "{colors.button-toggle-text-selected}"
   chip:
-    backgroundColor: "{colors.background}"
-    textColor: "{colors.text}"
-    typography: "{typography.label-sm}"
-    rounded: "{rounded.full}"
+    backgroundColor: "{colors.chip-fg-default}"
+    textColor: "{colors.chip-text-default}"
+    typography: "{typography.label-small}"
+    rounded: "{rounded.chip-radius}"
     padding: 8px 16px
-  chip-selected:
-    backgroundColor: "{colors.brand}"
-    textColor: "{colors.on-brand}"
+  chip-primary-selected:
+    backgroundColor: "{colors.chip-primary-fg-selected}"
+    textColor: "{colors.chip-primary-text-selected}"
+  chip-secondary-selected:
+    backgroundColor: "{colors.chip-secondary-fg-selected}"
+    textColor: "{colors.chip-secondary-text-selected}"
+  chip-neutral-selected:
+    backgroundColor: "{colors.chip-neutral-fg-selected}"
+    textColor: "{colors.chip-neutral-text-selected}"
   card:
-    backgroundColor: "{colors.background}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.xl}"
+    backgroundColor: "{colors.card-fg-default}"
+    textColor: "{colors.card-text-default}"
+    rounded: "{rounded.card-radius}"
     padding: 16px
-  chip-selected-secondary:
-    backgroundColor: "{colors.brand-subtle}"
-    textColor: "{colors.brand-strong}"
-  chip-selected-neutral:
-    backgroundColor: "{colors.fill-neutral}"
-    textColor: "{colors.text-secondary}"
-  tag:
-    backgroundColor: "{colors.fill-neutral}"
-    textColor: "{colors.text-secondary}"
-    typography: "{typography.label-sm}"
-    rounded: "{rounded.sm}"
+  tag-neutral:
+    backgroundColor: "{colors.tag-neutral-fg-default}"
+    textColor: "{colors.tag-neutral-text-default}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.tag-radius}"
     padding: 4px 10px
   tag-brand:
-    backgroundColor: "{colors.brand-subtle}"
-    textColor: "{colors.brand-strong}"
+    backgroundColor: "{colors.tag-brand-fg-default}"
+    textColor: "{colors.tag-brand-text-default}"
   panel-inverse:
-    backgroundColor: "{colors.inverse}"
-    textColor: "{colors.on-inverse}"
-    rounded: "{rounded.xl}"
-    padding: 24px
-  ui-button:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
+    backgroundColor: "{colors.panel-inverse-fg-default}"
+    textColor: "{colors.panel-inverse-text-default}"
+    rounded: "{rounded.panel-radius}"
+    padding: 16px
+  ui-button-primary:
+    backgroundColor: "{colors.ui-button-primary-fg-default}"
+    textColor: "{colors.ui-button-primary-text-default}"
     typography: "{typography.ui-label}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.ui-button-radius}"
     height: 32px
-  ui-button-secondary:
-    backgroundColor: "{colors.muted}"
-    textColor: "{colors.text}"
+  ui-button-neutral:
+    backgroundColor: "{colors.ui-button-neutral-fg-default}"
+    textColor: "{colors.ui-button-neutral-text-default}"
   ui-button-danger:
-    backgroundColor: "{colors.danger-subtle}"
-    textColor: "{colors.danger-text}"
+    backgroundColor: "{colors.ui-button-danger-fg-default}"
+    textColor: "{colors.ui-button-danger-text-default}"
   ui-input:
-    backgroundColor: "{colors.background}"
-    textColor: "{colors.text}"
+    backgroundColor: "{colors.ui-input-fg-default}"
+    textColor: "{colors.ui-input-text-default}"
     typography: "{typography.ui-label}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.ui-input-radius}"
     height: 32px
-  ui-badge:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    rounded: "{rounded.full}"
+  ui-badge-primary:
+    backgroundColor: "{colors.ui-badge-primary-fg-default}"
+    textColor: "{colors.ui-badge-primary-text-default}"
+    rounded: "{rounded.ui-badge-radius}"
     height: 20px
   ui-dialog:
-    backgroundColor: "{colors.background}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.md}"
+    backgroundColor: "{colors.ui-dialog-fg-default}"
+    textColor: "{colors.ui-dialog-text-default}"
+    rounded: "{rounded.ui-dialog-radius}"
     padding: 16px
 ---
 
@@ -201,47 +311,69 @@ components:
 Senspick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI 가이드 **피키**가 안내하는 모바일 웹입니다. 타깃은 선물 고르기에 쓸 시간이 없는 2030이고, 화면은 **가볍고, 담백하고, 빠르게 결정되는** 느낌이어야 합니다.
 
 - 흰 배경 위에 얇은 테두리와 큰 둥근 모서리로 구분하는 **플랫한** 스타일입니다. 장식 대신 칩·카드·한 줄 문장으로 말합니다.
-- 색은 하나의 강조색(`brand` 파랑)과 따뜻한 중립색으로 제한합니다. 파랑은 "지금 누를 것"과 "선택됨"만 뜻합니다.
+- 색은 하나의 강조색(파랑)과 따뜻한 중립색으로 제한합니다. 파랑은 "지금 누를 것"과 "선택됨"만 뜻합니다.
 - 캐릭터 피키(연한 라벤더 블루 유령)는 안내 말풍선과 온보딩에서만 등장합니다. UI 요소에는 쓰지 않습니다.
 
-**토큰 체계가 둘로 나뉘어 있습니다.** 앱 화면의 직접 만든 클래스(`.chip`, `.btn-primary`, `.card`)는 `brand`·`line`·`text` 계열을 쓰고, `components/ui`의 shadcn 컴포넌트(Button·Input·Card·Badge·Dialog)는 `primary`·`muted`·`border` 계열을 씁니다. 이 문서는 둘을 모두 기록합니다. 강조색은 `primary`와 `brand`가 같은 값(`#0066FF`)으로 맞춰져 있어 shadcn 버튼과 앱의 파란 CTA가 같은 색으로 보입니다. 다만 모서리·크기 기본값은 아직 다르니(Shapes 참고) 앱 화면에서는 `brand` 계열 클래스를 우선 씁니다.
+**토큰은 세 단계입니다.** 프리미티브가 값을 담고, 시멘틱이 쓰임새를 붙이고, 컴포넌트가 시멘틱을 가리킵니다. 화면 코드에서는 시멘틱과 컴포넌트 토큰만 씁니다.
+
+| 단계 | 구조 | 예시 |
+|---|---|---|
+| 프리미티브 | `색-단계`, `size-값`, `radius-값` | `blue-50`, `size-8`, `radius-8` |
+| 시멘틱 | `쓰임새-색군-강도` | `text-neutral-primary` |
+| 컴포넌트 | `컴포넌트-변형-쓰임새-상태` | `button-primary-fg-default` |
+
+- **쓰임새:** `text` 글자, `icon` 아이콘, `fg` 버튼·칩·카드 같은 요소의 채움색, `bg` 화면과 영역의 배경, `border` 테두리. shadcn의 `foreground`는 글자색이라 여기의 `fg`와 뜻이 다릅니다.
+- **색군:** `neutral` 회색과 흑백, `brand` 파랑, `danger` 빨강.
+- **상태:** `default`, `selected`, `disabled`, `invalid`. 모서리처럼 상태가 없는 값에는 붙이지 않습니다.
+
+예를 들어 파란 버튼의 채움색은 `blue-50` → `fg-brand-primary` → `button-primary-fg-default`로 이어집니다.
 
 ## Colors
 
-색 이름은 값이 아니라 **역할**로 부릅니다. 값은 `src/app/globals.css`(shadcn 변수)와 `tailwind.config.ts`(앱 색상)에서 가져왔습니다.
+색 이름은 값이 아니라 **역할**로 부릅니다.
 
-- **primary / on-primary:** 제품의 대표 강조색(`#0066FF`)과 그 위의 흰 글자색. shadcn `--primary` 변수에 연결돼 있어 `components/ui`의 Button·Badge 기본 variant가 이 색을 씁니다. 앱 화면 전용 토큰 `brand`와 같은 값입니다.
-- **brand / on-brand:** `primary`와 같은 값(`#0066FF`)의 앱 화면용 이름. Senspick의 유일한 강조색입니다. 화면의 핵심 행동 버튼, 선택된 칩, 선택된 카드 테두리, 링크성 텍스트에 씁니다. 흰 글자 대비는 AA를 넘깁니다.
-- **brand-strong:** `brand`보다 어두운 파랑(`brand-700`). 연한 `brand-subtle` 배경 위의 작은 글자(태그)에 씁니다. `brand` 그대로는 대비가 4.26:1이라 AA에 못 미칩니다.
-- **brand-subtle:** `brand`의 연한 배경. "빠른 배송 가능" 같은 긍정 태그에 씁니다.
-- **danger / danger-subtle:** 오류·파괴적 행동 전용(shadcn `destructive`). 추천 실패 안내처럼 "문제가 생겼다"는 신호가 아니면 쓰지 않습니다.
-- **danger-text:** `danger-subtle`(연한 빨강 배경) 위에 올리는 글자색. `danger` 그대로 쓰면 대비가 AA에 못 미쳐서 더 어둡게 잡았습니다. shadcn `destructive` variant가 씁니다.
-- **muted / on-muted:** shadcn의 보조 배경과 보조 글자색. secondary·ghost 버튼, 비활성 입력 배경에 쓰입니다.
-- **background / surface:** 전체 배경은 항상 `background`(흰색). `surface`(연한 회색)는 카드 안의 말풍선·메시지 박스, 추천 결과 상단의 드롭다운 펼침 영역, 로딩 스켈레톤처럼 "흰 위에 살짝 가라앉은 영역"에만 씁니다.
-- **border / line:** 구분선 색. 앱 화면의 카드·칩은 따뜻한 `line`, shadcn 컴포넌트는 중립 `border`를 씁니다.
-- **text / text-secondary / text-muted / text-subtle:** 글자 위계 4단계. 본문 제목은 `text`, 태그 글자는 `text-secondary`, 보조 설명은 `text-muted`, 비활성·placeholder는 `text-subtle`입니다. `text-subtle`은 대비가 낮아 **의미 있는 정보 글자(안내 문구 포함)에는 쓰지 않습니다.**
-- **disabled / on-disabled:** 비활성 버튼(`button-brand`, `button-brand-subtle`)의 배경과 글자색.
-- **fill-neutral:** 태그 같은 회색 채움.
-- **inverse / on-inverse:** 화면 하단의 어두운 비교 보드 패널과 "피키의 한 줄" 박스에 쓰는 반전 영역.
+- **fg-brand-primary:** Senspick의 유일한 강조색(`#0066FF`). 핵심 행동 버튼과 선택된 칩에 씁니다. 그 위의 글자는 `text-neutral-inverse`, 아이콘은 `icon-neutral-inverse`입니다.
+- **fg-brand-secondary:** 연한 파랑. 한 단계 약한 버튼과 긍정 태그에 씁니다. 그 위의 글자는 `text-brand-strong`입니다. `text-brand-primary`는 대비가 4.26:1이라 AA에 못 미칩니다.
+- **text-brand-primary / text-brand-strong / text-brand-inverse:** 파란 글자 3종. 흰 배경에는 `primary`, 연파랑 배경과 작은 글자에는 `strong`, 어두운 배경에는 `inverse`를 씁니다.
+- **text-neutral-primary / secondary / tertiary:** 글자 위계 3단계. 본문과 제목, 태그 글자, 보조 설명과 입력창 안내 문구 순서입니다.
+- **text-neutral-inverse / text-neutral-inverse-secondary:** 파랑이나 어두운 배경 위의 글자와 그 보조 글자입니다.
+- **fg-neutral-primary / secondary / subtle:** 흰 버튼·칩·카드, 회색 태그, 진행 표시 점에 씁니다.
+- **fg-neutral-inverse:** 어두운 비교 바, 토스트, 내 말풍선에 씁니다.
+- **fg-neutral-disabled / text-neutral-disabled / icon-neutral-disabled:** 비활성 버튼 전용입니다.
+- **icon-neutral-subtle:** 선택 전 체크 표시에 씁니다. 대비가 낮아 글자에는 쓰지 않습니다.
+- **bg-neutral-primary / bg-neutral-secondary:** 화면 배경은 항상 `primary`(흰색)입니다. `secondary`(연한 회색)는 드롭다운 펼침 영역, 로딩 스켈레톤처럼 "흰 위에 살짝 가라앉은 영역"에만 씁니다.
+- **border-neutral-primary / border-brand-primary:** 기본 테두리와 선택·입력 중 테두리입니다.
+- **border-danger-primary / text-danger-primary / fg-danger-secondary:** 오류와 파괴적 행동 전용입니다. 문제가 생겼다는 신호가 아니면 쓰지 않습니다.
+
+### 코드에서 쓰는 이름
+
+| 토큰 | Tailwind 클래스 또는 변수 |
+|---|---|
+| `text-neutral-primary` | `text-neutral-primary` |
+| `border-brand-primary` | `border-brand-primary` |
+| `bg-neutral-secondary` | `bg-neutral-secondary` |
+| `fg-brand-primary` | `bg-fg-brand-primary` |
+| `icon-neutral-subtle` | `text-icon-neutral-subtle` |
+| `button-primary-fg-default` | `bg-button-primary-fg-default` |
+| `radius-large`, `space-small`, `button-radius` | `var(--ds-radius-large)`, `var(--ds-space-small)`, `var(--ds-button-radius)` |
+| `blue-50` (프리미티브) | `--ds-blue-50`. 화면 코드에서는 쓰지 않습니다 |
 
 ### shadcn 변수 대응표
 
-`src/app/globals.css`의 shadcn 변수는 아래 DESIGN.md 토큰을 `var()`로 가리킵니다. 색을 바꿀 때는 이 문서의 토큰만 고치고 `npx @google/design.md export --format css-tailwind DESIGN.md`로 `globals.css`의 `@theme static` 블록을 갱신합니다.
+`src/app/globals.css`의 shadcn 변수는 라이브러리가 정한 이름을 그대로 두고, 아래 토큰을 `var()`로 가리킵니다. 그래서 `ui-*` 컴포넌트 토큰은 `components/ui`에 직접 연결돼 있지 않고, 같은 시멘틱을 가리키는 기준표 역할을 합니다.
 
 | shadcn 변수 | DESIGN.md 토큰 |
 |---|---|
-| `--background`, `--card`, `--popover` | `background` |
-| `--foreground`, `--card-foreground`, `--popover-foreground`, `--secondary-foreground`, `--accent-foreground` | `text` |
-| `--primary` | `primary` |
-| `--primary-foreground` | `on-primary` |
-| `--secondary`, `--muted`, `--accent` | `muted` |
-| `--muted-foreground` | `on-muted` |
-| `--destructive` | `danger` |
-| `--destructive-text` | `danger-text` |
-| `--border`, `--input` | `border` |
+| `--background`, `--card`, `--popover` | `bg-neutral-primary` |
+| `--foreground`, `--card-foreground`, `--popover-foreground`, `--secondary-foreground`, `--accent-foreground` | `text-neutral-primary` |
+| `--primary` | `fg-brand-primary` |
+| `--primary-foreground` | `text-neutral-inverse` |
+| `--secondary`, `--muted`, `--accent` | `bg-neutral-secondary` |
+| `--muted-foreground` | `text-neutral-tertiary` |
+| `--destructive` | `border-danger-primary` |
+| `--destructive-text` | `text-danger-primary` |
+| `--border`, `--input` | `border-neutral-primary` |
 | `--ring` | 대응 토큰 없음 (shadcn 기본값 유지) |
-
-모서리(`rounded`)는 Tailwind 기본 `rounded-*`를 덮어쓰지 않도록 `--ds-radius-sm`~`--ds-radius-full` 변수로만 제공합니다.
 
 ## Typography
 
@@ -249,35 +381,34 @@ Senspick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI 
 
 - **title (28px / 800):** 모든 페이지의 큰 제목은 `.title` 클래스 하나로 통일합니다. 메인의 "어떤 선물을 찾고 있나요?"는 한 줄에 들어가도록 자간을 더 좁힙니다.
 - **heading / subheading (20px, 18px / 800):** 상단 내비게이션 제목, 메인의 그룹 제목(상황·관계·성별·예산).
-- **body-lg / body-md / body-sm:** 설명 18px, 카드 안 문장 16px, 면책 같은 작은 안내 13px.
+- **body-large / body-medium / body-small:** 설명 18px, 카드 안 문장 16px, 면책 같은 작은 안내 13px.
 - **caption (12px / 700):** 상품 카드·비교 보드의 뱃지 태그(빠른 배송 가능, 구매처 N곳 등) 글자.
-- **label-lg / label-md / label-sm:** 버튼 16px, 칩·태그 14px. 굵기로 위계를 만들고 크기는 최소로 늘립니다.
+- **label-large / label-medium / label-small:** 버튼 16px, 칩·태그 14px. 굵기로 위계를 만들고 크기는 최소로 늘립니다.
 - **ui-label (14px / 500):** shadcn 컴포넌트(Button·Input)의 기본 글자 크기.
 
 ## Layout
 
 모바일 우선이며 앱 본문은 **최대 430px**(`app-width`) 가운데 정렬입니다. 데스크톱에서도 같은 폭으로 보여줍니다.
 
-- 좌우 여백은 20px(`page-margin`)이 기본이고, 온보딩·메인처럼 여유 있는 화면은 24px(`xl`)을 씁니다.
-- 카드 사이는 12px(`md`), 카드 안쪽 여백은 16px(`lg`), 섹션 사이는 36px(`section`)입니다.
+- 좌우 여백은 20px(`space-page`)이 기본이고, 온보딩·메인처럼 여유 있는 화면은 24px(`space-xlarge`)을 씁니다.
+- 카드 사이는 12px(`space-medium`), 카드 안쪽 여백은 16px(`space-large`), 섹션 사이는 36px(`space-section`)입니다.
 - 핵심 행동은 **화면 하단 고정 영역**에 둡니다. 하단 영역은 흰색에서 투명으로 번지는 그라데이션 위에 올려 스크롤 내용이 비치지 않게 합니다.
 - 칩은 줄바꿈되는 flex로 나열하고, 선택은 한 그룹에서 하나만 가능합니다(예외: 추천 카드 담기는 최대 4개, 취향 힌트 칩은 여러 개).
 
 ## Elevation & Depth
 
-깊이는 그림자가 아니라 **1px 테두리와 배경 대비**로 만듭니다. 카드·칩·입력창은 흰 배경에 `line` 테두리를 두르고, 가라앉은 영역은 `surface`나 `fill-neutral`로 표현합니다. 그림자는 데스크톱에서 앱 본문 영역이 떠 보이게 하는 `shadow-xl` 하나와, 다이얼로그가 쓰는 오버레이로 한정합니다. 선택 상태는 테두리를 2px `brand`로 바꿔서 표현합니다.
+깊이는 그림자가 아니라 **1px 테두리와 배경 대비**로 만듭니다. 카드·칩·입력창은 흰 배경에 `border-neutral-primary` 테두리를 두르고, 가라앉은 영역은 `bg-neutral-secondary`나 `fg-neutral-secondary`로 표현합니다. 그림자는 데스크톱에서 앱 본문 영역이 떠 보이게 하는 `shadow-xl` 하나와, 다이얼로그가 쓰는 오버레이로 한정합니다. 선택 상태는 테두리를 2px `border-brand-primary`로 바꿔서 표현합니다.
 
 ## Shapes
 
 둥근 모서리가 Senspick의 인상을 만듭니다.
 
-- **full (9999px):** 버튼, 칩, 입력창 등 누르거나 입력하는 요소.
-- **xl (20px):** 앱 화면의 카드, 채팅 말풍선(피키·사용자), 비교 보드 패널.
-- **lg (12px):** 상품 이미지 타일, 카드 안의 회색 박스.
-- **sm (8px):** 태그(빠른 배송 가능, 구매처 N곳).
-- **md (12px):** shadcn Card·Dialog의 기본 모서리.
+- **radius-full (9999px):** 버튼, 칩, 입력창 등 누르거나 입력하는 요소.
+- **radius-large (20px):** 앱 화면의 카드, 채팅 말풍선(피키·사용자), 비교 보드 패널.
+- **radius-medium (12px):** 상품 이미지 타일, 카드 안의 회색 박스, shadcn Card·Dialog의 기본 모서리.
+- **radius-small (8px):** 태그(빠른 배송 가능, 구매처 N곳).
 
-shadcn 컴포넌트의 기본 모서리(8~12px)는 앱 화면의 `full`·`xl`과 다릅니다. 앱 화면에 넣을 때는 `className`으로 맞춥니다(Do's and Don'ts 참고).
+shadcn 컴포넌트의 기본 모서리(8~12px)는 앱 화면의 `radius-full`·`radius-large`와 다릅니다. 앱 화면에 넣을 때는 `className`으로 맞춥니다(Do's and Don'ts 참고).
 
 ## Motion
 
@@ -294,25 +425,26 @@ shadcn 컴포넌트의 기본 모서리(8~12px)는 앱 화면의 `full`·`xl`과
 
 앱 화면용 직접 만든 클래스와 shadcn 컴포넌트를 구분해서 정의했습니다.
 
-- **button-brand (`.btn-primary`):** 화면의 핵심 행동. `brand` 채움, 흰 글자, `full` 모서리. 비활성(`button-brand-disabled`)은 `disabled` 배경에 `on-disabled` 글자를 씁니다. 비활성일 때는 버튼 문구로 이유를 알려줍니다("상황, 관계, 성별, 예산을 골라주세요").
-- **button-outline (`.btn-outline`):** 보조 행동(다시 시도, 메시지 복사). 흰 배경에 `brand` 테두리와 글자.
-- **button-toggle (`.btn-toggle`):** 두 개 이상 중 하나를 고르는 버튼(예: 피드백의 "도움됐어요/아쉬워요"). 선택 전에는 흰 배경에 `line` 회색 테두리, 선택하면 `brand` 채움(`button-toggle-selected`)으로 바뀝니다. 두 상태의 테두리 두께·패딩·아이콘 간격이 같아서 눌러도 내용 위치가 변하지 않습니다.
-- **button-brand-subtle (`.btn-subtle`):** `button-brand`보다 한 단계 약한 행동. `brand-subtle` 배경에 `brand-strong` 글자, `full` 모서리. 의견 보내기처럼 주 행동 아래에서 따라오는 제출 버튼에 씁니다. 비활성은 `button-brand`와 같습니다.
-- **chip / chip-selected:** 단일 선택 입력. 선택되면 `brand` 채움으로 바뀝니다. 작은 변형(`chip-sm`)은 화면 상단 요약 바와 드롭다운에 씁니다. 선택 색은 위계로 나눕니다: 핵심 선택은 `chip-selected`(brand), 한 단계 약한 선택(예: 피드백의 "도움됐어요/아쉬워요")은 `chip-selected-secondary`(brand-subtle), 가장 약한 하위 선택은 `chip-selected-neutral`(fill-neutral, 회색), 버튼 아래의 하위 칩(예: 아쉬운 이유)은 `chip-selected-secondary`에 `chip-sm` 크기를 씁니다. 입력 힌트 칩(메인의 "먹을 걸로" 등)은 `chip-selected-secondary`를 쓰고, 여러 개를 고를 수 있으며 다시 누르면 취소됩니다. 힌트 칩의 글자만 `ui-label`(14px / 500)입니다.
-- **card:** 흰 배경, `line` 테두리, `xl` 모서리. 선택되면 2px `brand` 테두리와 우측 상단의 작은 체크 배지(28px 원, 15px 체크)가 붙습니다.
-- **tag / tag-brand:** 카드 안의 짧은 속성 표시. 중립은 `fill-neutral`, 긍정·강조는 `brand-subtle`.
-- **panel-inverse:** 화면 하단의 어두운 비교 보드 요약, "피키의 한 줄". 그 안의 행동 버튼은 `button-brand`를 씁니다.
-- **ui-button / ui-button-secondary / ui-button-danger:** `components/ui/button.tsx`의 `default`·`secondary`·`destructive` variant. 높이 32px의 작은 기본값입니다. `outline`·`ghost`·`link` variant와 `xs`~`lg`, `icon-*` 크기도 있습니다.
-- **ui-input:** `components/ui/input.tsx`. 오류는 `aria-invalid`로 표시하면 `danger` 테두리와 링이 나옵니다.
-- **ui-badge:** `components/ui/badge.tsx`. variant는 default·secondary·outline·destructive·ghost·link.
+- **button-primary (`.btn-primary`):** 화면의 핵심 행동. 파란 채움, 흰 글자, 위아래 여백 16px. 비활성(`button-primary-disabled`)은 회색 채움에 `text-neutral-disabled` 글자를 씁니다. 비활성일 때는 버튼 문구로 이유를 알려줍니다("상황, 관계, 성별, 예산을 골라주세요").
+- **button-outline (`.btn-outline`):** 보조 행동(다시 시도, 메시지 복사). 흰 배경에 파란 테두리와 글자, 위아래 여백 12px.
+- **button-toggle (`.btn-toggle`):** 두 개 이상 중 하나를 고르는 버튼(예: 피드백의 "도움됐어요/아쉬워요"). 선택 전에는 흰 배경에 회색 테두리, 선택하면 파란 채움(`button-toggle-selected`)으로 바뀝니다. 두 상태의 테두리 두께·패딩·아이콘 간격이 같아서 눌러도 내용 위치가 변하지 않습니다.
+- **button-secondary (`.btn-subtle`):** `button-primary`보다 한 단계 약한 행동. 연파랑 채움에 진한 파랑 글자, 위아래 여백 12px. 의견 보내기처럼 주 행동 아래에서 따라오는 제출 버튼에 씁니다. 비활성은 `button-primary`와 같습니다.
+- **버튼 공통:** 모서리는 `button-radius`, 좌우 여백은 `button-padding-x`(24px)입니다. 버튼 안의 아이콘은 `button-*-icon-*` 색을 씁니다.
+- **chip:** 단일 선택 입력. 선택되면 파란 채움(`chip-primary-selected`)으로 바뀝니다. 작은 변형(`chip-sm`)은 화면 상단 요약 바와 드롭다운에 씁니다. 선택 색은 위계로 나눕니다: 핵심 선택은 `chip-primary-selected`(파랑), 한 단계 약한 선택(예: 피드백의 "도움됐어요/아쉬워요")은 `chip-secondary-selected`(연파랑), 가장 약한 하위 선택은 `chip-neutral-selected`(회색), 버튼 아래의 하위 칩(예: 아쉬운 이유)은 `chip-secondary-selected`에 `chip-sm` 크기를 씁니다. 입력 힌트 칩(메인의 "먹을 걸로" 등)은 `chip-secondary-selected`를 쓰고, 여러 개를 고를 수 있으며 다시 누르면 취소됩니다. 힌트 칩의 글자만 `ui-label`(14px / 500)입니다.
+- **card:** 흰 채움, `card-border-default` 테두리, `card-radius` 모서리. 선택되면 2px `card-border-selected` 테두리와 우측 상단의 작은 체크 배지(28px 원, 15px 체크)가 붙습니다.
+- **tag-neutral / tag-brand:** 카드 안의 짧은 속성 표시. 중립은 회색, 긍정·강조는 연파랑입니다.
+- **panel-inverse:** 화면 하단의 어두운 비교 보드 요약, "피키의 한 줄". 그 안의 행동 버튼은 `button-primary`를 씁니다.
+- **ui-button-primary / ui-button-neutral / ui-button-danger:** `components/ui/button.tsx`의 `default`·`secondary`·`destructive` variant. 회색 버튼은 앱의 연파랑 `button-secondary`와 헷갈리지 않도록 토큰 이름만 `neutral`입니다. 높이 32px의 작은 기본값입니다. `outline`·`ghost`·`link` variant와 `xs`~`lg`, `icon-*` 크기도 있습니다.
+- **ui-input:** `components/ui/input.tsx`. 오류는 `aria-invalid`로 표시하면 `ui-input-border-invalid` 테두리와 링이 나옵니다.
+- **ui-badge-primary:** `components/ui/badge.tsx`. variant는 default·secondary·outline·destructive·ghost·link.
 - **ui-dialog:** `components/ui/dialog.tsx`. Base UI 기반이라 Trigger·Close는 `asChild`가 아니라 `render` prop으로 버튼을 넘깁니다(`<DialogTrigger render={<Button />}>`).
 
 모든 컴포넌트의 variant·상태는 `/design-system` 페이지에서 한 화면으로 확인할 수 있습니다.
 
 ## Do's and Don'ts
 
-- **Do** 하단 고정 CTA(`button-brand`)는 한 화면에 하나만 둡니다. 보조 행동은 `button-outline`이나 `ghost`로 낮춥니다. (목록 카드 안에서 반복되는 "A로 선택", "구매하기"는 카드마다 하나씩만 허용합니다.)
+- **Do** 하단 고정 CTA(`button-primary`)는 한 화면에 하나만 둡니다. 보조 행동은 `button-outline`이나 `ghost`로 낮춥니다. (목록 카드 안에서 반복되는 "A로 선택", "구매하기"는 카드마다 하나씩만 허용합니다.)
 - **Do** 모든 페이지의 큰 제목은 `.title`(28px)로 통일합니다. 화면마다 제목 크기를 따로 정하지 않습니다.
-- **Don't** 컴포넌트에 hex나 임의 색을 직접 쓰지 않습니다. `primary`·`brand`·`danger`·`muted`처럼 역할 토큰(Tailwind 클래스)만 씁니다.
-- **Don't** `danger`를 장식이나 강조에 쓰지 않습니다. 오류와 파괴적 행동에만 씁니다. 선택됨·강조는 항상 `brand`입니다.
-- **Don't** shadcn 컴포넌트를 앱 화면에 기본 모서리(8~12px) 그대로 넣지 않습니다. 같은 화면 안에서 `full`·`xl` 모서리와 섞이지 않도록 `rounded-full` 등으로 맞춥니다.
+- **Don't** 컴포넌트에 hex나 임의 색을 직접 쓰지 않습니다. `text-neutral-primary`, `bg-fg-brand-primary`처럼 시멘틱이나 컴포넌트 토큰만 씁니다. 프리미티브(`--ds-blue-50` 등)도 직접 쓰지 않습니다.
+- **Don't** `danger` 계열을 장식이나 강조에 쓰지 않습니다. 오류와 파괴적 행동에만 씁니다. 선택됨·강조는 항상 `brand` 계열입니다.
+- **Don't** shadcn 컴포넌트를 앱 화면에 기본 모서리(8~12px) 그대로 넣지 않습니다. 같은 화면 안에서 `radius-full`·`radius-large` 모서리와 섞이지 않도록 `rounded-full` 등으로 맞춥니다.

@@ -17,13 +17,13 @@ export default function CompareBar({ count, onOpen }: { count: number; onOpen: (
   return (
     <section
       aria-label="비교 보드"
-      className="flex items-center justify-between gap-3 rounded-[var(--ds-radius-xl)] bg-inverse p-4 text-on-inverse"
+      className="flex items-center justify-between gap-3 rounded-(--ds-panel-radius) bg-panel-inverse-fg-default p-4 text-panel-inverse-text-default"
     >
       <div className="min-w-0" aria-live="polite">
-        <p className="text-label-lg font-extrabold">비교 보드 {count}개</p>
-        <p className="mt-1 text-body-sm text-text-subtle">{hint}</p>
+        <p className="text-label-large font-extrabold">비교 보드 {count}개</p>
+        <p className="mt-1 text-body-small text-neutral-inverse-secondary">{hint}</p>
       </div>
-      <button type="button" className="btn-primary !w-auto shrink-0 !py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-inverse" disabled={left > 0} onClick={onOpen}>
+      <button type="button" className="btn-primary !w-auto shrink-0 !py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg-neutral-primary" disabled={left > 0} onClick={onOpen}>
         비교하기
       </button>
     </section>

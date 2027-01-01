@@ -109,13 +109,13 @@ export default function Compare() {
                 setTouched(true);
                 setChosen(on ? null : product.id);
               }}
-              className={`relative flex flex-col rounded-[var(--ds-radius-xl)] border bg-white p-4 text-left transition active:scale-[0.99] ${
-                on ? "border-brand-500 ring-1 ring-inset ring-brand-500" : "border-line"
+              className={`relative flex flex-col rounded-(--ds-card-radius) border bg-card-fg-default p-4 text-left transition active:scale-[0.99] ${
+                on ? "border-card-border-selected ring-1 ring-inset ring-card-border-selected" : "border-card-border-default"
               }`}
             >
               <span
                 className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border transition ${
-                  on ? "border-brand-500 bg-brand-500 text-white" : "border-line bg-white text-ink-300"
+                  on ? "border-brand-primary bg-fg-brand-primary text-neutral-inverse" : "border-neutral-primary bg-fg-neutral-primary text-icon-neutral-subtle"
                 }`}
               >
                 <CheckIcon size={15} />
@@ -128,9 +128,9 @@ export default function Compare() {
                   className="mb-1.5"
                 />
                 <p className="line-clamp-2 h-[2lh] text-subheading font-extrabold leading-tight">{product.name}</p>
-                <p className="mt-1 text-body-md font-medium text-ink-900">{won(lowestPrice(product))}</p>
+                <p className="mt-1 text-body-medium font-medium text-neutral-primary">{won(lowestPrice(product))}</p>
               </div>
-              <p className="mt-3 w-full rounded-[var(--ds-radius-lg)] bg-surface px-3 py-2.5 text-body-sm leading-snug">
+              <p className="mt-3 w-full rounded-(--ds-radius-medium) bg-neutral-secondary px-3 py-2.5 text-body-small leading-snug">
                 {rec.comparison_point}
               </p>
             </button>
@@ -160,13 +160,13 @@ export default function Compare() {
       </div>
 
       {/* 스크롤과 상관없이 화면 하단에 붙어 있는 "피키의 한 줄" */}
-      <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 bg-gradient-to-t from-white via-white to-transparent px-4 pb-4 pt-8">
-        <section className="flex items-center gap-3 rounded-[var(--ds-radius-xl)] border border-line/60 bg-white px-5 py-4 shadow-sm shadow-ink-900/5">
+      <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 bg-gradient-to-t from-bg-neutral-primary via-bg-neutral-primary to-transparent px-4 pb-4 pt-8">
+        <section className="flex items-center gap-3 rounded-(--ds-radius-large) border border-neutral-primary/60 bg-fg-neutral-primary px-5 py-4 shadow-sm shadow-fg-neutral-inverse/5">
           <Ghost size={36} className="shrink-0" />
           <div className="min-w-0 flex-1">
-            <span className="text-label-sm font-extrabold text-brand-500">피키의 한 줄</span>
-            <p className="mt-0.5 line-clamp-3 text-body-md leading-snug text-ink-900" aria-live="polite">
-              {(touched && chosen && lines[chosen]) || pickLine || <span className="text-ink-500">고르는 중이에요…</span>}
+            <span className="text-label-small font-extrabold text-brand-primary">피키의 한 줄</span>
+            <p className="mt-0.5 line-clamp-3 text-body-medium leading-snug text-neutral-primary" aria-live="polite">
+              {(touched && chosen && lines[chosen]) || pickLine || <span className="text-neutral-tertiary">고르는 중이에요…</span>}
             </p>
           </div>
         </section>

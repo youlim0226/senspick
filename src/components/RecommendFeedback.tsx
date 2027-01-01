@@ -47,17 +47,17 @@ export default function RecommendFeedback({
 
   if (sent) {
     return (
-      <section className="rounded-[var(--ds-radius-xl)] bg-surface px-5 py-5 text-center" aria-live="polite">
-        <p className="text-body-md font-bold">의견 고마워요</p>
-        <p className="mt-1 text-body-sm text-ink-500">더 센스 있는 추천에 반영할게요.</p>
+      <section className="rounded-(--ds-radius-large) bg-neutral-secondary px-5 py-5 text-center" aria-live="polite">
+        <p className="text-body-medium font-bold">의견 고마워요</p>
+        <p className="mt-1 text-body-small text-neutral-tertiary">더 센스 있는 추천에 반영할게요.</p>
       </section>
     );
   }
 
   
   return (
-    <section className="rounded-[var(--ds-radius-xl)] bg-surface px-5 py-5">
-      <p className="text-body-md font-bold">이 추천이 선물 고르는 데 도움이 됐나요?</p>
+    <section className="rounded-(--ds-radius-large) bg-neutral-secondary px-5 py-5">
+      <p className="text-body-medium font-bold">이 추천이 선물 고르는 데 도움이 됐나요?</p>
       {/* 처음엔 회색 라인 버튼, 선택하면 brand로. 두 상태의 크기·간격이 같아 내용이 움직이지 않는다 */}
       <div className="mt-3 flex gap-2">
         {([
@@ -68,7 +68,7 @@ export default function RecommendFeedback({
             key={id}
             type="button"
             aria-pressed={choice === id}
-            className="btn-toggle flex-1 !text-label-sm !font-medium"
+            className="btn-toggle flex-1 !text-label-small !font-medium"
             data-active={choice === id}
             onClick={() => {
               setChoice(id);
@@ -105,9 +105,9 @@ export default function RecommendFeedback({
             placeholder={PLACEHOLDER}
             rows={3}
             aria-label="추천에 대한 의견"
-            className="block w-full resize-none rounded-[var(--ds-radius-lg)] border border-line bg-white px-4 py-3 text-body-md outline-none transition placeholder:text-ink-500 focus:border-brand-500"
+            className="block w-full resize-none rounded-(--ds-radius-medium) border border-neutral-primary bg-fg-neutral-primary px-4 py-3 text-body-medium outline-none transition placeholder:text-neutral-tertiary focus:border-brand-primary"
           />
-          <p className="mt-1.5 text-right text-body-sm text-ink-500">
+          <p className="mt-1.5 text-right text-body-small text-neutral-tertiary">
             {text.length}/{MAX_FEEDBACK}
           </p>
           <button type="submit" className="btn-outline mt-2">
