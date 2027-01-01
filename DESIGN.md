@@ -261,7 +261,7 @@ Senspick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI 
 - 좌우 여백은 20px(`page-margin`)이 기본이고, 온보딩·메인처럼 여유 있는 화면은 24px(`xl`)을 씁니다.
 - 카드 사이는 12px(`md`), 카드 안쪽 여백은 16px(`lg`), 섹션 사이는 36px(`section`)입니다.
 - 핵심 행동은 **화면 하단 고정 영역**에 둡니다. 하단 영역은 흰색에서 투명으로 번지는 그라데이션 위에 올려 스크롤 내용이 비치지 않게 합니다.
-- 칩은 줄바꿈되는 flex로 나열하고, 선택은 한 그룹에서 하나만 가능합니다(예외: 추천 카드 담기는 최대 4개).
+- 칩은 줄바꿈되는 flex로 나열하고, 선택은 한 그룹에서 하나만 가능합니다(예외: 추천 카드 담기는 최대 4개, 취향 힌트 칩은 여러 개).
 
 ## Elevation & Depth
 
@@ -298,7 +298,7 @@ shadcn 컴포넌트의 기본 모서리(8~12px)는 앱 화면의 `full`·`xl`과
 - **button-outline (`.btn-outline`):** 보조 행동(다시 시도, 메시지 복사). 흰 배경에 `brand` 테두리와 글자.
 - **button-toggle (`.btn-toggle`):** 두 개 이상 중 하나를 고르는 버튼(예: 피드백의 "도움됐어요/아쉬워요"). 선택 전에는 흰 배경에 `line` 회색 테두리, 선택하면 `brand` 채움(`button-toggle-selected`)으로 바뀝니다. 두 상태의 테두리 두께·패딩·아이콘 간격이 같아서 눌러도 내용 위치가 변하지 않습니다.
 - **button-brand-subtle (`.btn-subtle`):** `button-brand`보다 한 단계 약한 행동. `brand-subtle` 배경에 `brand-strong` 글자, `full` 모서리. 의견 보내기처럼 주 행동 아래에서 따라오는 제출 버튼에 씁니다. 비활성은 `button-brand`와 같습니다.
-- **chip / chip-selected:** 단일 선택 입력. 선택되면 `brand` 채움으로 바뀝니다. 작은 변형(`chip-sm`)은 화면 상단 요약 바와 드롭다운에 씁니다. 선택 색은 위계로 나눕니다: 핵심 선택은 `chip-selected`(brand), 한 단계 약한 선택(예: 피드백의 "도움됐어요/아쉬워요")은 `chip-selected-secondary`(brand-subtle), 가장 약한 하위 선택은 `chip-selected-neutral`(fill-neutral, 회색), 버튼 아래의 하위 칩(예: 아쉬운 이유)은 `chip-selected-secondary`에 `chip-sm` 크기를 씁니다. 점선 칩(`chip-dashed`)은 "+ 먹을 걸로" 같은 입력 힌트용입니다.
+- **chip / chip-selected:** 단일 선택 입력. 선택되면 `brand` 채움으로 바뀝니다. 작은 변형(`chip-sm`)은 화면 상단 요약 바와 드롭다운에 씁니다. 선택 색은 위계로 나눕니다: 핵심 선택은 `chip-selected`(brand), 한 단계 약한 선택(예: 피드백의 "도움됐어요/아쉬워요")은 `chip-selected-secondary`(brand-subtle), 가장 약한 하위 선택은 `chip-selected-neutral`(fill-neutral, 회색), 버튼 아래의 하위 칩(예: 아쉬운 이유)은 `chip-selected-secondary`에 `chip-sm` 크기를 씁니다. 입력 힌트 칩(메인의 "먹을 걸로" 등)은 `chip-selected-secondary`를 쓰고, 여러 개를 고를 수 있으며 다시 누르면 취소됩니다. 힌트 칩의 글자만 `ui-label`(14px / 500)입니다.
 - **card:** 흰 배경, `line` 테두리, `xl` 모서리. 선택되면 2px `brand` 테두리와 우측 상단의 작은 체크 배지(28px 원, 15px 체크)가 붙습니다.
 - **tag / tag-brand:** 카드 안의 짧은 속성 표시. 중립은 `fill-neutral`, 긍정·강조는 `brand-subtle`.
 - **panel-inverse:** 화면 하단의 어두운 비교 보드 요약, "피키의 한 줄". 그 안의 행동 버튼은 `button-brand`를 씁니다.

@@ -19,3 +19,6 @@ export const SelectedSecondary: Story = { args: { active: true, tone: "secondary
 export const SmallSecondary: Story = { args: { active: true, tone: "secondary", size: "sm" } };
 /** 가장 약한 하위 선택: 회색 */
 export const SelectedNeutral: Story = { args: { active: true, tone: "neutral" } };
+/** 입력 힌트 칩: 글자를 medium으로 */
+export const Medium: Story = { args: { label: "먹을 걸로", weight: "medium" } };
+export const MediumSelected: Story = { args: { label: "먹을 걸로", weight: "medium", tone: "secondary", active: true } };

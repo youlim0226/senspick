@@ -8,6 +8,7 @@ export default function Chip({
   icon,
   tone = "brand",
   size = "md",
+  weight = "bold",
   onClick,
 }: {
   label: string;
@@ -18,10 +19,12 @@ export default function Chip({
   tone?: "brand" | "secondary" | "neutral";
   /** sm: 버튼과 구분되는 작은 칩(하위 선택용) */
   size?: "md" | "sm";
+  /** medium: 입력 힌트처럼 가볍게 보이는 칩 */
+  weight?: "bold" | "medium";
   onClick?: () => void;
 }) {
   return (
-    <button type="button" className={`chip ${size === "sm" ? "chip-sm" : ""} ${icon ? "gap-2" : ""}`} data-active={active} data-tone={tone} onClick={onClick}>
+    <button type="button" className={`chip ${size === "sm" ? "chip-sm" : ""} ${icon ? "gap-2" : ""} ${weight === "medium" ? "font-medium" : ""}`} data-active={active} data-tone={tone} aria-pressed={active} onClick={onClick}>
       {icon}
       {label}
     </button>

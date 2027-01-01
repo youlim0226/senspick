@@ -3,6 +3,7 @@
 import { track } from "@/lib/analytics";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Chip from "@/components/Chip";
 import Ghost from "@/components/Ghost";
 import Logo from "@/components/Logo";
 import { SparkleIcon } from "@/components/Icons";
@@ -51,8 +52,13 @@ export default function Home() {
   const [text, setText] = useState("");
   const ready = !!(filters.occasion && (filters.occasion !== "기타" || !!filters.occasion_note?.trim()) && filters.relation && filters.gender && filters.budget);
 
-  const addHint = (h: string) =>
-    setText((t) => (t.includes(h) ? t : t ? `${t}, ${h}` : h).slice(0, 300));
+  // 힌트 칩: 누르면 입력창에 붙이고, 다시 누르면 그 말만 빼고 쉼표를 정리한다
+  const toggleHint = (h: string) =>
+    setText((t) =>
+      t.includes(h)
+        ? t.replace(h, "").replace(/,\s*,/g, ",").replace(/^[\s,]+|[\s,]+$/g, "")
+        : (t ? `${t}, ${h}` : h).slice(0, 300),
+    );
 
   const go = () => {
     track("Find Gifts Click", {
@@ -115,9 +121,7 @@ export default function Home() {
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
           {HINTS.map((h) => (
-            <button key={h} className="chip-dashed !py-1.5 !text-body-sm" onClick={() => addHint(h)}>
-              + {h}
-            </button>
+            <Chip key={h} label={h} tone="secondary" weight="medium" active={text.includes(h)} onClick={() => toggleHint(h)} />
           ))}
         </div>
       </section>
