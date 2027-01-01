@@ -7,6 +7,7 @@ import Toast from "@/components/Toast";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import ChatInput from "@/components/ChatInput";
+import CompareBar, { MAX_COMPARE } from "@/components/CompareBar";
 import FilterBar from "@/components/FilterBar";
 import GiftCard from "@/components/GiftCard";
 import GiftCardSkeleton from "@/components/GiftCardSkeleton";
@@ -140,7 +141,6 @@ export default function Concierge() {
   const picked = selected
     .map((id) => recs.find((r) => r.product_id === id))
     .filter((r): r is NonNullable<typeof r> => !!r);
-  const canCompare = picked.length >= 2;
   const baseCount = recs.length - turns.reduce((n, t) => n + t.count, 0);
   // 지금 라운드(처음 추천 또는 마지막 새 라운드부터)에 보여준 상품 수. 한 라운드는 최대 5개
   const lastRound = turns.map((t) => t.newRound).lastIndexOf(true);
@@ -161,7 +161,7 @@ export default function Concierge() {
               selected={selected.includes(p.id)}
               onToggle={() => {
                 const adding = !selected.includes(p.id);
-                if (adding && selected.length >= 4) {
+                if (adding && selected.length >= MAX_COMPARE) {
                   showToast("최대 4개까지 담을 수 있어요. 다른 상품을 담으려면 하나를 빼 주세요");
                   return;
                 }
@@ -189,7 +189,7 @@ export default function Concierge() {
   );
 
   return (
-    <main className="pb-96">
+    <main className="pb-60">
       <FilterBar />
 
       <div className="space-y-4 px-5 pt-2">
@@ -281,39 +281,34 @@ export default function Concierge() {
         )}
       </div>
 
-      <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 bg-gradient-to-t from-white via-white to-transparent px-5 pb-6 pt-8">
-        <Toast message={toast} />
-        <ChatInput
-          onSubmit={(t) => {
-            track("Refine Chat Submit", { text_length: t.length }); // 내용은 보내지 않는다
-            if (result && !failed && !loading) {
-              // 기존 상품과 대화 이력은 그대로 두고, 이어서 말한 취향까지 합쳐 새 상품만 아래에 더 받는다.
-              // 한 라운드는 최대 5개라, 이미 5개를 보여줬으면 새 라운드로 최대 5개를 더 찾는다.
-              addRef.current = { text: t, roundShown: roundCount >= 5 ? 0 : roundCount };
-              setChat(`${chat} ${t}`.trim().slice(-300));
-            } else {
-              setChat(t);
-              window.scrollTo({ top: 0, behavior: "smooth" }); // 처음부터 다시 찾으니 맨 위에서 새 결과를 보여준다
-            }
-          }}
-        />
-        <div className="mt-3 rounded-[var(--ds-radius-xl)] bg-ink-900/85 p-4 text-white">
-          <div className="flex items-baseline gap-2">
-            <p className="text-label-lg font-extrabold">
-              비교 보드 <span className="text-brand-500">{picked.length}개</span>
-            </p>
-            {!canCompare && <p className="text-body-sm text-ink-300">2개 이상 고르면 비교해드려요</p>}
-          </div>
-          <button
-            className="btn-primary mt-3 !py-2.5"
-            disabled={!canCompare}
-            onClick={() => {
-              track("Open Compare Board", { selected_count: selected.length });
-              router.push("/compare");
+      {/* 하단 고정 영역: 위쪽 띠만 번지고 채팅창·비교 보드 뒤는 흰색이라 카드가 비치지 않는다 */}
+      <div className="pointer-events-none fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2">
+        <div className="h-6 bg-gradient-to-t from-white to-transparent" />
+        <div className="pointer-events-auto bg-white px-5 pb-6">
+          <Toast message={toast} />
+          <ChatInput
+            onSubmit={(t) => {
+              track("Refine Chat Submit", { text_length: t.length }); // 내용은 보내지 않는다
+              if (result && !failed && !loading) {
+                // 기존 상품과 대화 이력은 그대로 두고, 이어서 말한 취향까지 합쳐 새 상품만 아래에 더 받는다.
+                // 한 라운드는 최대 5개라, 이미 5개를 보여줬으면 새 라운드로 최대 5개를 더 찾는다.
+                addRef.current = { text: t, roundShown: roundCount >= 5 ? 0 : roundCount };
+                setChat(`${chat} ${t}`.trim().slice(-300));
+              } else {
+                setChat(t);
+                window.scrollTo({ top: 0, behavior: "smooth" }); // 처음부터 다시 찾으니 맨 위에서 새 결과를 보여준다
+              }
             }}
-          >
-            비교보드 열기
-          </button>
+          />
+          <div className="mt-3">
+            <CompareBar
+              count={picked.length}
+              onOpen={() => {
+                track("Open Compare Board", { selected_count: selected.length });
+                router.push("/compare");
+              }}
+            />
+          </div>
         </div>
       </div>
     </main>
