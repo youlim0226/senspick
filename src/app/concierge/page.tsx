@@ -33,8 +33,8 @@ function PickyBubble({ children }: { children: React.ReactNode }) {
     <div className="flex items-end gap-2.5">
       <Ghost size={34} />
       <div className="flex-1">
-        <p className="mb-1 ml-1 text-body-sm font-bold text-ink-500">피키</p>
-        <div className="rounded-[var(--ds-radius-xl)] border border-line bg-white px-4 py-3 text-body-md leading-snug">
+        <p className="mb-1 ml-1 text-body-small font-bold text-neutral-tertiary">피키</p>
+        <div className="rounded-(--ds-radius-large) border border-neutral-primary bg-fg-neutral-primary px-4 py-3 text-body-medium leading-snug">
           {children}
         </div>
       </div>
@@ -182,7 +182,7 @@ export default function Concierge() {
 
   const userBubble = (text: string) => (
     <div className="flex justify-end">
-      <p className="max-w-[85%] rounded-[var(--ds-radius-xl)] bg-ink-900 px-4 py-2.5 text-body-md font-medium text-white">
+      <p className="max-w-[85%] rounded-(--ds-radius-large) bg-fg-neutral-inverse px-4 py-2.5 text-body-medium font-medium text-neutral-inverse">
         {text}
       </p>
     </div>
@@ -283,8 +283,8 @@ export default function Concierge() {
 
       {/* 하단 고정 영역: 위쪽 띠만 번지고 채팅창·비교 보드 뒤는 흰색이라 카드가 비치지 않는다 */}
       <div className="pointer-events-none fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2">
-        <div className="h-6 bg-gradient-to-t from-white to-transparent" />
-        <div className="pointer-events-auto bg-white px-5 pb-6">
+        <div className="h-6 bg-gradient-to-t from-bg-neutral-primary to-transparent" />
+        <div className="pointer-events-auto bg-neutral-primary px-5 pb-6">
           <Toast message={toast} />
           <ChatInput
             onSubmit={(t) => {

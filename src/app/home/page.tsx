@@ -27,7 +27,7 @@ function Group({
   const { filters, setFilter } = useSession();
   return (
     <section className="mt-8">
-      <h2 className="mb-3 text-label-lg font-extrabold">{title}</h2>
+      <h2 className="mb-3 text-label-large font-extrabold">{title}</h2>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => (
           <button
@@ -82,21 +82,21 @@ export default function Home() {
 
       <div className="mt-8 flex items-center gap-2.5">
         <Ghost size={32} />
-        <span className="text-label-sm font-bold text-ink-500">피키 · AI 선물 가이드</span>
+        <span className="text-label-small font-bold text-neutral-tertiary">피키 · AI 선물 가이드</span>
       </div>
       <h1 className="title mt-3 whitespace-nowrap !tracking-[-0.04em]">어떤 선물을 찾고 있나요?</h1>
-      <p className="mt-3 text-body-md text-ink-500">네 가지만 고르면 바로 골라 드릴게요.</p>
+      <p className="mt-3 text-body-medium text-neutral-tertiary">네 가지만 고르면 바로 골라 드릴게요.</p>
 
       <Group title="상황" field="occasion" options={OCCASIONS}>
         {filters.occasion === "기타" && (
-          <div className="mt-3 flex items-center rounded-full border border-line bg-white px-5 py-3 focus-within:border-brand-500">
+          <div className="mt-3 flex items-center rounded-full border border-neutral-primary bg-fg-neutral-primary px-5 py-3 focus-within:border-brand-primary">
             <input
               value={filters.occasion_note ?? ""}
               maxLength={MAX_OCCASION_NOTE}
               onChange={(e) => setFilter("occasion_note", e.target.value)}
               aria-label="어떤 상황인지 적어 주세요"
               placeholder="어떤 상황인가요? 예: 이사, 퇴사, 승진"
-              className="min-w-0 flex-1 bg-transparent text-body-md outline-none placeholder:text-ink-500"
+              className="min-w-0 flex-1 bg-transparent text-body-medium outline-none placeholder:text-neutral-tertiary"
             />
           </div>
         )}
@@ -106,17 +106,17 @@ export default function Home() {
       <Group title="예산" field="budget" options={BUDGETS.map((b) => b.label)} />
 
       <section className="mt-8">
-        <h2 className="mb-3 text-label-sm font-extrabold">
-          취향 한마디 <span className="font-medium text-ink-500">(선택)</span>
+        <h2 className="mb-3 text-label-small font-extrabold">
+          취향 한마디 <span className="font-medium text-neutral-tertiary">(선택)</span>
         </h2>
-        <div className="flex items-center gap-3 rounded-full border border-line bg-white px-5 py-3.5">
+        <div className="flex items-center gap-3 rounded-full border border-neutral-primary bg-fg-neutral-primary px-5 py-3.5">
           <SparkleIcon size={20} />
           <input
             value={text}
             maxLength={300}
             onChange={(e) => setText(e.target.value)}
             placeholder="예: 향수 말고 먹을 걸로, 미니멀리스트야"
-            className="min-w-0 flex-1 bg-transparent text-body-md outline-none placeholder:text-ink-500"
+            className="min-w-0 flex-1 bg-transparent text-body-medium outline-none placeholder:text-neutral-tertiary"
           />
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -126,7 +126,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 bg-gradient-to-t from-white via-white to-transparent px-6 pb-8 pt-10">
+      <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 bg-gradient-to-t from-bg-neutral-primary via-bg-neutral-primary to-transparent px-6 pb-8 pt-10">
         <button className="btn-primary" disabled={!ready} onClick={go}>
           {ready ? "선물 후보 보기" : "상황, 관계, 성별, 예산을 골라주세요"}
         </button>

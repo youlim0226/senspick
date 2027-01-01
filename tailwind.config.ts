@@ -4,25 +4,6 @@ const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      colors: {
-        brand: {
-          50: "#EAF1FF",
-          100: "#DCE8FF",
-          200: "#BCD3FF",
-          500: "#0066FF",
-          600: "#0066FF",
-          700: "#0052CC",
-        },
-        surface: "#F5F5F5",
-        line: "#E6E3DC",
-        ink: {
-          900: "#16161A",
-          700: "#3F3F46",
-          500: "#76746E",
-          300: "#C9C6BE",
-          100: "#EDEBE5",
-        },
-      },
       fontFamily: {
         sans: [
           "Pretendard",

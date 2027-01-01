@@ -8,84 +8,172 @@
 
 /*
  * ① DESIGN.md 토큰 (원본: DESIGN.md → `npx @google/design.md export --format css-tailwind DESIGN.md`)
- * 값은 DESIGN.md에서만 고친다. 고친 뒤 다시 내보내서 이 블록을 갱신한다.
+ * 값은 DESIGN.md에서만 고친다. 고친 뒤 다시 내보내서 이 블록과 아래 :root의 --ds-* 변수를 갱신한다.
  * - `static`: 클래스에서 안 쓰여도 항상 CSS 변수로 내보낸다 (아래 shadcn 변수가 var()로 참조하므로 필수).
- * - 제외: 역할별 글꼴 변수 10개(`--font-title` 등)는 "Pretendard" 하나뿐이고 대체 글꼴이 없어서 뺐다.
+ * - 프리미티브 색(`--color-blue-50` 등)은 Tailwind 기본 팔레트(`bg-blue-50`)를 덮어쓰므로 `--ds-blue-50`으로 바꿔 :root에 둔다.
+ * - `--radius-*`·`--spacing-*`는 Tailwind 기본 클래스(rounded-lg, max-w-sm 등)를 덮어써서 화면이 깨진다.
+ *   앞부분을 `--ds-`로 바꿔 :root에 둔다 (`--radius-radius-small` → `--ds-radius-small`, `--spacing-space-small` → `--ds-space-small`).
+ * - 제외: 역할별 글꼴(`--font-title` 등)은 대체 글꼴이 없어서, 줄 간격(`--leading-*`)은 화면에서 따로 정해서 뺐다.
  *   글꼴은 tailwind.config.ts의 font-sans 스택을 쓴다.
- * - 제외: `--spacing-*`도 같은 이유로 `--ds-spacing-*` 일반 변수로 둔다. Tailwind v4가 `--spacing-sm`을 `max-w-sm`·`w-md` 같은
- *   클래스 값(8px)으로 읽어서 다이얼로그(`sm:max-w-sm`) 폭이 8px로 무너졌다.
- * - 제외: `--radius-*`는 Tailwind 기본 모서리(rounded-lg 등)를 덮어써서 기존 화면이 바뀌므로
- *   `--ds-radius-*` 이름의 일반 변수로 따로 둔다 (아래 :root).
  */
 @theme static {
-  --color-primary: #0066ff;
-  --color-on-primary: #ffffff;
-  --color-brand: #0066ff;
-  --color-on-brand: #ffffff;
-  --color-brand-strong: #0052cc;
-  --color-brand-subtle: #eaf1ff;
-  --color-danger: #e7000b;
-  --color-danger-text: #c10007;
-  --color-danger-subtle: #fde6e7;
-  --color-muted: #f5f5f5;
-  --color-on-muted: #737373;
-  --color-background: #ffffff;
-  --color-surface: #f5f5f5;
-  --color-border: #e5e5e5;
-  --color-line: #e6e3dc;
-  --color-text: #16161a;
-  --color-text-secondary: #3f3f46;
-  --color-text-muted: #76746e;
-  --color-text-subtle: #c9c6be;
-  --color-fill-neutral: #edebe5;
-  --color-inverse: #16161a;
-  --color-on-inverse: #ffffff;
-  --color-disabled: #dbdbdb;
-  --color-on-disabled: #777777;
+  --color-text-neutral-primary: #16161a;
+  --color-text-neutral-secondary: #3f3f46;
+  --color-text-neutral-tertiary: #76746e;
+  --color-text-neutral-disabled: #737373;
+  --color-text-neutral-inverse: #ffffff;
+  --color-text-neutral-inverse-secondary: #c9c6be;
+  --color-text-brand-primary: #0066ff;
+  --color-text-brand-strong: #0052cc;
+  --color-text-brand-inverse: #3d8bff;
+  --color-text-danger-primary: #c10007;
+  --color-icon-neutral-primary: #16161a;
+  --color-icon-neutral-subtle: #c9c6be;
+  --color-icon-neutral-disabled: #737373;
+  --color-icon-neutral-inverse: #ffffff;
+  --color-icon-brand-primary: #0066ff;
+  --color-icon-brand-strong: #0052cc;
+  --color-fg-brand-primary: #0066ff;
+  --color-fg-brand-secondary: #eaf1ff;
+  --color-fg-neutral-primary: #ffffff;
+  --color-fg-neutral-secondary: #edebe5;
+  --color-fg-neutral-subtle: #c9c6be;
+  --color-fg-neutral-disabled: #dbdbdb;
+  --color-fg-neutral-inverse: #16161a;
+  --color-fg-danger-secondary: #fde6e7;
+  --color-bg-neutral-primary: #ffffff;
+  --color-bg-neutral-secondary: #f5f5f5;
+  --color-border-neutral-primary: #e6e3dc;
+  --color-border-brand-primary: #0066ff;
+  --color-border-danger-primary: #e7000b;
+  --color-button-primary-fg-default: #0066ff;
+  --color-button-primary-text-default: #ffffff;
+  --color-button-primary-icon-default: #ffffff;
+  --color-button-primary-fg-disabled: #dbdbdb;
+  --color-button-primary-text-disabled: #737373;
+  --color-button-primary-icon-disabled: #737373;
+  --color-button-secondary-fg-default: #eaf1ff;
+  --color-button-secondary-text-default: #0052cc;
+  --color-button-secondary-icon-default: #0052cc;
+  --color-button-secondary-fg-disabled: #dbdbdb;
+  --color-button-secondary-text-disabled: #737373;
+  --color-button-secondary-icon-disabled: #737373;
+  --color-button-outline-fg-default: #ffffff;
+  --color-button-outline-border-default: #0066ff;
+  --color-button-outline-text-default: #0066ff;
+  --color-button-outline-icon-default: #0066ff;
+  --color-button-toggle-fg-default: #ffffff;
+  --color-button-toggle-border-default: #e6e3dc;
+  --color-button-toggle-text-default: #16161a;
+  --color-button-toggle-icon-default: #16161a;
+  --color-button-toggle-fg-selected: #0066ff;
+  --color-button-toggle-border-selected: #0066ff;
+  --color-button-toggle-text-selected: #ffffff;
+  --color-button-toggle-icon-selected: #ffffff;
+  --color-chip-fg-default: #ffffff;
+  --color-chip-border-default: #e6e3dc;
+  --color-chip-text-default: #16161a;
+  --color-chip-primary-fg-selected: #0066ff;
+  --color-chip-primary-text-selected: #ffffff;
+  --color-chip-secondary-fg-selected: #eaf1ff;
+  --color-chip-secondary-text-selected: #0052cc;
+  --color-chip-neutral-fg-selected: #edebe5;
+  --color-chip-neutral-text-selected: #3f3f46;
+  --color-card-fg-default: #ffffff;
+  --color-card-border-default: #e6e3dc;
+  --color-card-border-selected: #0066ff;
+  --color-card-text-default: #16161a;
+  --color-tag-neutral-fg-default: #edebe5;
+  --color-tag-neutral-text-default: #3f3f46;
+  --color-tag-brand-fg-default: #eaf1ff;
+  --color-tag-brand-text-default: #0052cc;
+  --color-panel-inverse-fg-default: #16161a;
+  --color-panel-inverse-text-default: #ffffff;
+  --color-ui-button-primary-fg-default: #0066ff;
+  --color-ui-button-primary-text-default: #ffffff;
+  --color-ui-button-primary-icon-default: #ffffff;
+  --color-ui-button-neutral-fg-default: #f5f5f5;
+  --color-ui-button-neutral-text-default: #16161a;
+  --color-ui-button-neutral-icon-default: #16161a;
+  --color-ui-button-danger-fg-default: #fde6e7;
+  --color-ui-button-danger-text-default: #c10007;
+  --color-ui-input-fg-default: #ffffff;
+  --color-ui-input-border-default: #e6e3dc;
+  --color-ui-input-border-invalid: #e7000b;
+  --color-ui-input-text-default: #16161a;
+  --color-ui-badge-primary-fg-default: #0066ff;
+  --color-ui-badge-primary-text-default: #ffffff;
+  --color-ui-dialog-fg-default: #ffffff;
+  --color-ui-dialog-text-default: #16161a;
   --text-title: 28px;
   --text-heading: 20px;
   --text-subheading: 18px;
-  --text-body-lg: 18px;
-  --text-body-md: 16px;
-  --text-body-sm: 13px;
+  --text-body-large: 18px;
+  --text-body-medium: 16px;
+  --text-body-small: 13px;
   --text-caption: 12px;
-  --text-label-lg: 16px;
-  --text-label-md: 16px;
-  --text-label-sm: 14px;
+  --text-label-large: 16px;
+  --text-label-medium: 16px;
+  --text-label-small: 14px;
   --text-ui-label: 14px;
   --tracking-title: -0.025em;
   --font-weight-title: 800;
   --font-weight-heading: 800;
   --font-weight-subheading: 800;
-  --font-weight-body-lg: 400;
-  --font-weight-body-md: 400;
-  --font-weight-body-sm: 400;
+  --font-weight-body-large: 400;
+  --font-weight-body-medium: 400;
+  --font-weight-body-small: 400;
   --font-weight-caption: 700;
-  --font-weight-label-lg: 700;
-  --font-weight-label-md: 600;
-  --font-weight-label-sm: 700;
+  --font-weight-label-large: 700;
+  --font-weight-label-medium: 600;
+  --font-weight-label-small: 700;
   --font-weight-ui-label: 500;
 }
 
 /*
- * ② shadcn 변수 → DESIGN.md 토큰 연결용 Tailwind 색 이름.
- * DESIGN.md 토큰과 이름이 같은 background / primary / muted / border 는 ①에서 이미 정의되므로 여기서 뺐다
- * (같은 이름을 두 번 정의하면 var()가 순환한다).
+ * 시멘틱 색을 토큰 이름 그대로 클래스로 쓰기 위한 연결 (text-text-… 처럼 겹치지 않게 한다).
+ *   text-neutral-primary · border-brand-primary · bg-neutral-secondary
+ * 채움색과 아이콘은 쓰임새까지 적는다: bg-fg-brand-primary · text-icon-neutral-subtle
  */
 @theme inline {
+  --text-color-neutral-primary: var(--color-text-neutral-primary);
+  --text-color-neutral-secondary: var(--color-text-neutral-secondary);
+  --text-color-neutral-tertiary: var(--color-text-neutral-tertiary);
+  --text-color-neutral-disabled: var(--color-text-neutral-disabled);
+  --text-color-neutral-inverse: var(--color-text-neutral-inverse);
+  --text-color-neutral-inverse-secondary: var(--color-text-neutral-inverse-secondary);
+  --text-color-brand-primary: var(--color-text-brand-primary);
+  --text-color-brand-strong: var(--color-text-brand-strong);
+  --text-color-brand-inverse: var(--color-text-brand-inverse);
+  --text-color-danger-primary: var(--color-text-danger-primary);
+  --background-color-neutral-primary: var(--color-bg-neutral-primary);
+  --background-color-neutral-secondary: var(--color-bg-neutral-secondary);
+  --border-color-neutral-primary: var(--color-border-neutral-primary);
+  --border-color-brand-primary: var(--color-border-brand-primary);
+  --border-color-danger-primary: var(--color-border-danger-primary);
+}
+
+/*
+ * ② shadcn 변수 → DESIGN.md 토큰 연결용 Tailwind 색 이름.
+ */
+@theme inline {
+  --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-text: var(--destructive-text);
+  --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
 }
@@ -93,59 +181,90 @@
 @layer base {
   html,
   body {
-    @apply bg-white text-ink-900 font-sans antialiased;
+    @apply bg-neutral-primary text-neutral-primary font-sans antialiased;
   }
   button {
     @apply select-none;
   }
   /*
-   * shadcn 변수 ↔ DESIGN.md 토큰 대응표
-   *   --background / --card / --popover            → background
-   *   --foreground / --card-foreground
-   *     / --popover-foreground / --*-foreground(secondary·accent) → text
-   *   --primary                                     → primary
-   *   --primary-foreground                          → on-primary
-   *   --secondary / --muted / --accent              → muted
-   *   --muted-foreground                            → on-muted
-   *   --destructive                                 → danger
-   *   --destructive-text                            → danger-text
-   *   --border / --input                            → border
-   *   --ring                                        → (대응 토큰 없음, shadcn 기본값 유지)
+   * shadcn 변수는 이름을 그대로 두고 DESIGN.md 시멘틱 토큰을 가리킨다 (대응표는 DESIGN.md 참고).
+   * --ring은 대응 토큰이 없어 shadcn 기본값을 유지한다.
    */
   :root {
-    --background: var(--color-background);
-    --foreground: var(--color-text);
-    --card: var(--color-background);
-    --card-foreground: var(--color-text);
-    --popover: var(--color-background);
-    --popover-foreground: var(--color-text);
-    --primary: var(--color-primary);
-    --primary-foreground: var(--color-on-primary);
-    --secondary: var(--color-muted);
-    --secondary-foreground: var(--color-text);
-    --muted: var(--color-muted);
-    --muted-foreground: var(--color-on-muted);
-    --accent: var(--color-muted);
-    --accent-foreground: var(--color-text);
-    --destructive: var(--color-danger);
-    --destructive-text: var(--color-danger-text);
-    --border: var(--color-border);
-    --input: var(--color-border);
+    --background: var(--color-bg-neutral-primary);
+    --foreground: var(--color-text-neutral-primary);
+    --card: var(--color-bg-neutral-primary);
+    --card-foreground: var(--color-text-neutral-primary);
+    --popover: var(--color-bg-neutral-primary);
+    --popover-foreground: var(--color-text-neutral-primary);
+    --primary: var(--color-fg-brand-primary);
+    --primary-foreground: var(--color-text-neutral-inverse);
+    --secondary: var(--color-bg-neutral-secondary);
+    --secondary-foreground: var(--color-text-neutral-primary);
+    --muted: var(--color-bg-neutral-secondary);
+    --muted-foreground: var(--color-text-neutral-tertiary);
+    --accent: var(--color-bg-neutral-secondary);
+    --accent-foreground: var(--color-text-neutral-primary);
+    --destructive: var(--color-border-danger-primary);
+    --destructive-text: var(--color-text-danger-primary);
+    --border: var(--color-border-neutral-primary);
+    --input: var(--color-border-neutral-primary);
     --ring: oklch(0.708 0 0);
     --radius: 0.625rem;
-    --ds-spacing-xs: 4px;
-    --ds-spacing-sm: 8px;
-    --ds-spacing-md: 12px;
-    --ds-spacing-lg: 16px;
-    --ds-spacing-xl: 24px;
-    --ds-spacing-page-margin: 20px;
-    --ds-spacing-section: 36px;
-    --ds-spacing-app-width: 430px;
-    --ds-radius-sm: 8px;
-    --ds-radius-md: 12px;
-    --ds-radius-lg: 12px;
-    --ds-radius-xl: 20px;
+    /* ① DESIGN.md의 프리미티브 색·모서리·간격 (Tailwind 클래스와 겹치지 않게 --ds-를 붙인다) */
+    --ds-base-white: #ffffff;
+    --ds-gray-5: #f5f5f5;
+    --ds-gray-20: #dbdbdb;
+    --ds-gray-50: #737373;
+    --ds-gray-70: #3f3f46;
+    --ds-gray-90: #16161a;
+    --ds-warm-gray-5: #edebe5;
+    --ds-warm-gray-10: #e6e3dc;
+    --ds-warm-gray-20: #c9c6be;
+    --ds-warm-gray-50: #76746e;
+    --ds-blue-5: #eaf1ff;
+    --ds-blue-40: #3d8bff;
+    --ds-blue-50: #0066ff;
+    --ds-blue-60: #0052cc;
+    --ds-red-5: #fde6e7;
+    --ds-red-50: #e7000b;
+    --ds-red-60: #c10007;
+    --ds-radius-8: 8px;
+    --ds-radius-12: 12px;
+    --ds-radius-20: 20px;
     --ds-radius-full: 9999px;
+    --ds-radius-small: 8px;
+    --ds-radius-medium: 12px;
+    --ds-radius-large: 20px;
+    --ds-button-radius: 9999px;
+    --ds-chip-radius: 9999px;
+    --ds-card-radius: 20px;
+    --ds-tag-radius: 8px;
+    --ds-panel-radius: 20px;
+    --ds-ui-button-radius: 8px;
+    --ds-ui-input-radius: 8px;
+    --ds-ui-badge-radius: 9999px;
+    --ds-ui-dialog-radius: 12px;
+    --ds-size-4: 4px;
+    --ds-size-8: 8px;
+    --ds-size-12: 12px;
+    --ds-size-16: 16px;
+    --ds-size-20: 20px;
+    --ds-size-24: 24px;
+    --ds-size-36: 36px;
+    --ds-app-width: 430px;
+    --ds-space-xsmall: 4px;
+    --ds-space-small: 8px;
+    --ds-space-medium: 12px;
+    --ds-space-large: 16px;
+    --ds-space-xlarge: 24px;
+    --ds-space-page: 20px;
+    --ds-space-section: 36px;
+    --ds-button-padding-x: 24px;
+    --ds-button-primary-padding-y: 16px;
+    --ds-button-secondary-padding-y: 12px;
+    --ds-button-outline-padding-y: 12px;
+    --ds-button-toggle-padding-y: 12px;
     /* 모션 (DESIGN.md의 Motion 참고) */
     --motion-duration: 700ms;
     --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -198,45 +317,64 @@
 
 @layer components {
   .app-shell {
-    @apply relative mx-auto min-h-screen w-full max-w-[430px] bg-white shadow-xl;
+    @apply relative mx-auto min-h-screen w-full max-w-(--ds-app-width) bg-neutral-primary shadow-xl;
   }
   .chip {
-    @apply inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-line bg-white px-4 py-2 text-label-sm font-bold text-ink-900 transition active:scale-95;
+    @apply inline-flex shrink-0 items-center whitespace-nowrap rounded-(--ds-chip-radius) border border-chip-border-default bg-chip-fg-default px-4 py-2 text-label-small font-bold text-chip-text-default transition active:scale-95;
   }
   .chip[data-active="true"] {
-    @apply border-brand-500 bg-brand-500 text-white;
+    @apply border-chip-primary-fg-selected bg-chip-primary-fg-selected text-chip-primary-text-selected;
   }
   .chip[data-active="true"][data-tone="secondary"] {
-    @apply border-brand-50 bg-brand-50 text-brand-700;
+    @apply border-chip-secondary-fg-selected bg-chip-secondary-fg-selected text-chip-secondary-text-selected;
   }
   .chip[data-active="true"][data-tone="neutral"] {
-    @apply border-ink-100 bg-ink-100 text-ink-700;
+    @apply border-chip-neutral-fg-selected bg-chip-neutral-fg-selected text-chip-neutral-text-selected;
   }
   .chip-sm {
-    @apply !px-3.5 !py-1.5 !text-label-sm;
-  }
-  .chip-dashed {
-    @apply inline-flex shrink-0 items-center rounded-full border border-dashed border-ink-300 bg-transparent px-4 py-2.5 text-sm font-medium text-ink-500 transition active:scale-95;
+    @apply !px-3.5 !py-1.5 !text-label-small;
   }
   .btn-primary {
-    @apply inline-flex w-full items-center justify-center rounded-full bg-brand-500 px-6 py-4 text-label-lg font-bold text-white transition active:scale-[0.98] disabled:bg-disabled disabled:text-on-disabled;
+    @apply inline-flex w-full items-center justify-center rounded-(--ds-button-radius) bg-button-primary-fg-default px-(--ds-button-padding-x) py-(--ds-button-primary-padding-y) text-label-large font-bold text-button-primary-text-default transition active:scale-[0.98] disabled:bg-button-primary-fg-disabled disabled:text-button-primary-text-disabled;
   }
-  /* 선택 토글 버튼: 선택 전에는 회색 라인, 선택하면 brand 채움. 두 상태의 테두리·패딩·간격이 같아 눌러도 내용 위치가 변하지 않는다 */
+  /* 선택 토글 버튼: 선택 전에는 회색 라인, 선택하면 파란 채움. 두 상태의 테두리·패딩·간격이 같아 눌러도 내용 위치가 변하지 않는다 */
   .btn-toggle {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-6 py-3 text-label-md font-bold text-ink-900 transition active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-(--ds-button-radius) border border-button-toggle-border-default bg-button-toggle-fg-default px-(--ds-button-padding-x) py-(--ds-button-toggle-padding-y) text-label-medium font-bold text-button-toggle-text-default transition active:scale-[0.98];
   }
   .btn-toggle[data-active="true"] {
-    @apply border-brand-500 bg-brand-500 text-white;
+    @apply border-button-toggle-border-selected bg-button-toggle-fg-selected text-button-toggle-text-selected;
   }
   .btn-outline {
-    @apply inline-flex w-full items-center justify-center gap-2 rounded-full border border-brand-500 bg-white px-6 py-3 text-label-md font-bold text-brand-500 transition active:scale-[0.98];
+    @apply inline-flex w-full items-center justify-center gap-2 rounded-(--ds-button-radius) border border-button-outline-border-default bg-button-outline-fg-default px-(--ds-button-padding-x) py-(--ds-button-outline-padding-y) text-label-large font-bold text-button-outline-text-default transition active:scale-[0.98];
   }
-  /* button-brand보다 한 단계 약한 보조 버튼: brand-subtle 배경 + brand-strong 글자 */
+  /* btn-primary보다 한 단계 약한 보조 버튼: 연파랑 채움 + 진한 파랑 글자 */
   .btn-subtle {
-    @apply inline-flex w-full items-center justify-center rounded-full bg-brand-50 px-6 py-3 text-label-md font-bold text-brand-700 transition active:scale-[0.98] disabled:bg-disabled disabled:text-on-disabled;
+    @apply inline-flex w-full items-center justify-center rounded-(--ds-button-radius) bg-button-secondary-fg-default px-(--ds-button-padding-x) py-(--ds-button-secondary-padding-y) text-label-medium font-bold text-button-secondary-text-default transition active:scale-[0.98] disabled:bg-button-secondary-fg-disabled disabled:text-button-secondary-text-disabled;
+  }
+  /* 버튼 안의 아이콘 색 */
+  .btn-primary svg {
+    @apply text-button-primary-icon-default;
+  }
+  .btn-primary:disabled svg {
+    @apply text-button-primary-icon-disabled;
+  }
+  .btn-subtle svg {
+    @apply text-button-secondary-icon-default;
+  }
+  .btn-subtle:disabled svg {
+    @apply text-button-secondary-icon-disabled;
+  }
+  .btn-outline svg {
+    @apply text-button-outline-icon-default;
+  }
+  .btn-toggle svg {
+    @apply text-button-toggle-icon-default;
+  }
+  .btn-toggle[data-active="true"] svg {
+    @apply text-button-toggle-icon-selected;
   }
   .card {
-    @apply rounded-[var(--ds-radius-xl)] border border-line bg-white;
+    @apply rounded-(--ds-card-radius) border border-card-border-default bg-card-fg-default;
   }
   /* 모든 페이지의 큰 제목: 32 */
   .title {

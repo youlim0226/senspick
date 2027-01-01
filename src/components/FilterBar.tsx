@@ -23,7 +23,7 @@ export default function FilterBar() {
   const current = GROUPS.find((g) => g.key === open);
 
   return (
-    <div className="sticky top-0 z-20 bg-white/95 backdrop-blur">
+    <div className="sticky top-0 z-20 bg-neutral-primary/95 backdrop-blur">
       <div className="flex items-center gap-2 px-5 py-3">
         <button aria-label="뒤로" onClick={() => router.push("/home")} className="-ml-1 mr-1 p-1">
           <BackIcon />
@@ -47,7 +47,7 @@ export default function FilterBar() {
         <span className="w-8" />
       </div>
       {current && (
-        <div className="flex animate-fadeIn gap-2 overflow-x-auto bg-surface px-5 py-3 no-scrollbar">
+        <div className="flex animate-fadeIn gap-2 overflow-x-auto bg-neutral-secondary px-5 py-3 no-scrollbar">
           {current.options.map((opt) => (
             <button
               key={opt}
@@ -69,7 +69,7 @@ export default function FilterBar() {
       )}
       {current?.key === "occasion" && filters.occasion === "기타" && (
         <form
-          className="flex animate-fadeIn items-center gap-2 bg-surface px-5 pb-3"
+          className="flex animate-fadeIn items-center gap-2 bg-neutral-secondary px-5 pb-3"
           onSubmit={(e) => {
             e.preventDefault();
             if (!draft.trim()) return;
@@ -83,7 +83,7 @@ export default function FilterBar() {
             onChange={(e) => setDraft(e.target.value)}
             aria-label="어떤 상황인지 적어 주세요"
             placeholder="어떤 상황인가요? 예: 이사, 퇴사"
-            className="min-w-0 flex-1 rounded-full border border-line bg-white px-4 py-2 text-body-md outline-none placeholder:text-ink-500 focus:border-brand-500"
+            className="min-w-0 flex-1 rounded-full border border-neutral-primary bg-fg-neutral-primary px-4 py-2 text-body-medium outline-none placeholder:text-neutral-tertiary focus:border-brand-primary"
           />
           <button type="submit" className="chip chip-sm" data-active={!!draft.trim()} disabled={!draft.trim()}>
             적용

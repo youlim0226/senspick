@@ -18,6 +18,21 @@ type Tokens = {
 
 const tokens = parse(designMd.split("---")[1]) as Tokens;
 
+/** "{colors.blue-50}" → "blue-50". 값(#0066FF, 8px)이면 null */
+const refOf = (value: string) => value.match(/^\{[^.]+\.(.+)\}$/)?.[1] ?? null;
+/** 참조를 끝까지 따라가 실제 값을 구한다 */
+const resolve = (group: Record<string, string>, value: string): string => {
+  const ref = refOf(value);
+  return ref ? resolve(group, group[ref]) : value;
+};
+
+const SEMANTIC = /^(text|icon|fg|bg|border)-/;
+const COLOR_LAYERS = [
+  { title: "Colors · 프리미티브", match: (name: string, value: string) => !refOf(value) },
+  { title: "Colors · 시멘틱", match: (name: string, value: string) => !!refOf(value) && SEMANTIC.test(name) },
+  { title: "Colors · 컴포넌트", match: (name: string, value: string) => !!refOf(value) && !SEMANTIC.test(name) },
+];
+
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="not-prose mb-12">
@@ -29,20 +44,27 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export function ColorTokens() {
   return (
-    <Section title="Colors">
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4">
-        {Object.entries(tokens.colors).map(([name, value]) => (
-          <div key={name} className="flex flex-col gap-2">
-            <div
-              className="h-16 rounded-lg ring-1 ring-foreground/10"
-              style={{ background: `var(--color-${name})` }}
-            />
-            <div className="text-sm font-bold">{name}</div>
-            <code className="text-xs break-all text-muted-foreground">{value}</code>
+    <>
+      {COLOR_LAYERS.map(({ title, match }) => (
+        <Section key={title} title={title}>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4">
+            {Object.entries(tokens.colors)
+              .filter(([name, value]) => match(name, value))
+              .map(([name, value]) => (
+                <div key={name} className="flex flex-col gap-2">
+                  <div
+                    className="h-16 rounded-lg ring-1 ring-foreground/10"
+                    // 프리미티브만 globals.css에서 --ds- 이름을 쓴다
+                    style={{ background: `var(--${refOf(value) ? "color" : "ds"}-${name})` }}
+                  />
+                  <div className="text-sm font-bold break-words">{name}</div>
+                  <code className="text-xs break-all text-muted-foreground">{refOf(value) ?? value}</code>
+                </div>
+              ))}
           </div>
-        ))}
-      </div>
-    </Section>
+        </Section>
+      ))}
+    </>
   );
 }
 
@@ -80,9 +102,9 @@ export function SpacingTokens() {
       <div className="flex flex-col gap-3">
         {Object.entries(tokens.spacing).map(([name, value]) => (
           <div key={name} className="flex items-center gap-4">
-            <code className="w-28 shrink-0 text-sm font-bold">{name}</code>
-            <div className="h-4 rounded-sm bg-brand" style={{ width: value, maxWidth: "70%" }} />
-            <code className="text-xs text-muted-foreground">{value}</code>
+            <code className="w-56 shrink-0 text-sm font-bold">{name}</code>
+            <div className="h-4 rounded-sm bg-fg-brand-primary" style={{ width: resolve(tokens.spacing, value), maxWidth: "70%" }} />
+            <code className="text-xs text-muted-foreground">{refOf(value) ?? value}</code>
           </div>
         ))}
       </div>
@@ -97,11 +119,11 @@ export function RoundedTokens() {
         {Object.entries(tokens.rounded).map(([name, value]) => (
           <div key={name} className="flex flex-col items-center gap-2">
             <div
-              className="size-24 border border-brand bg-brand-subtle"
-              style={{ borderRadius: value }}
+              className="size-24 border border-brand-primary bg-fg-brand-secondary"
+              style={{ borderRadius: resolve(tokens.rounded, value) }}
             />
             <code className="text-xs">
-              {name} · {value}
+              {name} · {refOf(value) ?? value}
             </code>
           </div>
         ))}

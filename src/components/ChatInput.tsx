@@ -17,7 +17,7 @@ export default function ChatInput({
 
   return (
     <form
-      className="flex items-center gap-2 rounded-full border border-line bg-white py-1 pl-4 pr-1 shadow-sm"
+      className="flex items-center gap-2 rounded-full border border-neutral-primary bg-fg-neutral-primary py-1 pl-4 pr-1 shadow-sm"
       onSubmit={(e) => {
         e.preventDefault();
         const t = text.trim();
@@ -31,12 +31,12 @@ export default function ChatInput({
         maxLength={MAX_CHAT}
         onChange={(e) => setText(e.target.value)}
         placeholder={placeholder}
-        className="min-w-0 flex-1 bg-transparent text-body-md outline-none placeholder:text-ink-500"
+        className="min-w-0 flex-1 bg-transparent text-body-medium outline-none placeholder:text-neutral-tertiary"
       />
       <button
         type="submit"
         aria-label="보내기"
-        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white active:scale-95"
+        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-fg-brand-primary text-neutral-inverse active:scale-95"
       >
         <ArrowUpIcon />
       </button>
