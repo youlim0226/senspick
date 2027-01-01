@@ -149,31 +149,32 @@ export default function Concierge() {
 
   const renderCards = (list: Recommendation[]) => (
     <div className="space-y-2.5">
-      {list.map((rec) => {
+      {list.map((rec, i) => {
         const p = getProduct(rec.product_id);
         return p ? (
-          <GiftCard
-            key={p.id}
-            product={p}
-            rec={rec}
-            image={result?.images?.[p.id]}
-            peers={peerProducts}
-            selected={selected.includes(p.id)}
-            onToggle={() => {
-              const adding = !selected.includes(p.id);
-              if (adding && selected.length >= 4) {
-                showToast("최대 4개까지 담을 수 있어요. 다른 상품을 담으려면 하나를 빼 주세요");
-                return;
-              }
-              track("Gift Card Toggle", {
-                product_id: p.id,
-                action: adding ? "add" : "remove",
-                rank: recs.indexOf(rec) + 1,
-                selected_count: selected.length + (adding ? 1 : -1),
-              });
-              toggleSelected(p.id);
-            }}
-          />
+          <div key={p.id} className="card-enter" style={{ "--enter-index": i } as React.CSSProperties}>
+            <GiftCard
+              product={p}
+              rec={rec}
+              image={result?.images?.[p.id]}
+              peers={peerProducts}
+              selected={selected.includes(p.id)}
+              onToggle={() => {
+                const adding = !selected.includes(p.id);
+                if (adding && selected.length >= 4) {
+                  showToast("최대 4개까지 담을 수 있어요. 다른 상품을 담으려면 하나를 빼 주세요");
+                  return;
+                }
+                track("Gift Card Toggle", {
+                  product_id: p.id,
+                  action: adding ? "add" : "remove",
+                  rank: recs.indexOf(rec) + 1,
+                  selected_count: selected.length + (adding ? 1 : -1),
+                });
+                toggleSelected(p.id);
+              }}
+            />
+          </div>
         ) : null;
       })}
     </div>
@@ -219,8 +220,11 @@ export default function Concierge() {
               </button>
             </PickyBubble>
             <div className="space-y-2.5">
-              {fallbackCards().map((p, _i, all) => (
-                <GiftCard key={p.id} product={p} peers={all} />
+              {fallbackCards().map((p, i, all) => (
+                // 링크 카드는 감싼 div가 늘려주므로 배치는 그대로다
+                <div key={p.id} className="card-enter grid" style={{ "--enter-index": i } as React.CSSProperties}>
+                  <GiftCard product={p} peers={all} />
+                </div>
               ))}
             </div>
           </>
@@ -294,12 +298,12 @@ export default function Concierge() {
           }}
         />
         <div className="mt-3 rounded-[var(--ds-radius-xl)] bg-ink-900/85 p-4 text-white">
-          <div className="flex items-center justify-between">
+          <div className="flex items-baseline gap-2">
             <p className="text-label-lg font-extrabold">
               비교 보드 <span className="text-brand-500">{picked.length}개</span>
             </p>
+            {!canCompare && <p className="text-body-sm text-ink-300">2개 이상 고르면 비교해드려요</p>}
           </div>
-          {!canCompare && <p className="mt-1 text-body-sm text-ink-300">2개 이상 고르면 비교해드려요</p>}
           <button
             className="btn-primary mt-3 !py-2.5"
             disabled={!canCompare}

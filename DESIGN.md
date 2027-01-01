@@ -15,7 +15,7 @@ colors:
   muted: "oklch(0.97 0 0)"
   on-muted: "oklch(0.556 0 0)"
   background: "#FFFFFF"
-  surface: "#F7F6F2"
+  surface: "#F5F5F5"
   border: "oklch(0.922 0 0)"
   line: "#E6E3DC"
   text: "#16161A"
@@ -215,7 +215,7 @@ Senspick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI 
 - **danger / danger-subtle:** 오류·파괴적 행동 전용(shadcn `destructive`). 추천 실패 안내처럼 "문제가 생겼다"는 신호가 아니면 쓰지 않습니다.
 - **danger-text:** `danger-subtle`(연한 빨강 배경) 위에 올리는 글자색. `danger` 그대로 쓰면 대비가 AA에 못 미쳐서 더 어둡게 잡았습니다. shadcn `destructive` variant가 씁니다.
 - **muted / on-muted:** shadcn의 보조 배경과 보조 글자색. secondary·ghost 버튼, 비활성 입력 배경에 쓰입니다.
-- **background / surface:** 전체 배경은 항상 `background`(흰색). `surface`(따뜻한 오프화이트)는 카드 안의 말풍선·메시지 박스, 추천 결과 상단의 드롭다운 펼침 영역처럼 "흰 위에 살짝 가라앉은 영역"에만 씁니다.
+- **background / surface:** 전체 배경은 항상 `background`(흰색). `surface`(연한 회색)는 카드 안의 말풍선·메시지 박스, 추천 결과 상단의 드롭다운 펼침 영역처럼 "흰 위에 살짝 가라앉은 영역"에만 씁니다.
 - **border / line:** 구분선 색. 앱 화면의 카드·칩은 따뜻한 `line`, shadcn 컴포넌트는 중립 `border`를 씁니다.
 - **text / text-secondary / text-muted / text-subtle:** 글자 위계 4단계. 본문 제목은 `text`, 태그 글자는 `text-secondary`, 보조 설명은 `text-muted`, 비활성·placeholder는 `text-subtle`입니다. `text-subtle`은 대비가 낮아 **의미 있는 정보 글자(안내 문구 포함)에는 쓰지 않습니다.**
 - **fill-neutral:** 태그·스켈레톤 같은 회색 채움.
@@ -275,6 +275,17 @@ Senspick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI 
 - **md (12px):** shadcn Card·Dialog의 기본 모서리.
 
 shadcn 컴포넌트의 기본 모서리(8~12px)는 앱 화면의 `full`·`xl`과 다릅니다. 앱 화면에 넣을 때는 `className`으로 맞춥니다(Do's and Don'ts 참고).
+
+## Motion
+
+움직임은 새 내용이 도착했다는 것을 알리는 데만 씁니다.
+
+- **duration:** `--motion-duration` 700ms
+- **easing:** `--motion-ease` cubic-bezier(0.4, 0, 0.2, 1)
+- **stagger:** `--motion-stagger` 150ms. 목록의 항목이 차례로 나타나는 간격입니다.
+- **card-enter (`.card-enter`):** 추천 결과의 상품 카드가 카드 높이만큼(100%) 아래에서 올라오며 나타납니다. 사용자가 "동작 줄이기"를 켜면 움직이지 않습니다.
+
+값은 `src/app/globals.css`의 `:root`에 있습니다. 내보내기 대상이 아니라서 직접 맞춰 고칩니다.
 
 ## Components
 
