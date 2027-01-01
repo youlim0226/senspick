@@ -81,63 +81,58 @@ function Detail() {
         <button aria-label="뒤로" onClick={() => router.back()} className="p-1">
           <BackIcon />
         </button>
-        <h1 className="text-[20px] font-extrabold">구매처 선택</h1>
+        <h1 className="text-heading font-extrabold">구매처 선택</h1>
       </header>
 
-      <section className="mt-6 flex items-center gap-4 rounded-[var(--ds-radius-xl)] border-2 border-brand-500 bg-white p-4">
-        <ProductImage product={product} src={result?.images?.[product.id]} />
-        <div className="min-w-0">
-          <p className="text-[16px] font-extrabold text-brand-500">
-            {pick ? `${pick} · ` : ""}선택한 선물
-          </p>
-          <p className="mt-1 text-[21px] font-extrabold leading-tight">{product.name}</p>
+      <h2 className="title mt-6">구매처 {malls.length}곳을 찾았어요</h2>
+
+      {/* 고른 선물과 구매처를 한 카드에 묶는다. 구매처가 여러 곳이면 줄만 늘어난다 */}
+      <section className="card mt-4 px-4">
+        <div className="flex items-center gap-4 py-4">
+          <ProductImage product={product} src={result?.images?.[product.id]} className="h-18 w-18" />
+          <div className="min-w-0">
+            <p className="text-body-sm text-ink-500">{pick ? `${pick} · ` : ""}선택한 선물</p>
+            <p className="mt-1 break-keep text-subheading font-extrabold leading-tight">{product.name}</p>
+          </div>
         </div>
-      </section>
-
-      <h2 className="title mt-9">
-        구매처 {malls.length}곳을 찾았어요
-      </h2>
-
-      <ul className="mt-5 space-y-3">
-        {malls.map((m, i) => (
-          <li key={`${m.mall}-${i}`} className="card px-6 py-5">
-            <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <p className="truncate text-subheading font-extrabold">{m.mall}</p>
-              </div>
-              <p className="mt-1.5 text-[24px] font-extrabold">{won(m.price)}</p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                <span
-                  className={`rounded-lg px-2.5 py-1 text-[14px] font-semibold ${
-                    m.delivery === "빠른 배송" ? "bg-brand-50 text-brand-700" : "bg-ink-100 text-ink-700"
+        <ul>
+          {malls.map((m, i) => (
+            <li
+              key={`${m.mall}-${i}`}
+              className="flex items-center justify-between gap-3 border-t border-line py-4"
+            >
+              <div className="min-w-0">
+                <p className="truncate text-label-sm font-semibold text-ink-700">{m.mall}</p>
+                <p className="mt-1 text-heading font-extrabold">{won(m.price)}</p>
+                <p
+                  className={`mt-1 text-body-sm ${
+                    m.delivery === "빠른 배송" ? "font-semibold text-brand-700" : "text-ink-500"
                   }`}
                 >
                   {m.delivery ?? "배송은 판매처에서 확인"}
-                </span>
+                </p>
               </div>
-            </div>
-            <a
-              href={m.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackOutlinkClick({ product_id: product.id, mall: m.mall, source: m.source ?? "seed" })
-              }
-              className="shrink-0 rounded-full bg-brand-500 px-7 py-4 text-[18px] font-bold text-white active:scale-95"
-            >
-              구매하기
-            </a>
-            </div>
-            <p className="mt-4 border-t border-line pt-3 text-body-sm text-ink-500">
-              표시된 가격은 대표 가격이며 실제 판매가, 배송과 다를 수 있어요.
-            </p>
-          </li>
-        ))}
-      </ul>
+              <a
+                href={m.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackOutlinkClick({ product_id: product.id, mall: m.mall, source: m.source ?? "seed" })
+                }
+                className="shrink-0 rounded-full bg-brand-500 px-6 py-3 text-label-md font-bold text-white transition active:scale-95"
+              >
+                구매하기
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <p className="mt-3 break-keep text-body-sm text-ink-500">
+        표시된 가격은 대표 가격이며 실제 판매가, 배송과 다를 수 있어요.
+      </p>
 
-      <section className="card mt-5 p-6">
-        <h3 className="text-[19px] font-extrabold">이 선물과 함께 보낼 한 줄 메시지</h3>
+      <section className="mt-9">
+        <h3 className="text-heading font-extrabold">이 선물과 함께 보낼 한 줄 메시지</h3>
         <p className="mt-1 text-body-sm text-ink-500">선물하기 메시지 칸이나 카톡에 붙여 넣어보세요.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {TONES.map((t) => (
@@ -149,12 +144,12 @@ function Detail() {
         <textarea
           value={text}
           onChange={(e) => setEdits((prev) => ({ ...prev, [tone]: e.target.value }))}
-          rows={4}
+          rows={3}
           maxLength={200}
           aria-label="함께 보낼 한 줄 메시지 (직접 수정할 수 있어요)"
-          className="mt-4 block w-full resize-none rounded-[var(--ds-radius-lg)] border border-transparent bg-surface px-5 py-4 text-body-md leading-relaxed outline-none transition focus:border-brand-500"
+          className="mt-3 block w-full resize-none rounded-[var(--ds-radius-lg)] border border-transparent bg-surface p-4 text-body-md leading-relaxed outline-none transition focus:border-brand-500"
         />
-        <button className="btn-outline mt-4" onClick={copy}>
+        <button className="btn-outline mt-3" onClick={copy}>
           {copied ? (
             <>
               <CheckIcon size={20} /> 복사됐어요
