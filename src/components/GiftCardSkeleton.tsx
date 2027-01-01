@@ -5,11 +5,11 @@ export default function GiftCardSkeleton({ className = "" }: { className?: strin
       aria-hidden="true"
       className={`flex animate-pulse gap-4 rounded-[var(--ds-radius-xl)] border border-line bg-white p-4 ${className}`}
     >
-      <div className="h-[84px] w-[84px] shrink-0 rounded-[var(--ds-radius-lg)] bg-ink-100" />
+      <div className="h-[84px] w-[84px] shrink-0 rounded-[var(--ds-radius-lg)] bg-surface" />
       <div className="min-w-0 flex-1 space-y-2.5 pt-0.5">
-        <div className="h-6 w-24 rounded-lg bg-ink-100" />
-        <div className="h-5 w-3/4 rounded-lg bg-ink-100" />
-        <div className="h-4 w-full rounded-lg bg-ink-100" />
+        <div className="h-6 w-24 rounded-lg bg-surface" />
+        <div className="h-5 w-3/4 rounded-lg bg-surface" />
+        <div className="h-4 w-full rounded-lg bg-surface" />
       </div>
     </div>
   );
