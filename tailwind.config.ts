@@ -13,7 +13,7 @@ const config: Config = {
           600: "#0066FF",
           700: "#0052CC",
         },
-        surface: "#F7F6F2",
+        surface: "#F5F5F5",
         line: "#E6E3DC",
         ink: {
           900: "#16161A",
