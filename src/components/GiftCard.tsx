@@ -41,7 +41,7 @@ export default function GiftCard({
       {onToggle && (
         <span
           className={`absolute right-4 top-4 flex h-7 w-7 items-center justify-center rounded-full border transition ${
-            selected ? "border-brand-primary bg-fg-brand-primary text-neutral-inverse" : "border-neutral-primary bg-fg-neutral-primary text-icon-neutral-subtle"
+            selected ? "check-pop border-brand-primary bg-fg-brand-primary text-neutral-inverse" : "border-neutral-primary bg-fg-neutral-primary text-icon-neutral-subtle"
           }`}
         >
           <CheckIcon size={15} />

@@ -7,6 +7,7 @@ const BODY =
  * motion (값은 DESIGN.md의 Motion 참고)
  * - search: 선물을 찾는 동안 둥둥 떠서 좌우로 두리번거린다
  * - hop: 결과가 나왔을 때 한 번 천천히 폴짝 뛴다
+ * - blink: 가끔 눈을 깜빡인다 (mood="open"일 때만)
  * - float: 온보딩 첫 화면에서 제자리에 둥둥 떠 있다
  */
 export default function Ghost({
@@ -17,7 +18,7 @@ export default function Ghost({
 }: {
   size?: number;
   mood?: "open" | "happy";
-  motion?: "search" | "hop" | "float";
+  motion?: "search" | "hop" | "blink" | "float";
   className?: string;
 }) {
   return (
@@ -47,10 +48,10 @@ export default function Ghost({
         <ellipse cx="207" cy="330" rx="34" ry="18" fill="#F4AEC6" opacity="0.92" />
         <ellipse cx="433" cy="330" rx="34" ry="18" fill="#F4AEC6" opacity="0.92" />
         {mood === "open" ? (
-          <>
+          <g className="ghost-eyes">
             <ellipse cx="264" cy="266" rx="21" ry="33" fill="#1B2260" />
             <ellipse cx="377" cy="266" rx="21" ry="33" fill="#1B2260" />
-          </>
+          </g>
         ) : (
           <>
             <path d="M238 278 Q264 238 290 278" stroke="#1B2260" strokeWidth="11" strokeLinecap="round" fill="none" />

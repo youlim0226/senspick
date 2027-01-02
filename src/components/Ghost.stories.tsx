@@ -16,5 +16,7 @@ export const Happy: Story = { args: { mood: "happy" } };
 export const Searching: Story = { args: { size: 34, motion: "search" } };
 /** 결과가 나왔을 때: 한 번 천천히 폴짝 뛴다 */
 export const Hop: Story = { args: { size: 34, motion: "hop" } };
+/** 비교 보드의 "피키의 한 줄": 가끔 눈을 깜빡인다 */
+export const Blinking: Story = { args: { size: 36, motion: "blink" } };
 /** 온보딩 첫 화면: 제자리에 둥둥 떠 있다 */
 export const Floating: Story = { args: { motion: "float" } };
