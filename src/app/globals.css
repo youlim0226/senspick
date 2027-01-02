@@ -253,6 +253,41 @@
     --ds-size-24: 24px;
     --ds-size-36: 36px;
     --ds-app-width: 430px;
+    --ds-compare-card-width-max-mobile: 195px;
+    --ds-compare-card-width-max-tablet: 216px;
+    --ds-compare-card-width-max-desktop: 256px;
+    --ds-compare-card-image-mobile: 72px;
+    --ds-compare-card-image-tablet: 96px;
+    --ds-compare-card-image-desktop: 120px;
+    --ds-compare-card-padding-mobile: 16px;
+    --ds-compare-card-padding-tablet: 16px;
+    --ds-compare-card-padding-desktop: 20px;
+    --ds-compare-board-gap-mobile: 8px;
+    --ds-compare-board-gap-tablet: 12px;
+    --ds-compare-board-gap-desktop: 16px;
+    --ds-compare-board-padding-mobile: 16px;
+    --ds-compare-board-padding-tablet: 24px;
+    --ds-compare-board-padding-desktop: 24px;
+    /* 기기별 토큰 연결: 컴포넌트는 기기 이름이 없는 아래 변수만 쓴다 (DESIGN.md의 "비교 보드의 기기별 크기") */
+    --ds-compare-card-width-max: var(--ds-compare-card-width-max-mobile);
+    --ds-compare-card-image: var(--ds-compare-card-image-mobile);
+    --ds-compare-card-padding: var(--ds-compare-card-padding-mobile);
+    --ds-compare-board-gap: var(--ds-compare-board-gap-mobile);
+    --ds-compare-board-padding: var(--ds-compare-board-padding-mobile);
+    @media (min-width: 768px) {
+      --ds-compare-card-width-max: var(--ds-compare-card-width-max-tablet);
+      --ds-compare-card-image: var(--ds-compare-card-image-tablet);
+      --ds-compare-card-padding: var(--ds-compare-card-padding-tablet);
+      --ds-compare-board-gap: var(--ds-compare-board-gap-tablet);
+      --ds-compare-board-padding: var(--ds-compare-board-padding-tablet);
+    }
+    @media (min-width: 1280px) {
+      --ds-compare-card-width-max: var(--ds-compare-card-width-max-desktop);
+      --ds-compare-card-image: var(--ds-compare-card-image-desktop);
+      --ds-compare-card-padding: var(--ds-compare-card-padding-desktop);
+      --ds-compare-board-gap: var(--ds-compare-board-gap-desktop);
+      --ds-compare-board-padding: var(--ds-compare-board-padding-desktop);
+    }
     --ds-space-xsmall: 4px;
     --ds-space-small: 8px;
     --ds-space-medium: 12px;
@@ -325,6 +360,33 @@
 @layer components {
   .app-shell {
     @apply relative mx-auto min-h-screen w-full max-w-(--ds-app-width) bg-neutral-primary shadow-xl;
+    transition: max-width var(--motion-medium) var(--motion-ease);
+  }
+  /* 비교 보드만 담은 상품 수(열 수)에 맞춰 본문이 넓어진다. 휴대폰 값으로 계산하면 정확히 app-width(430px)다 */
+  .app-shell:has([data-compare-count]) {
+    --compare-columns: 2;
+  }
+  .compare-width,
+  .app-shell:has([data-compare-count]) {
+    max-width: calc(
+      var(--compare-columns) * var(--ds-compare-card-width-max) + (var(--compare-columns) - 1) *
+        var(--ds-compare-board-gap) + 2 * var(--ds-compare-board-padding)
+    );
+  }
+  @media (min-width: 768px) {
+    .app-shell:has([data-compare-count="3"]) {
+      --compare-columns: 3;
+    }
+  }
+  @media (min-width: 1024px) {
+    .app-shell:has([data-compare-count="4"]) {
+      --compare-columns: 4;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .app-shell {
+      transition: none;
+    }
   }
   .chip {
     @apply inline-flex shrink-0 items-center whitespace-nowrap rounded-(--ds-chip-radius) border border-chip-border-default bg-chip-fg-default px-4 py-2 text-label-small font-bold text-chip-text-default transition active:scale-95;
