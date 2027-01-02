@@ -100,9 +100,10 @@ export default function Compare() {
         <h1 className="text-subheading font-extrabold">비교 보드</h1>
       </header>
 
-      <h2 className="title mt-6 px-1">
-        결정적인 차이만
-        <br />한 줄로 짚어 드려요
+      <h2 className="title mt-6 px-1 md:px-0">
+        {/* 폭이 충분하면 한 줄, 좁으면 어구 단위로 두 줄 */}
+        <span className="inline-block">결정적인 차이만</span>{" "}
+        <span className="inline-block">한 줄로 짚어 드려요</span>
       </h2>
 
       <div className="mt-6 grid grid-cols-[repeat(var(--compare-columns),minmax(0,1fr))] gap-(--ds-compare-board-gap)">
@@ -126,7 +127,7 @@ export default function Compare() {
         })}
 
         {showFeedback && (
-        <div className="col-span-full mx-auto mt-2 w-full max-w-(--ds-app-width) animate-fadeIn">
+        <div className="col-span-full mt-2 animate-fadeIn">
         <RecommendFeedback
           onSubmit={(choice, text, reasons) => {
             track("Compare Feedback", {
@@ -147,14 +148,13 @@ export default function Compare() {
         )}
       </div>
 
-      {/* 스크롤과 상관없이 화면 하단에 붙어 있는 "피키의 한 줄". 배경은 본문 폭, 내용은 앞 화면과 같은 app-width */}
-      <div className="compare-width fixed bottom-0 left-1/2 z-30 w-full -translate-x-1/2 bg-gradient-to-t from-bg-neutral-primary via-bg-neutral-primary to-transparent">
-      <div className="mx-auto w-full max-w-(--ds-app-width) px-4 pb-4 pt-8">
+      {/* 스크롤과 상관없이 화면 하단에 붙어 있는 "피키의 한 줄". 본문과 같은 폭으로 넓어진다 */}
+      <div className="compare-width fixed bottom-0 left-1/2 z-30 w-full -translate-x-1/2 bg-gradient-to-t from-bg-neutral-primary via-bg-neutral-primary to-transparent px-(--ds-compare-board-padding) pb-4 pt-8">
         <section className="flex items-center gap-3 rounded-(--ds-radius-large) border border-neutral-primary/60 bg-fg-neutral-primary px-5 py-4 shadow-sm shadow-fg-neutral-inverse/5">
           <Ghost size={36} motion={pickLine ? "blink" : "search"} className="shrink-0" />
-          <div className="min-w-0 flex-1">
+          <div className="@container min-w-0 flex-1">
             <span className="text-label-small font-extrabold text-brand-primary">피키의 한 줄</span>
-            <p className="mt-0.5 min-h-[2lh] text-body-medium leading-snug text-neutral-primary" aria-live="polite">
+            <p className="mt-0.5 min-h-[2lh] @md:min-h-[1lh] text-body-medium leading-snug text-neutral-primary" aria-live="polite">
               <SwapText
                 enter="rise"
                 text={(touched && chosen && lines[chosen]) || pickLine}
@@ -176,7 +176,6 @@ export default function Compare() {
         >
           상품 선택하기
         </button>
-      </div>
       </div>
     </main>
   );
