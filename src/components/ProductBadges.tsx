@@ -24,7 +24,7 @@ export default function ProductBadges({
           title={inline ? b.text : undefined}
           className={`rounded-(--ds-tag-radius) py-1 text-caption font-bold ${inline ? "px-2" : "px-2.5"} ${
             inline ? (b.tone === "brand" ? "min-w-0 truncate" : "shrink-0 whitespace-nowrap") : ""
-          } ${b.tone === "brand" ? "bg-tag-brand-fg-default text-tag-brand-text-default" : "bg-tag-neutral-fg-default text-tag-neutral-text-default font-semibold"}`}
+          } ${b.tone === "brand" ? "bg-tag-brand-fg-default text-tag-brand-text-default" : "bg-tag-neutral-fg-default text-tag-neutral-text-default"}`}
         >
           {b.text}
         </span>

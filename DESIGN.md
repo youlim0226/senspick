@@ -7,7 +7,7 @@ colors:
   base-white: "#FFFFFF"
   gray-5: "#F5F5F5"
   gray-20: "#DBDBDB"
-  gray-50: "#737373"
+  gray-50: "#777777"
   gray-70: "#3F3F46"
   gray-90: "#16161A"
   warm-gray-5: "#EDEBE5"
