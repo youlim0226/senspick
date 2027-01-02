@@ -1,18 +1,21 @@
 "use client";
 
 import { startPageDuration, track } from "@/lib/analytics";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Ghost from "@/components/Ghost";
 import { BackIcon, CheckIcon } from "@/components/Icons";
 import ProductBadges from "@/components/ProductBadges";
 import RecommendFeedback from "@/components/RecommendFeedback";
+import SwapText from "@/components/SwapText";
 import ProductImage from "@/components/ProductImage";
 import { badgesFor, getProduct, lowestPrice, shortBadgeText, won } from "@/lib/products";
 import { sendFeedback } from "@/lib/track";
 import { withEulReul } from "@/lib/utils";
 import { useSession } from "@/state/session";
 
+// 피키의 한 줄이 떠오른 다음에 피키가 고른 카드를 체크한다
+const PICK_DELAY_MS = 700;
 
 /** 화면 4 · 비교 보드: 담은 선물의 결정적 차이를 한 줄씩 */
 export default function Compare() {
@@ -36,6 +39,7 @@ export default function Compare() {
   const [lines, setLines] = useState<Record<string, string>>({});
   // 유저가 카드를 직접 누른 뒤에는 고른 상품에 맞는 한 줄로 바꾼다
   const [touched, setTouched] = useState(false);
+  const touchedRef = useRef(false);
   // 피키의 한 줄이 나오고 3초 뒤에 피드백을 보여준다
   const [showFeedback, setShowFeedback] = useState(false);
   useEffect(() => {
@@ -47,6 +51,7 @@ export default function Compare() {
     const ids = idsKey ? idsKey.split(",") : [];
     if (ids.length < 2) return;
     let alive = true;
+    let pickTimer: ReturnType<typeof setTimeout> | undefined;
     setPickLine(null);
     setLines({});
     const fallback = () => {
@@ -67,11 +72,15 @@ export default function Compare() {
         setLines(d.lines ?? {});
         // 피키가 고른 상품을 미리 선택해 둔다. 유저가 먼저 직접 골랐다면 그대로 둔다
         const picked = d.product_id;
-        if (picked && ids.includes(picked)) setChosen((prev) => prev ?? picked);
+        if (picked && ids.includes(picked))
+          pickTimer = setTimeout(() => {
+            if (!touchedRef.current) setChosen(picked);
+          }, PICK_DELAY_MS);
       })
       .catch(() => alive && setPickLine(fallback()));
     return () => {
       alive = false;
+      clearTimeout(pickTimer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idsKey, chat]);
@@ -107,6 +116,7 @@ export default function Compare() {
               aria-pressed={on}
               onClick={() => {
                 setTouched(true);
+                touchedRef.current = true;
                 setChosen(on ? null : product.id);
               }}
               className={`relative flex flex-col rounded-(--ds-card-radius) border bg-card-fg-default p-4 text-left transition active:scale-[0.99] ${
@@ -115,7 +125,7 @@ export default function Compare() {
             >
               <span
                 className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border transition ${
-                  on ? "border-brand-primary bg-fg-brand-primary text-neutral-inverse" : "border-neutral-primary bg-fg-neutral-primary text-icon-neutral-subtle"
+                  on ? "check-pop border-brand-primary bg-fg-brand-primary text-neutral-inverse" : "border-neutral-primary bg-fg-neutral-primary text-icon-neutral-subtle"
                 }`}
               >
                 <CheckIcon size={15} />
@@ -162,11 +172,16 @@ export default function Compare() {
       {/* 스크롤과 상관없이 화면 하단에 붙어 있는 "피키의 한 줄" */}
       <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 bg-gradient-to-t from-bg-neutral-primary via-bg-neutral-primary to-transparent px-4 pb-4 pt-8">
         <section className="flex items-center gap-3 rounded-(--ds-radius-large) border border-neutral-primary/60 bg-fg-neutral-primary px-5 py-4 shadow-sm shadow-fg-neutral-inverse/5">
-          <Ghost size={36} className="shrink-0" />
+          <Ghost size={36} motion={pickLine ? "blink" : "search"} className="shrink-0" />
           <div className="min-w-0 flex-1">
             <span className="text-label-small font-extrabold text-brand-primary">피키의 한 줄</span>
-            <p className="mt-0.5 line-clamp-3 text-body-medium leading-snug text-neutral-primary" aria-live="polite">
-              {(touched && chosen && lines[chosen]) || pickLine || <span className="text-neutral-tertiary">고르는 중이에요…</span>}
+            <p className="mt-0.5 min-h-[2lh] text-body-medium leading-snug text-neutral-primary" aria-live="polite">
+              <SwapText
+                enter="rise"
+                text={(touched && chosen && lines[chosen]) || pickLine}
+                placeholder="고르는 중이에요…"
+                className="line-clamp-3"
+              />
             </p>
           </div>
         </section>

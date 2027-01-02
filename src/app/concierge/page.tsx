@@ -28,10 +28,14 @@ function relaxedMessage(f: RecommendResponse["relaxed_for"], n: number) {
   return `${f?.budget ?? "말씀하신 가격대"}에 딱 맞는 선물은 없어서, 가장 비슷한 가격대의 선물 ${n}개를 골랐어요. ${tail}`;
 }
 
-function PickyBubble({ children }: { children: React.ReactNode }) {
+/** state: 선물을 찾는 중이면 searching(두리번), 선물을 골라 왔으면 found(폴짝) */
+function PickyBubble({ state, children }: { state?: "searching" | "found"; children: React.ReactNode }) {
   return (
     <div className="flex items-end gap-2.5">
-      <Ghost size={34} />
+      <Ghost
+        size={34}
+        motion={state === "found" ? "hop" : state === "searching" ? "search" : undefined}
+      />
       <div className="flex-1">
         <p className="mb-1 ml-1 text-body-small font-bold text-neutral-tertiary">피키</p>
         <div className="rounded-(--ds-radius-large) border border-neutral-primary bg-fg-neutral-primary px-4 py-3 text-body-medium leading-snug">
@@ -197,7 +201,7 @@ export default function Concierge() {
 
         {loading && !appending && (
           <>
-            <PickyBubble>
+            <PickyBubble state="searching">
               <StepLoading steps={loadingSteps(filters, chat)} />
             </PickyBubble>
             <div className="space-y-2.5" aria-busy="true">
@@ -232,7 +236,7 @@ export default function Concierge() {
 
         {!failed && result && (!loading || appending) && (
           <>
-            <PickyBubble>
+            <PickyBubble state={baseCount > 0 ? "found" : undefined}>
               {baseCount === 0 && result.empty_for
                 ? `${result.empty_for}에 어울리는 선물은 아직 준비되지 않았어요. 다른 상황이나 취향으로 말씀해 주시겠어요?`
                 : baseCount === 0
@@ -250,7 +254,7 @@ export default function Concierge() {
               return (
                 <div key={i} className="space-y-4">
                   {userBubble(t.text)}
-                  <PickyBubble>
+                  <PickyBubble state={t.count > 0 ? "found" : undefined}>
                     {t.count > 0
                       ? `말씀하신 취향을 반영해 ${t.count}개를 ${t.newRound ? "새로" : "더"} 골랐어요.`
                       : "더 추가할 만한 선물을 찾지 못했어요. 지금 고른 선물에서 비교해 보세요."}
@@ -263,7 +267,7 @@ export default function Concierge() {
             {appending && (
               <div ref={appendRef} className="scroll-mt-16 space-y-4">
                 {userBubble(appending)}
-                <PickyBubble>
+                <PickyBubble state="searching">
                   <StepLoading steps={["취향을 반영해 더 찾고 있어요…", "새로 말씀하신 취향에 맞는 선물을 고르는 중이에요…"]} />
                 </PickyBubble>
                 <div className="space-y-2.5" aria-busy="true">

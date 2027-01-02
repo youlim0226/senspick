@@ -412,12 +412,23 @@ shadcn 컴포넌트의 기본 모서리(8~12px)는 앱 화면의 `radius-full`·
 
 ## Motion
 
-움직임은 새 내용이 도착했다는 것을 알리는 데만 씁니다.
+움직임은 새 내용이 도착했다는 것과, 담기·선택처럼 누른 결과를 알리는 데만 씁니다.
 
 - **duration:** `--motion-duration` 700ms
 - **easing:** `--motion-ease` cubic-bezier(0.4, 0, 0.2, 1)
 - **stagger:** `--motion-stagger` 150ms. 목록의 항목이 차례로 나타나는 간격입니다.
+- **짧은 움직임:** 사라지기 `--motion-leave` 150ms, 작은 반응 `--motion-short` 200ms, 문장 떠오르기 `--motion-medium` 300ms.
+- **문구 바꾸기 (`SwapText`):** 이전 문구가 사라진 뒤 새 문구가 나타납니다. 로딩 문구는 제자리에서(`fade`), "피키의 한 줄"은 8px 아래에서 떠오릅니다(`rise`). 피키가 고른 카드는 문장이 나온 뒤에 체크합니다.
+- **check-pop (`.check-pop`):** 카드를 고르면 체크 배지가 1.25배로 커졌다 돌아옵니다.
+- **숫자 굴리기 (`RollingNumber`):** 비교 보드에 담은 개수가 커지면 위로, 작아지면 아래로 굴러갑니다.
 - **card-enter (`.card-enter`):** 추천 결과의 상품 카드가 카드 높이만큼(100%) 아래에서 올라오며 나타납니다. 사용자가 "동작 줄이기"를 켜면 움직이지 않습니다.
+
+피키는 안내하는 캐릭터라서 예외로, 선물을 찾는 동안, "피키의 한 줄", 온보딩 첫 화면에서는 계속 움직입니다. `Ghost`의 `motion`으로 넣고, 역시 "동작 줄이기"를 켜면 움직이지 않습니다.
+
+- **search (`.ghost-search`):** 찾는 동안 4px 높이로 둥둥 뜨며(`--motion-float` 3000ms) 얼굴이 좌우로 움직입니다(`--motion-look` 3200ms).
+- **hop (`.ghost-hop`):** 추천 결과가 나오면 표정은 그대로 두고 한 번만 천천히 폴짝 뜁니다. 높이 10px, `--motion-hop` 900ms.
+- **blink (`.ghost-blink`):** "피키의 한 줄"이 나온 뒤에도 search처럼 4px 높이로 둥둥 뜨며, `--motion-blink` 4500ms에 한 번 눈을 깜빡입니다.
+- **float (`.ghost-float`):** 온보딩 첫 화면에서 제자리에 8px 높이로 둥둥 떠 있습니다(`--motion-float` 3000ms).
 
 값은 `src/app/globals.css`의 `:root`에 있습니다. 내보내기 대상이 아니라서 직접 맞춰 고칩니다.
 
