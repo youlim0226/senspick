@@ -16,5 +16,5 @@ export const Happy: Story = { args: { mood: "happy" } };
 export const Searching: Story = { args: { size: 34, motion: "search" } };
 /** 결과가 나왔을 때: 웃으며 한 번 천천히 폴짝 뛴다 */
 export const Cheer: Story = { args: { size: 34, mood: "happy", motion: "cheer" } };
-/** 온보딩 첫 화면: 아래에서 올라온 뒤 둥둥 뜬다 */
-export const Hello: Story = { args: { motion: "hello" } };
+/** 온보딩 첫 화면: 제자리에 둥둥 떠 있다 */
+export const Floating: Story = { args: { motion: "float" } };

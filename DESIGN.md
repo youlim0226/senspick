@@ -423,7 +423,7 @@ shadcn 컴포넌트의 기본 모서리(8~12px)는 앱 화면의 `radius-full`·
 
 - **search (`.ghost-search`):** 찾는 동안 4px 높이로 둥둥 뜨며(`--motion-float` 3000ms) 얼굴이 좌우로 움직입니다(`--motion-look` 3200ms).
 - **cheer (`.ghost-cheer`):** 추천 결과나 "피키의 한 줄"이 나오면 웃는 표정으로 바뀌며 한 번만 천천히 폴짝 뜁니다. 높이 10px, `--motion-hop` 900ms.
-- **hello (`.ghost-hello`):** 온보딩 첫 화면에서 `--motion-duration` 동안 아래에서 올라온 뒤 8px 높이로 둥둥 뜹니다.
+- **float (`.ghost-float`):** 온보딩 첫 화면에서 제자리에 8px 높이로 둥둥 떠 있습니다(`--motion-float` 3000ms).
 
 값은 `src/app/globals.css`의 `:root`에 있습니다. 내보내기 대상이 아니라서 직접 맞춰 고칩니다.
 

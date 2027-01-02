@@ -396,7 +396,7 @@
   }
   /* 피키 모션. Ghost의 motion prop이 붙인다 */
   .ghost-search {
-    animation: ghost-float var(--motion-float) ease-in-out infinite;
+    animation: ghost-hover var(--motion-float) ease-in-out infinite;
   }
   .ghost-search .ghost-face {
     animation: ghost-look var(--motion-look) ease-in-out infinite;
@@ -404,13 +404,11 @@
   .ghost-cheer {
     animation: ghost-hop var(--motion-hop) var(--motion-ease);
   }
-  .ghost-hello {
-    animation:
-      ghost-hello var(--motion-duration) var(--motion-ease) backwards,
-      floaty var(--motion-float) ease-in-out var(--motion-duration) infinite;
+  .ghost-float {
+    animation: floaty var(--motion-float) ease-in-out infinite;
   }
   /* 작은 피키(32~36px)용이라 온보딩의 floaty(8px)보다 낮게 뜬다 */
-  @keyframes ghost-float {
+  @keyframes ghost-hover {
     50% {
       transform: translateY(-4px);
     }
@@ -443,16 +441,6 @@
       transform: translateY(-3px);
     }
   }
-  @keyframes ghost-hello {
-    from {
-      opacity: 0;
-      transform: translateY(70%) scale(0.8);
-    }
-    70% {
-      opacity: 1;
-      transform: translateY(-6%);
-    }
-  }
   @keyframes floaty {
     50% {
       transform: translateY(-8px);
@@ -462,7 +450,7 @@
     .ghost-search,
     .ghost-search .ghost-face,
     .ghost-cheer,
-    .ghost-hello,
+    .ghost-float,
     .card-enter {
       animation: none;
     }
