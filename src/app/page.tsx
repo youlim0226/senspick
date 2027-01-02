@@ -49,7 +49,7 @@ function Illustration1() {
       <div className="absolute left-[86%] top-[17%] text-neutral-primary"><SparkleIcon size={24} /></div>
       <div className="absolute left-[88%] top-[76%]"><HeartIcon size={24} /></div>
       <div className="absolute left-[20%] top-[27%] w-[60%]">
-        <Ghost size={300} className="h-auto w-full animate-floaty" />
+        <Ghost size={300} motion="hello" className="h-auto w-full" />
       </div>
     </div>
   );

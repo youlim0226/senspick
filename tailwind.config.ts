@@ -16,10 +16,6 @@ const config: Config = {
         ],
       },
       keyframes: {
-        floaty: {
-          "0%,100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-8px)" },
-        },
         sheetUp: {
           from: { transform: "translateY(100%)" },
           to: { transform: "translateY(0)" },
@@ -27,7 +23,6 @@ const config: Config = {
         fadeIn: { from: { opacity: "0" }, to: { opacity: "1" } },
       },
       animation: {
-        floaty: "floaty 3s ease-in-out infinite",
         sheetUp: "sheetUp .25s ease-out",
         fadeIn: "fadeIn .2s ease-out",
       },

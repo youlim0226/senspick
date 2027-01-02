@@ -269,6 +269,9 @@
     --motion-duration: 700ms;
     --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
     --motion-stagger: 150ms;
+    --motion-hop: 900ms;
+    --motion-look: 3200ms;
+    --motion-float: 3000ms;
   }
   .dark {
     --background: oklch(0.145 0 0);
@@ -391,7 +394,75 @@
       transform: translateY(100%);
     }
   }
+  /* 피키 모션. Ghost의 motion prop이 붙인다 */
+  .ghost-search {
+    animation: ghost-float var(--motion-float) ease-in-out infinite;
+  }
+  .ghost-search .ghost-face {
+    animation: ghost-look var(--motion-look) ease-in-out infinite;
+  }
+  .ghost-cheer {
+    animation: ghost-hop var(--motion-hop) var(--motion-ease);
+  }
+  .ghost-hello {
+    animation:
+      ghost-hello var(--motion-duration) var(--motion-ease) backwards,
+      floaty var(--motion-float) ease-in-out var(--motion-duration) infinite;
+  }
+  /* 작은 피키(32~36px)용이라 온보딩의 floaty(8px)보다 낮게 뜬다 */
+  @keyframes ghost-float {
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+  /* 단위는 Ghost viewBox(640) 기준 */
+  @keyframes ghost-look {
+    0%,
+    10%,
+    90%,
+    100% {
+      transform: none;
+    }
+    25%,
+    42% {
+      transform: translateX(-50px);
+    }
+    60%,
+    78% {
+      transform: translateX(50px);
+    }
+  }
+  @keyframes ghost-hop {
+    35% {
+      transform: translateY(-10px);
+    }
+    70% {
+      transform: translateY(0);
+    }
+    85% {
+      transform: translateY(-3px);
+    }
+  }
+  @keyframes ghost-hello {
+    from {
+      opacity: 0;
+      transform: translateY(70%) scale(0.8);
+    }
+    70% {
+      opacity: 1;
+      transform: translateY(-6%);
+    }
+  }
+  @keyframes floaty {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
+    .ghost-search,
+    .ghost-search .ghost-face,
+    .ghost-cheer,
+    .ghost-hello,
     .card-enter {
       animation: none;
     }
