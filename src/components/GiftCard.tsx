@@ -28,7 +28,7 @@ export default function GiftCard({
   onToggle?: () => void;
 }) {
   const body = (
-    <>
+    <div className="relative flex gap-4 p-4">
       <ProductImage product={product} src={image} />
       <div className="min-w-0 flex-1">
         <ProductBadges badges={badgesFor(product, rec, peers)} className="mb-1.5 pr-8" />
@@ -47,11 +47,13 @@ export default function GiftCard({
           <CheckIcon size={15} />
         </span>
       )}
-    </>
+    </div>
   );
 
-  const cls = `relative flex gap-4 rounded-(--ds-card-radius) border bg-card-fg-default p-4 text-left transition active:scale-[0.99] ${
-    selected ? "border-2 border-card-border-selected" : "border-card-border-default"
+  // 선택하면 테두리가 1px → 2px로 두꺼워진다. 선택 전에는 p-px로 1px을 미리 비워 두어
+  // 두 상태의 글자 폭이 같고, 그래서 설명의 줄바꿈 위치도 바뀌지 않는다
+  const cls = `block rounded-(--ds-card-radius) bg-card-fg-default text-left transition active:scale-[0.99] ${
+    selected ? "border-2 border-card-border-selected" : "border border-card-border-default p-px"
   }`;
 
   return onToggle ? (
