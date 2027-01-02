@@ -26,7 +26,7 @@ vercel --prod
 환경변수는 Vercel 대시보드(Settings → Environment Variables)에서도 등록할 수 있습니다. 환경변수를 추가·변경한 뒤에는 다시 `vercel --prod`로 배포해야 반영됩니다.
 
 ## 클릭 추적 확인
-상품 상세에서 "보러가기"를 누르면 `POST /api/track`이 호출되고, 서버 로그에 한 줄이 남습니다.
+상품 상세에서 "네이버에서 보기"를 누르면 `POST /api/track`이 호출되고, 서버 로그에 한 줄이 남습니다.
 ```json
 {"tag":"sensepick_click","at":"…","session_id":"…","product_id":"p01","mall":"…","source":"naver"}
 ```

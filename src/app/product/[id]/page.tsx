@@ -103,9 +103,9 @@ function Detail() {
             >
               <div className="min-w-0">
                 <p className="truncate text-label-small font-semibold text-neutral-secondary">{m.mall}</p>
-                <p className="mt-1 text-heading font-extrabold">{won(m.price)}</p>
+                <p className="mt-1 whitespace-nowrap text-heading font-extrabold">{won(m.price)}</p>
                 <p
-                  className={`mt-1 text-body-small ${
+                  className={`mt-1 break-keep text-body-small ${
                     m.delivery === "빠른 배송" ? "font-semibold text-brand-strong" : "text-neutral-tertiary"
                   }`}
                 >
@@ -119,9 +119,9 @@ function Detail() {
                 onClick={() =>
                   trackOutlinkClick({ product_id: product.id, mall: m.mall, source: m.source ?? "seed" })
                 }
-                className="shrink-0 rounded-full bg-fg-brand-primary px-6 py-3 text-label-medium font-bold text-neutral-inverse transition active:scale-95"
+                className="shrink-0 rounded-full bg-fg-brand-primary px-4 py-3 text-label-medium font-bold text-neutral-inverse transition active:scale-95"
               >
-                구매하기
+                네이버에서 보기
               </a>
             </li>
           ))}
