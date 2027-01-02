@@ -399,7 +399,8 @@
     }
   }
   /* 피키 모션. Ghost의 motion prop이 붙인다 */
-  .ghost-search {
+  .ghost-search,
+  .ghost-blink {
     animation: ghost-hover var(--motion-float) ease-in-out infinite;
   }
   .ghost-search .ghost-face {
@@ -528,6 +529,7 @@
     .text-enter-rise,
     .check-pop,
     .roll-in,
+    .ghost-blink,
     .ghost-blink .ghost-eyes,
     .ghost-search,
     .ghost-search .ghost-face,

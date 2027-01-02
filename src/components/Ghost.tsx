@@ -7,7 +7,7 @@ const BODY =
  * motion (값은 DESIGN.md의 Motion 참고)
  * - search: 선물을 찾는 동안 둥둥 떠서 좌우로 두리번거린다
  * - hop: 결과가 나왔을 때 한 번 천천히 폴짝 뛴다
- * - blink: 가끔 눈을 깜빡인다 (mood="open"일 때만)
+ * - blink: 둥둥 떠서 가끔 눈을 깜빡인다 (mood="open"일 때만)
  * - float: 온보딩 첫 화면에서 제자리에 둥둥 떠 있다
  */
 export default function Ghost({
