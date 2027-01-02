@@ -4,12 +4,11 @@ import { startPageDuration, track } from "@/lib/analytics";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Ghost from "@/components/Ghost";
-import { BackIcon, CheckIcon } from "@/components/Icons";
-import ProductBadges from "@/components/ProductBadges";
+import CompareCard from "@/components/CompareCard";
+import { BackIcon } from "@/components/Icons";
 import RecommendFeedback from "@/components/RecommendFeedback";
 import SwapText from "@/components/SwapText";
-import ProductImage from "@/components/ProductImage";
-import { badgesFor, getProduct, lowestPrice, shortBadgeText, won } from "@/lib/products";
+import { getProduct } from "@/lib/products";
 import { sendFeedback } from "@/lib/track";
 import { withEulReul } from "@/lib/utils";
 import { useSession } from "@/state/session";
@@ -93,7 +92,7 @@ export default function Compare() {
 
   const peers = items.map((it) => it.product);
   return (
-    <main className="px-4 pb-80 pt-5">
+    <main data-compare-count={items.length} className="px-(--ds-compare-board-padding) pb-80 pt-5">
       <header className="flex items-center gap-4 px-1">
         <button aria-label="뒤로" onClick={() => router.back()} className="p-1">
           <BackIcon />
@@ -106,49 +105,28 @@ export default function Compare() {
         <br />한 줄로 짚어 드려요
       </h2>
 
-      <div className="mt-6 grid grid-cols-2 gap-2">
+      <div className="mt-6 grid grid-cols-[repeat(var(--compare-columns),minmax(0,1fr))] gap-(--ds-compare-board-gap)">
         {items.map(({ product, rec }) => {
           const on = chosen === product.id;
           return (
-            <button
+            <CompareCard
               key={product.id}
-              type="button"
-              aria-pressed={on}
-              onClick={() => {
+              product={product}
+              rec={rec}
+              image={result?.images?.[product.id]}
+              peers={peers}
+              selected={on}
+              onToggle={() => {
                 setTouched(true);
                 touchedRef.current = true;
                 setChosen(on ? null : product.id);
               }}
-              className={`relative flex flex-col rounded-(--ds-card-radius) border bg-card-fg-default p-4 text-left transition active:scale-[0.99] ${
-                on ? "border-card-border-selected ring-1 ring-inset ring-card-border-selected" : "border-card-border-default"
-              }`}
-            >
-              <span
-                className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border transition ${
-                  on ? "check-pop border-brand-primary bg-fg-brand-primary text-neutral-inverse" : "border-neutral-primary bg-fg-neutral-primary text-icon-neutral-subtle"
-                }`}
-              >
-                <CheckIcon size={15} />
-              </span>
-              <ProductImage product={product} src={result?.images?.[product.id]} className="h-[72px] w-[72px]" />
-              <div className="mt-3 min-w-0">
-                <ProductBadges
-                  badges={badgesFor(product, rec, peers).map((b) => ({ ...b, text: shortBadgeText(b.text) }))}
-                  max={2} inline
-                  className="mb-1.5"
-                />
-                <p className="line-clamp-2 h-[2lh] text-subheading font-extrabold leading-tight">{product.name}</p>
-                <p className="mt-1 text-body-medium font-medium text-neutral-primary">{won(lowestPrice(product))}</p>
-              </div>
-              <p className="mt-3 w-full rounded-(--ds-radius-medium) bg-neutral-secondary px-3 py-2.5 text-body-small leading-snug">
-                {rec.comparison_point}
-              </p>
-            </button>
+            />
           );
         })}
 
         {showFeedback && (
-        <div className="col-span-2 mt-2 animate-fadeIn">
+        <div className="col-span-full mx-auto mt-2 w-full max-w-(--ds-app-width) animate-fadeIn">
         <RecommendFeedback
           onSubmit={(choice, text, reasons) => {
             track("Compare Feedback", {
@@ -169,8 +147,9 @@ export default function Compare() {
         )}
       </div>
 
-      {/* 스크롤과 상관없이 화면 하단에 붙어 있는 "피키의 한 줄" */}
-      <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 bg-gradient-to-t from-bg-neutral-primary via-bg-neutral-primary to-transparent px-4 pb-4 pt-8">
+      {/* 스크롤과 상관없이 화면 하단에 붙어 있는 "피키의 한 줄". 배경은 본문 폭, 내용은 앞 화면과 같은 app-width */}
+      <div className="compare-width fixed bottom-0 left-1/2 z-30 w-full -translate-x-1/2 bg-gradient-to-t from-bg-neutral-primary via-bg-neutral-primary to-transparent">
+      <div className="mx-auto w-full max-w-(--ds-app-width) px-4 pb-4 pt-8">
         <section className="flex items-center gap-3 rounded-(--ds-radius-large) border border-neutral-primary/60 bg-fg-neutral-primary px-5 py-4 shadow-sm shadow-fg-neutral-inverse/5">
           <Ghost size={36} motion={pickLine ? "blink" : "search"} className="shrink-0" />
           <div className="min-w-0 flex-1">
@@ -197,6 +176,7 @@ export default function Compare() {
         >
           상품 선택하기
         </button>
+      </div>
       </div>
     </main>
   );

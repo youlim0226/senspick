@@ -206,6 +206,21 @@ spacing:
   button-outline-padding-y: "{spacing.space-medium}"
   button-toggle-padding-y: "{spacing.space-medium}"
   app-width: 430px
+  compare-card-width-max-mobile: 195px
+  compare-card-width-max-tablet: 216px
+  compare-card-width-max-desktop: 256px
+  compare-card-image-mobile: 72px
+  compare-card-image-tablet: 96px
+  compare-card-image-desktop: 120px
+  compare-card-padding-mobile: "{spacing.space-large}"
+  compare-card-padding-tablet: "{spacing.space-large}"
+  compare-card-padding-desktop: "{spacing.size-20}"
+  compare-board-gap-mobile: "{spacing.space-small}"
+  compare-board-gap-tablet: "{spacing.space-medium}"
+  compare-board-gap-desktop: "{spacing.space-large}"
+  compare-board-padding-mobile: "{spacing.space-large}"
+  compare-board-padding-tablet: "{spacing.space-xlarge}"
+  compare-board-padding-desktop: "{spacing.space-xlarge}"
 components:
   button-primary:
     backgroundColor: "{colors.button-primary-fg-default}"
@@ -388,12 +403,28 @@ Senspick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI 
 
 ## Layout
 
-모바일 우선이며 앱 본문은 **최대 430px**(`app-width`) 가운데 정렬입니다. 데스크톱에서도 같은 폭으로 보여줍니다.
+모바일 우선이며 앱 본문은 **최대 430px**(`app-width`) 가운데 정렬입니다. 데스크톱에서도 같은 폭으로 보여줍니다. 비교 보드만 예외로, 담은 상품 수에 맞춰 넓어집니다(아래 참고).
 
 - 좌우 여백은 20px(`space-page`)이 기본이고, 온보딩·메인처럼 여유 있는 화면은 24px(`space-xlarge`)을 씁니다.
 - 카드 사이는 12px(`space-medium`), 카드 안쪽 여백은 16px(`space-large`), 섹션 사이는 36px(`space-section`)입니다.
 - 핵심 행동은 **화면 하단 고정 영역**에 둡니다. 하단 영역은 흰색에서 투명으로 번지는 그라데이션 위에 올려 스크롤 내용이 비치지 않게 합니다.
 - 칩은 줄바꿈되는 flex로 나열하고, 선택은 한 그룹에서 하나만 가능합니다(예외: 추천 카드 담기는 최대 4개, 취향 힌트 칩은 여러 개).
+
+### 비교 보드의 기기별 크기
+
+상품을 나란히 놓고 봐야 하는 비교 보드만 화면이 넓을 때 더 넓게 씁니다. 컴포넌트는 기기 이름이 없는 변수(`--ds-compare-card-width-max` 등) 하나만 쓰고, 그 값이 화면 너비에 따라 기기별 토큰으로 바뀝니다.
+
+| 토큰 | mobile 767 이하 | tablet 768~1279 | desktop 1280 이상 | 이유 |
+|---|---|---|---|---|
+| `compare-card-width-max` | 195px | 216px | 256px | 넓은 화면에서 상품명과 비교 문구가 덜 끊기게 |
+| `compare-card-image` | 72px | 96px | 120px | 카드가 커진 만큼 상품이 잘 보이게 |
+| `compare-card-padding` | 16px | 16px | 20px | 커진 카드의 내용이 가장자리에 붙지 않게 |
+| `compare-board-gap` | 8px | 12px | 16px | 카드끼리 구분되게 |
+| `compare-board-padding` | 16px | 24px | 24px | 넓어진 본문의 좌우 여백 |
+
+- **열 수:** 2개는 항상 2열입니다. 3개는 768px부터 3열, 4개는 1024px부터 4열로 한 줄에 놓고, 그보다 좁으면 2열입니다.
+- **본문 폭:** `카드 폭 × 열 수 + 카드 간격 + 좌우 여백`입니다. 휴대폰에서는 정확히 430px(`app-width`)이 됩니다.
+- **하단 고정 영역:** "피키의 한 줄"과 버튼은 어느 기기에서나 `app-width` 폭으로 가운데에 둡니다. 앞 화면과 버튼 위치가 이어지게 하기 위해서입니다.
 
 ## Elevation & Depth
 
@@ -422,6 +453,7 @@ shadcn 컴포넌트의 기본 모서리(8~12px)는 앱 화면의 `radius-full`·
 - **check-pop (`.check-pop`):** 카드를 고르면 체크 배지가 1.25배로 커졌다 돌아옵니다.
 - **숫자 굴리기 (`RollingNumber`):** 비교 보드에 담은 개수가 커지면 위로, 작아지면 아래로 굴러갑니다.
 - **card-enter (`.card-enter`):** 추천 결과의 상품 카드가 카드 높이만큼(100%) 아래에서 올라오며 나타납니다. 사용자가 "동작 줄이기"를 켜면 움직이지 않습니다.
+- **본문 폭 바꾸기 (`.app-shell`):** 비교 보드에 들어가거나 나올 때 본문 폭이 `--motion-medium` 동안 부드럽게 바뀝니다. "동작 줄이기"를 켜면 바로 바뀝니다.
 
 피키는 안내하는 캐릭터라서 예외로, 선물을 찾는 동안, "피키의 한 줄", 온보딩 첫 화면에서는 계속 움직입니다. `Ghost`의 `motion`으로 넣고, 역시 "동작 줄이기"를 켜면 움직이지 않습니다.
 
@@ -443,6 +475,7 @@ shadcn 컴포넌트의 기본 모서리(8~12px)는 앱 화면의 `radius-full`·
 - **버튼 공통:** 모서리는 `button-radius`, 좌우 여백은 `button-padding-x`(24px)입니다. 버튼 안의 아이콘은 `button-*-icon-*` 색을 씁니다.
 - **chip:** 단일 선택 입력. 선택되면 파란 채움(`chip-primary-selected`)으로 바뀝니다. 작은 변형(`chip-sm`)은 화면 상단 요약 바와 드롭다운에 씁니다. 선택 색은 위계로 나눕니다: 핵심 선택은 `chip-primary-selected`(파랑), 한 단계 약한 선택(예: 피드백의 "도움됐어요/아쉬워요")은 `chip-secondary-selected`(연파랑), 가장 약한 하위 선택은 `chip-neutral-selected`(회색), 버튼 아래의 하위 칩(예: 아쉬운 이유)은 `chip-secondary-selected`에 `chip-sm` 크기를 씁니다. 입력 힌트 칩(메인의 "먹을 걸로" 등)은 `chip-secondary-selected`를 쓰고, 여러 개를 고를 수 있으며 다시 누르면 취소됩니다. 힌트 칩의 글자만 `ui-label`(14px / 500)입니다.
 - **card:** 흰 채움, `card-border-default` 테두리, `card-radius` 모서리. 선택되면 2px `card-border-selected` 테두리와 우측 상단의 작은 체크 배지(28px 원, 15px 체크)가 붙습니다.
+- **compare-card (`CompareCard`):** 비교 보드의 상품 카드. 모양과 선택 상태는 `card`와 같고, 크기는 `compare-card-*` 토큰으로 기기마다 달라집니다.
 - **tag-neutral / tag-brand:** 카드 안의 짧은 속성 표시. 중립은 회색, 긍정·강조는 연파랑입니다.
 - **panel-inverse:** 화면 하단의 어두운 비교 보드 요약, "피키의 한 줄". 그 안의 행동 버튼은 `button-primary`를 씁니다.
 - **ui-button-primary / ui-button-neutral / ui-button-danger:** `components/ui/button.tsx`의 `default`·`secondary`·`destructive` variant. 회색 버튼은 앱의 연파랑 `button-secondary`와 헷갈리지 않도록 토큰 이름만 `neutral`입니다. 높이 32px의 작은 기본값입니다. `outline`·`ghost`·`link` variant와 `xs`~`lg`, `icon-*` 크기도 있습니다.
