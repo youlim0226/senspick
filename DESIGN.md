@@ -454,7 +454,7 @@ shadcn 컴포넌트의 기본 모서리(8~12px)는 앱 화면의 `radius-full`·
 
 ## Do's and Don'ts
 
-- **Do** 하단 고정 CTA(`button-primary`)는 한 화면에 하나만 둡니다. 보조 행동은 `button-outline`이나 `ghost`로 낮춥니다. (목록 카드 안에서 반복되는 "A로 선택", "구매하기"는 카드마다 하나씩만 허용합니다.)
+- **Do** 하단 고정 CTA(`button-primary`)는 한 화면에 하나만 둡니다. 보조 행동은 `button-outline`이나 `ghost`로 낮춥니다. (목록 카드 안에서 반복되는 "A로 선택", "네이버에서 보기"는 카드마다 하나씩만 허용합니다.)
 - **Do** 모든 페이지의 큰 제목은 `.title`(28px)로 통일합니다. 화면마다 제목 크기를 따로 정하지 않습니다.
 - **Don't** 컴포넌트에 hex나 임의 색을 직접 쓰지 않습니다. `text-neutral-primary`, `bg-fg-brand-primary`처럼 시멘틱이나 컴포넌트 토큰만 씁니다. 프리미티브(`--ds-blue-50` 등)도 직접 쓰지 않습니다.
 - **Don't** `danger` 계열을 장식이나 강조에 쓰지 않습니다. 오류와 파괴적 행동에만 씁니다. 선택됨·강조는 항상 `brand` 계열입니다.
