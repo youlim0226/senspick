@@ -28,14 +28,13 @@ function relaxedMessage(f: RecommendResponse["relaxed_for"], n: number) {
   return `${f?.budget ?? "말씀하신 가격대"}에 딱 맞는 선물은 없어서, 가장 비슷한 가격대의 선물 ${n}개를 골랐어요. ${tail}`;
 }
 
-/** state: 선물을 찾는 중이면 searching(두리번), 선물을 골라 왔으면 found(웃으며 폴짝) */
+/** state: 선물을 찾는 중이면 searching(두리번), 선물을 골라 왔으면 found(폴짝) */
 function PickyBubble({ state, children }: { state?: "searching" | "found"; children: React.ReactNode }) {
   return (
     <div className="flex items-end gap-2.5">
       <Ghost
         size={34}
-        mood={state === "found" ? "happy" : "open"}
-        motion={state === "found" ? "cheer" : state === "searching" ? "search" : undefined}
+        motion={state === "found" ? "hop" : state === "searching" ? "search" : undefined}
       />
       <div className="flex-1">
         <p className="mb-1 ml-1 text-body-small font-bold text-neutral-tertiary">피키</p>

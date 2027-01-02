@@ -162,7 +162,7 @@ export default function Compare() {
       {/* 스크롤과 상관없이 화면 하단에 붙어 있는 "피키의 한 줄" */}
       <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 bg-gradient-to-t from-bg-neutral-primary via-bg-neutral-primary to-transparent px-4 pb-4 pt-8">
         <section className="flex items-center gap-3 rounded-(--ds-radius-large) border border-neutral-primary/60 bg-fg-neutral-primary px-5 py-4 shadow-sm shadow-fg-neutral-inverse/5">
-          <Ghost size={36} mood={pickLine ? "happy" : "open"} motion={pickLine ? "cheer" : "search"} className="shrink-0" />
+          <Ghost size={36} motion={pickLine ? "hop" : "search"} className="shrink-0" />
           <div className="min-w-0 flex-1">
             <span className="text-label-small font-extrabold text-brand-primary">피키의 한 줄</span>
             <p className="mt-0.5 line-clamp-3 text-body-medium leading-snug text-neutral-primary" aria-live="polite">

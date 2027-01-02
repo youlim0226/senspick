@@ -401,7 +401,7 @@
   .ghost-search .ghost-face {
     animation: ghost-look var(--motion-look) ease-in-out infinite;
   }
-  .ghost-cheer {
+  .ghost-hop {
     animation: ghost-hop var(--motion-hop) var(--motion-ease);
   }
   .ghost-float {
@@ -449,7 +449,7 @@
   @media (prefers-reduced-motion: reduce) {
     .ghost-search,
     .ghost-search .ghost-face,
-    .ghost-cheer,
+    .ghost-hop,
     .ghost-float,
     .card-enter {
       animation: none;
