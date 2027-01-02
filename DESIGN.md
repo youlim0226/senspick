@@ -88,29 +88,13 @@ colors:
   card-fg-default: "{colors.fg-neutral-primary}"
   card-border-default: "{colors.border-neutral-primary}"
   card-border-selected: "{colors.border-brand-primary}"
-  card-text-default: "{colors.text-neutral-primary}"
   tag-neutral-fg-default: "{colors.fg-neutral-secondary}"
   tag-neutral-text-default: "{colors.text-neutral-secondary}"
   tag-brand-fg-default: "{colors.fg-brand-secondary}"
   tag-brand-text-default: "{colors.text-brand-strong}"
   panel-inverse-fg-default: "{colors.fg-neutral-inverse}"
   panel-inverse-text-default: "{colors.text-neutral-inverse}"
-  ui-button-primary-fg-default: "{colors.fg-brand-primary}"
-  ui-button-primary-text-default: "{colors.text-neutral-inverse}"
-  ui-button-primary-icon-default: "{colors.icon-neutral-inverse}"
-  ui-button-neutral-fg-default: "{colors.bg-neutral-secondary}"
-  ui-button-neutral-text-default: "{colors.text-neutral-primary}"
-  ui-button-neutral-icon-default: "{colors.icon-neutral-primary}"
   ui-button-danger-fg-default: "{colors.fg-danger-secondary}"
-  ui-button-danger-text-default: "{colors.text-danger-primary}"
-  ui-input-fg-default: "{colors.fg-neutral-primary}"
-  ui-input-border-default: "{colors.border-neutral-primary}"
-  ui-input-border-invalid: "{colors.border-danger-primary}"
-  ui-input-text-default: "{colors.text-neutral-primary}"
-  ui-badge-primary-fg-default: "{colors.fg-brand-primary}"
-  ui-badge-primary-text-default: "{colors.text-neutral-inverse}"
-  ui-dialog-fg-default: "{colors.fg-neutral-primary}"
-  ui-dialog-text-default: "{colors.text-neutral-primary}"
 typography:
   title:
     fontFamily: Pretendard
@@ -272,7 +256,7 @@ components:
     textColor: "{colors.chip-neutral-text-selected}"
   card:
     backgroundColor: "{colors.card-fg-default}"
-    textColor: "{colors.card-text-default}"
+    textColor: "{colors.text-neutral-primary}"
     rounded: "{rounded.card-radius}"
     padding: 16px
   tag-neutral:
@@ -290,31 +274,31 @@ components:
     rounded: "{rounded.panel-radius}"
     padding: 16px
   ui-button-primary:
-    backgroundColor: "{colors.ui-button-primary-fg-default}"
-    textColor: "{colors.ui-button-primary-text-default}"
+    backgroundColor: "{colors.fg-brand-primary}"
+    textColor: "{colors.text-neutral-inverse}"
     typography: "{typography.ui-label}"
     rounded: "{rounded.ui-button-radius}"
     height: 32px
   ui-button-neutral:
-    backgroundColor: "{colors.ui-button-neutral-fg-default}"
-    textColor: "{colors.ui-button-neutral-text-default}"
+    backgroundColor: "{colors.bg-neutral-secondary}"
+    textColor: "{colors.text-neutral-primary}"
   ui-button-danger:
     backgroundColor: "{colors.ui-button-danger-fg-default}"
-    textColor: "{colors.ui-button-danger-text-default}"
+    textColor: "{colors.text-danger-primary}"
   ui-input:
-    backgroundColor: "{colors.ui-input-fg-default}"
-    textColor: "{colors.ui-input-text-default}"
+    backgroundColor: "{colors.fg-neutral-primary}"
+    textColor: "{colors.text-neutral-primary}"
     typography: "{typography.ui-label}"
     rounded: "{rounded.ui-input-radius}"
     height: 32px
   ui-badge-primary:
-    backgroundColor: "{colors.ui-badge-primary-fg-default}"
-    textColor: "{colors.ui-badge-primary-text-default}"
+    backgroundColor: "{colors.fg-brand-primary}"
+    textColor: "{colors.text-neutral-inverse}"
     rounded: "{rounded.ui-badge-radius}"
     height: 20px
   ui-dialog:
-    backgroundColor: "{colors.ui-dialog-fg-default}"
-    textColor: "{colors.ui-dialog-text-default}"
+    backgroundColor: "{colors.fg-neutral-primary}"
+    textColor: "{colors.text-neutral-primary}"
     rounded: "{rounded.ui-dialog-radius}"
     padding: 16px
 ---
@@ -375,7 +359,7 @@ Senspick은 "상황만 알려주면 취향에 맞는 선물을 골라주는" AI 
 
 ### shadcn 변수 대응표
 
-`src/app/globals.css`의 shadcn 변수는 라이브러리가 정한 이름을 그대로 두고, 아래 토큰을 `var()`로 가리킵니다. 그래서 `ui-*` 컴포넌트 토큰은 `components/ui`에 직접 연결돼 있지 않고, 같은 시멘틱을 가리키는 기준표 역할을 합니다.
+`src/app/globals.css`의 shadcn 변수는 라이브러리가 정한 이름을 그대로 두고, 아래 토큰을 `var()`로 가리킵니다. 그래서 shadcn 컴포넌트의 색은 `ui-*` 토큰을 따로 만들지 않고 시멘틱을 바로 씁니다. 연한 빨강 채움(`ui-button-danger-fg-default`)만 대응하는 shadcn 변수가 없어 컴포넌트 토큰으로 둡니다.
 
 | shadcn 변수 | DESIGN.md 토큰 |
 |---|---|
@@ -479,7 +463,7 @@ shadcn 컴포넌트의 기본 모서리(8~12px)는 앱 화면의 `radius-full`·
 - **tag-neutral / tag-brand:** 카드 안의 짧은 속성 표시. 중립은 회색, 긍정·강조는 연파랑입니다.
 - **panel-inverse:** 화면 하단의 어두운 비교 보드 요약, "피키의 한 줄". 그 안의 행동 버튼은 `button-primary`를 씁니다.
 - **ui-button-primary / ui-button-neutral / ui-button-danger:** `components/ui/button.tsx`의 `default`·`secondary`·`destructive` variant. 회색 버튼은 앱의 연파랑 `button-secondary`와 헷갈리지 않도록 토큰 이름만 `neutral`입니다. 높이 32px의 작은 기본값입니다. `outline`·`ghost`·`link` variant와 `xs`~`lg`, `icon-*` 크기도 있습니다.
-- **ui-input:** `components/ui/input.tsx`. 오류는 `aria-invalid`로 표시하면 `ui-input-border-invalid` 테두리와 링이 나옵니다.
+- **ui-input:** `components/ui/input.tsx`. 오류는 `aria-invalid`로 표시하면 `border-danger-primary` 테두리와 링이 나옵니다.
 - **ui-badge-primary:** `components/ui/badge.tsx`. variant는 default·secondary·outline·destructive·ghost·link.
 - **ui-dialog:** `components/ui/dialog.tsx`. Base UI 기반이라 Trigger·Close는 `asChild`가 아니라 `render` prop으로 버튼을 넘깁니다(`<DialogTrigger render={<Button />}>`).
 
